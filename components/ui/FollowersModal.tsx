@@ -1,0 +1,114 @@
+'use client';
+
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getFollowers, getFollowing } from "@/app/actions/follow";
+import { useState } from "react";
+import Link from "next/link";
+
+interface User {
+  id: string;
+  nombre: string;
+  apellido: string;
+  avatar_url?: string;
+}
+
+interface ApiUser {
+  id: string;
+  nombre: string;
+  apellido: string;
+  avatar_url?: string;
+  [key: string]: any; // Para otros campos que puedan venir de la API
+}
+
+interface FollowersModalProps {
+  userId: string;
+  type: 'followers' | 'following';
+  count: number;
+}
+
+export function FollowersModal({ userId, type, count }: FollowersModalProps) {
+  const [users, setUsers] = useState<User[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const loadUsers = async () => {
+    setIsLoading(true);
+    try {
+      const response = type === 'followers' 
+        ? await getFollowers(userId)
+        : await getFollowing(userId);
+      
+      if (Array.isArray(response)) {
+        const validUsers: User[] = response.map((user: ApiUser) => ({
+          id: String(user.id),
+          nombre: String(user.nombre),
+          apellido: String(user.apellido),
+          avatar_url: user.avatar_url ? String(user.avatar_url) : undefined
+        }));
+        setUsers(validUsers);
+      } else {
+        console.error('Invalid response format');
+        setUsers([]);
+      }
+    } catch (error) {
+      console.error('Error loading users:', error);
+      setUsers([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button
+          variant="ghost"
+          className="text-sm font-medium"
+          onClick={loadUsers}
+        >
+          {count} {type}
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle className="capitalize">{type}</DialogTitle>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          {isLoading ? (
+            <div className="text-center">Loading...</div>
+          ) : (
+            users.map((user) => (
+              <div key={user.id} className="flex items-center gap-4 px-4">
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src={user.avatar_url} />
+                  <AvatarFallback>
+                    {user.nombre[0]}
+                    {user.apellido[0]}
+                  </AvatarFallback>
+                </Avatar>
+                <Link
+                  href={`/profile/${user.id}`}
+                  className="flex-grow hover:underline"
+                >
+                  {user.nombre} {user.apellido}
+                </Link>
+              </div>
+            ))
+          )}
+          {!isLoading && users.length === 0 && (
+            <div className="text-center text-muted-foreground">
+              No {type} yet
+            </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

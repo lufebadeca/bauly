@@ -432,7 +432,7 @@ export default function NavbarFinal({ user }: { user: any }) {
           <Link href="/" className="flex items-center space-x-2">
             {/* <PackageOpen className="h-8 w-8 text-primary" /> */}
             <Image
-              src="/triasure-2.png"
+              src="/bauly2.png"
               alt="Logo"
               width={180}
               height={60}

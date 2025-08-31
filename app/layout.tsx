@@ -26,7 +26,7 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Triasure AI",
+  title: "Bauly IA",
   description: "Descubre, guarda y comparte tu colección personalizada con IA.",
   icons: {
     icon: [
@@ -53,17 +53,17 @@ export const metadata = {
     "msapplication-config": "/icons/browserconfig.xml",
   },
   openGraph: {
-    title: "Triasure AI",
+    title: "Bauly IA",
     description:
       "Explora y colecciona con inteligencia artificial. Comparte tus hallazgos fácilmente.",
     url: defaultUrl,
-    siteName: "Triasure AI",
+    siteName: "Bauly IA",
     images: [
       {
         url: "https://triasure-ai.vercel.app/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Vista previa de Triasure AI",
+        alt: "Vista previa de Bauly IA",
       },
     ],
     locale: "es_ES",
@@ -71,7 +71,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Triasure AI",
+    title: "Bauly IA",
     description:
       "Explora y colecciona con inteligencia artificial. Comparte tus hallazgos fácilmente.",
     images: ["https://triasure-ai.vercel.app/twitter-image.png"],

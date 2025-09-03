@@ -408,28 +408,62 @@ export default function ReportePage() {
         
         <h2 className="text-xl font-semibold mb-4 text-foreground dark:text-dark-foreground">Tema Claro</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          {/* Color Primario */}
+          {/* Color background */}
           <div className="p-4 rounded-lg border dark:border-dark-border">
-            <div className="h-20 rounded mb-2 bg-primary"></div>
-            <p className="font-medium text-foreground dark:text-dark-foreground">Primario</p>
+            <div className="h-20 rounded mb-2 bg-background flex items-center justify-center">
+              <span className="text-foreground text-2xl">texto</span>
+            </div>
+            <p className="font-medium text-foreground dark:text-dark-foreground">background</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-background</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">uso: fondo general de la página; texto general de la pagina</p>
+          </div>
+
+          {/* Color card*/}
+          <div className="p-4 rounded-lg border dark:border-dark-border">
+            <div className="h-20 rounded mb-2 bg-card flex items-center justify-center">
+              <span className="text-card-foreground text-2xl">texto</span>
+            </div>
+            <p className="font-medium text-foreground dark:text-dark-foreground">card</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-card</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">uso: fondo de tarjetas y componentes; texto de tarjetas y componentes</p>
+          </div>
+          
+          {/* Color popover*/}
+          <div className="p-4 rounded-lg border dark:border-dark-border">
+            <div className="h-20 rounded mb-2 bg-popover flex items-center justify-center">
+              <span className="text-popover-foreground text-2xl">texto</span>
+            </div>
+            <p className="font-medium text-foreground dark:text-dark-foreground">popover</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-popover</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">Uso: fondo de popovers y tooltips; texto de popovers y tooltips.</p>
+          </div>
+          
+          {/* Color primary*/}
+          <div className="p-4 rounded-lg border dark:border-dark-border">
+            <div className="h-20 rounded mb-2 bg-primary flex items-center justify-center">
+              <span className="text-primary-foreground text-2xl">texto</span>
+            </div>
+            <p className="font-medium text-foreground dark:text-dark-foreground">primary</p>
             <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-primary</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#ED1C24</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">Uso: botones principales, íconos destacados, alerts críticos.</p>
           </div>
           
           {/* Color Secundario */}
           <div className="p-4 rounded-lg border dark:border-dark-border">
-            <div className="h-20 rounded mb-2 bg-secondary"></div>
+            <div className="h-20 rounded mb-2 bg-secondary flex items-center justify-center">
+              <span className="text-secondary-foreground text-2xl">texto</span>
+            </div>
             <p className="font-medium text-foreground dark:text-dark-foreground">Secundario</p>
             <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-secondary</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#FF6B6B</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">Uso: hover de botones, estados activos, resaltados suaves; texto subtítulos, íconos deshabilitados</p>
           </div>
-          
-          {/* Color de Fondo */}
+
+          {/* Color de ring */}
           <div className="p-4 rounded-lg border dark:border-dark-border">
-            <div className="h-20 rounded mb-2 bg-neutral border"></div>
-            <p className="font-medium text-foreground dark:text-dark-foreground">Neutral</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-neutral</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#FFFFFF</p>
+            <div className="h-20 rounded mb-2 bg-ring"></div>
+            <p className="font-medium text-foreground dark:text-dark-foreground">Ring</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-ring</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">Uso: botones secundarios, enlaces, notificaciones informativas.</p>
           </div>
 
           {/* Color de muted */}
@@ -440,28 +474,13 @@ export default function ReportePage() {
             <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#F5F5F5</p>
           </div>
 
-          {/* Color de text_primary */}
+         
+          {/* Color de input */}
           <div className="p-4 rounded-lg border dark:border-dark-border">
-            <div className="h-20 rounded mb-2 bg-text_primary"></div>
-            <p className="font-medium text-foreground dark:text-dark-foreground">Text Primary</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-text_primary</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#E0E0E0</p>
-          </div>
-
-          {/* Color de text_secondary */}
-          <div className="p-4 rounded-lg border dark:border-dark-border">
-            <div className="h-20 rounded mb-2 bg-text_secondary"></div>
-            <p className="font-medium text-foreground dark:text-dark-foreground">Text Secondary</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-text_secondary</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#4F4F4F</p>
-          </div>
-
-          {/* Color de text_strong */}
-          <div className="p-4 rounded-lg border dark:border-dark-border">
-            <div className="h-20 rounded mb-2 bg-text_strong"></div>
-            <p className="font-medium text-foreground dark:text-dark-foreground">Text Strong</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-text_strong</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#121212</p>
+            <div className="h-20 rounded mb-2 bg-input"></div>
+            <p className="font-medium text-foreground dark:text-dark-foreground">Input</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-input</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">Uso: bordes de inputs y áreas de texto.</p>
           </div>
 
           {/* Color de accent */}
@@ -469,23 +488,15 @@ export default function ReportePage() {
             <div className="h-20 rounded mb-2 bg-accent"></div>
             <p className="font-medium text-foreground dark:text-dark-foreground">Accent</p>
             <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-accent</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#2D9CDB</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">Uso: mensajes de éxito, validaciones correctas.</p>
           </div>
 
-          {/* Color de success */}
+          {/* Color de border*/}
           <div className="p-4 rounded-lg border dark:border-dark-border">
-            <div className="h-20 rounded mb-2 bg-success"></div>
-            <p className="font-medium text-foreground dark:text-dark-foreground">Success</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-success</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#27AE60</p>
-          </div>
-
-          {/* Color de warning */}
-          <div className="p-4 rounded-lg border dark:border-dark-border">
-            <div className="h-20 rounded mb-2 bg-warning"></div>
-            <p className="font-medium text-foreground dark:text-dark-foreground">Warning</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-warning</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#F2C94C</p>
+            <div className="h-20 rounded mb-2 bg-border"></div>
+            <p className="font-medium text-foreground dark:text-dark-foreground">Border</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-border</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">Uso: bordes de componentes y áreas.</p>
           </div>
 
           {/* Color de destructive */}
@@ -493,108 +504,11 @@ export default function ReportePage() {
             <div className="h-20 rounded mb-2 bg-destructive"></div>
             <p className="font-medium text-foreground dark:text-dark-foreground">Destructive</p>
             <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">bg-destructive</p>
-            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">#C4181E</p>
+            <p className="text-sm text-muted-foreground dark:text-dark-muted-foreground">Uso: warnings, notificaciones preventivas.</p>
           </div>
         </div>
         
-        <h2 className="text-xl font-semibold mb-4 text-foreground dark:text-dark-foreground">Tema Oscuro</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-gray-900 p-4 rounded-lg">
-          {/* Color Primario Oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-primary"></div>
-            <p className="font-medium text-white">Primario Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-primary</p>
-            <p className="text-sm text-gray-400">#F1494F</p>
-          </div>
-          
-          {/* Color Secundario Oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-secondary"></div>
-            <p className="font-medium text-white">Secundario Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-secondary</p>
-            <p className="text-sm text-gray-400">#1F1F1F</p>
-          </div>
-          
-          {/* Color de Fondo Oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-background border border-gray-600"></div>
-            <p className="font-medium text-white">Fondo Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-background</p>
-            <p className="text-sm text-gray-400">#0A0A0A</p>
-          </div>
-
-          {/* {colo de neutral Oscuro} */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-neutral"></div>
-            <p className="font-medium text-white">Neutral Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-neutral</p>
-            <p className="text-sm text-gray-400">#1A1A1A</p>
-          </div>
-
-          {/* Color de muted oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-muted"></div>
-            <p className="font-medium text-white">Muted Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-muted</p>
-            <p className="text-sm text-gray-400">#2D3748</p>
-          </div>
-
-          {/* Color de text_primary oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-text_primary"></div>
-            <p className="font-medium text-white">Text Primary Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-text_primary</p>
-            <p className="text-sm text-gray-400">#E2E8F0</p>
-          </div>
-
-          {/* Color de text_secondary oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-text_secondary"></div>
-            <p className="font-medium text-white">Text Secondary Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-text_secondary</p>
-            <p className="text-sm text-gray-400">#4F4F4F</p>
-          </div>
-
-          {/* Color de text_strong oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-text_strong"></div>
-            <p className="font-medium text-white">Text Strong Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-text_strong</p>
-            <p className="text-sm text-gray-400">#121212</p>
-          </div>
-
-          {/* Color de accent oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-accent"></div>
-            <p className="font-medium text-white">Accent Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-accent</p>
-            <p className="text-sm text-gray-400">#2D9CDB</p>
-          </div>
-
-          {/* Color de success oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-success"></div>
-            <p className="font-medium text-white">Success Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-success</p>
-            <p className="text-sm text-gray-400">#27AE60</p>
-          </div>
-
-          {/* Color de warning oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-warning"></div>
-            <p className="font-medium text-white">Warning Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-warning</p>
-            <p className="text-sm text-gray-400">#F2C94C</p>
-          </div>
-
-          {/* Color de destructive oscuro */}
-          <div className="p-4 rounded-lg border border-gray-700">
-            <div className="h-20 rounded mb-2 bg-dark-destructive"></div>
-            <p className="font-medium text-white">Destructive Oscuro</p>
-            <p className="text-sm text-gray-400">bg-dark-destructive</p>
-            <p className="text-sm text-gray-400">#C4181E</p>
-          </div>
-        </div>
+       
       </article>
       <header className="mb-8 text-center">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Panel de Reportes</h1>

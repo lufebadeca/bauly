@@ -227,7 +227,7 @@ export default function FAQPage() {
             <div className="mt-4 p-4 bg-background/80 dark:bg-background/90 rounded-lg border border-border/50 shadow-sm transition-all duration-300 ease-in-out">
               <div className="flex items-center justify-center gap-2">
                 <Mail className="h-5 w-5 text-primary" />
-                <span className="text-base font-medium text-foreground/90">Gabolandi02@gmail.com</span>
+                <span className="text-base font-medium text-foreground/90">por definir</span>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
                 Te responderemos en un plazo máximo de 24 horas.

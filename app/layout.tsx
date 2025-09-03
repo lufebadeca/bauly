@@ -102,7 +102,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main className="min-h-screen flex flex-col items-center">
+          <main className="min-h-screen flex flex-col items-center bg-background dark:bg-dark-background">
             <LanguageProvider>
               <CartProvider>
                 <FavoritesProvider>

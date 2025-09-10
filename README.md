@@ -36,7 +36,7 @@ AI-Powered Scanning: Upload a picture and let the AI fill in the details for you
 
 Social Networking: Follow other collectors, share your finds, and build your network.
 
-Niche Marketplace: Buy, sell, and trade collectibles directly within the platform.
+Niche Marketplace: Buy, sell, and trade collectibles directly within the platform
 
 Multiple Categories: Support for various collectible types, with more to come!
 

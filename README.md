@@ -1,4 +1,4 @@
-Bauly – Your Digital Collection Cabinet 💎
+Bauly – Your Digital Collection Cabinet  💎
 
 Bauly is a modern platform for collectors to upload, manage, and share their prized possessions. Whether you're a seasoned collector or just getting started, Bauly provides everything you need to organize your collection and connect with a community of like-minded enthusiasts.
 

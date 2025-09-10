@@ -77,9 +77,9 @@ export const translations = {
     cards: "Cards",
     mangas: "Mangas",
     books: "Books",
-    footer1: "Triasure — AI-powered collection management",
+    footer1: "Bauly",
     footer2:
-      "Triasure helps you track, value, and expand your personal collection using AI. What began as a hackathon idea is now evolving into a full platform to connect collectors around the world.",
+      "Bauly helps you track, value, and expand your personal collection using AI. What began as a hackathon idea is now evolving into a full platform to connect collectors around the world.",
     footer3: "Built with 💡 during Barranqui-IA Hackathon",
     searchItems: "Search items...",
     tableImage: "Image",
@@ -194,9 +194,9 @@ export const translations = {
     cards: "Cartas",
     mangas: "Mangas",
     books: "Libros",
-    footer1: "Triasure — gestión de colecciones impulsada por IA",
+    footer1: "Bauly — gestión de colecciones impulsada por IA",
     footer2:
-      "Triasure te ayuda a rastrear, valorar y expandir tu colección personal usando IA. Lo que comenzó como una idea de hackathon está evolucionando en una plataforma completa para conectar coleccionistas alrededor del mundo.",
+      "Bauly te ayuda a rastrear, valorar y expandir tu colección personal usando IA. Lo que comenzó como una idea de hackathon está evolucionando en una plataforma completa para conectar coleccionistas alrededor del mundo.",
     footer3: "Hecho con 💡 durante el Hackathon Barranqui-IA",
     searchItems: "Buscar artículos...",
     tableImage: "Imagen",

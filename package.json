@@ -1,5 +1,5 @@
 {
-  "name": "hackathon2025",
+  "name": "bauly",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -39,8 +39,8 @@
     "@radix-ui/react-toggle-group": "^1.1.0",
     "@radix-ui/react-tooltip": "^1.1.2",
     "@supabase/auth-helpers-react": "^0.5.0",
-    "@supabase/ssr": "latest",
-    "@supabase/supabase-js": "latest",
+    "@supabase/ssr": "^0.7.0",
+    "@supabase/supabase-js": "^2.57.0",
     "@vercel/analytics": "^1.5.0",
     "autoprefixer": "10.4.20",
     "class-variance-authority": "^0.7.1",

@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useLanguage } from "@/context/languageContext";
 import { translations } from "@/lib/translations";
+import { GoogleSignInButton } from "@/components/ui/google-signin-button";
 
 export default function SignUp() {
   const [email, setEmail] = useState("");
@@ -160,6 +161,14 @@ export default function SignUp() {
         >
           {t.createAccount}
         </SubmitButton>
+      </div>
+      <div className="mt-6">
+        <h3>
+          O registrate con tu cuenta de Gmail
+        </h3>
+        <div className="mt-4">
+          <GoogleSignInButton />
+        </div>
       </div>
     </form>
   );

@@ -51,17 +51,17 @@ export const translationsLanding = {
         comicCollector: "Comic Collector",
         tradingCardCollector: "Trading Card Collector",
         vintageTechCollector: "Vintage Tech Collector",
-        vynilTestimonials: 'TRIASURE revolutionized how I manage my vinyl collection. The AI recognition saves me hours of manual data entry, and I love being able to showcase my rarest finds.',
-        comicTestimonials: 'As a comic book enthusiast, I\'ve tried dozens of apps to catalog my collection. Nothing comes close to TRIASURE\'s ease of use and accuracy in identifying even obscure editions.',
+        vynilTestimonials: 'Bauly revolutionized how I manage my vinyl collection. The AI recognition saves me hours of manual data entry, and I love being able to showcase my rarest finds.',
+        comicTestimonials: 'As a comic book enthusiast, I\'ve tried dozens of apps to catalog my collection. Nothing comes close to Bauly\'s ease of use and accuracy in identifying even obscure editions.',
         tradingCardTestimonials: 'The community features are outstanding. I\'ve connected with fellow collectors and even found rare trading cards I\'ve been hunting for years through the forums.',
-        vintageTechTestimonials: 'From vintage cameras to retro gaming, TRIASURE handles my diverse collection perfectly. The custom fields let me track exactly what matters for each category.',
+        vintageTechTestimonials: 'From vintage cameras to retro gaming, Bauly handles my diverse collection perfectly. The custom fields let me track exactly what matters for each category.',
 
         ready: "Ready to Transform Your Collection?",
-        joinTriasure: "Join TRIASURE today and discover a new way to catalog, organize, and showcase your treasured collectibles.",
+        joinBauly: "Join Bauly today and discover a new way to catalog, organize, and showcase your treasured collectibles.",
         getStartedFree: "Get Started now",
         // noCreditCard: "No credit card required. Free plan available.",
 
-        triasureDescription: "AI-powered cataloging for collectors. Organize, showcase, and connect with fellow enthusiasts.",
+        BaulyDescription: "AI-powered cataloging for collectors. Organize, showcase, and connect with fellow enthusiasts.",
         features: "Features",
         company: "Company",
         support: "Support",
@@ -84,7 +84,7 @@ export const translationsLanding = {
         privacyPolicy: "Privacy Policy",
         termsOfService: "Terms of Service",
 
-        allRightsReserved: "TRIASURE. Todos los derechos reservados.",
+        allRightsReserved: "Bauly. Todos los derechos reservados.",
     },
 
     es: {
@@ -139,17 +139,17 @@ export const translationsLanding = {
         comicCollector: "Coleccionista de comics",
         tradingCardCollector: "Coleccionista de tarjetas colecionables",
         vintageTechCollector: "Coleccionista de tecnología vintage",
-        vynilTestimonials: 'TRIASURE revolucionó cómo gestiono mi colección de vinilos. La reconocimiento por IA me ahorró horas de entrada manual de datos, y me encanta poder exhibir mis hallazgos más raros.',
-        comicTestimonials: 'Como entusiasta de cómics, he probado decenas de aplicaciones para catalogar mi colección. Nada se acerca a la facilidad de TRIASURE y la precisión de la identificación incluso de ediciones raras.',
+        vynilTestimonials: 'Bauly revolucionó cómo gestiono mi colección de vinilos. La reconocimiento por IA me ahorró horas de entrada manual de datos, y me encanta poder exhibir mis hallazgos más raros.',
+        comicTestimonials: 'Como entusiasta de cómics, he probado decenas de aplicaciones para catalogar mi colección. Nada se acerca a la facilidad de Bauly y la precisión de la identificación incluso de ediciones raras.',
         tradingCardTestimonials: 'Las características de la comunidad son excelentes. He conectado con coleccionistas y incluso encontré tarjetas raras que había estado buscando durante años a través de los foros.',
-        vintageTechTestimonials: 'Desde cámaras vintage hasta juegos retro, TRIASURE maneja mi colección diversa perfectamente. Los campos personalizados me permiten rastrear exactamente lo que importa para cada categoría.',
+        vintageTechTestimonials: 'Desde cámaras vintage hasta juegos retro, Bauly maneja mi colección diversa perfectamente. Los campos personalizados me permiten rastrear exactamente lo que importa para cada categoría.',
 
         ready: "¿Listo para transformar tu colección?",
-        joinTriasure: "Únete a TRIASURE hoy y descubre una nueva forma de catalogar, organizar y exhibir tus tesoros valiosos.",
+        joinBauly: "Únete a Bauly hoy y descubre una nueva forma de catalogar, organizar y exhibir tus tesoros valiosos.",
         getStartedFree: "Comienza ahora",
         // noCreditCard: "No se requiere tarjeta de crédito. Plan gratuito disponible.",
 
-        triasureDescription: "Catalogación con IA para coleccionistas. Organiza, exhibe y conecta con otros entusiastas.",
+        BaulyDescription: "Catalogación con IA para coleccionistas. Organiza, exhibe y conecta con otros entusiastas.",
         features: "Características",
         company: "Empresa",
         support: "Soporte",
@@ -172,6 +172,6 @@ export const translationsLanding = {
         privacyPolicy: "Política de privacidad",
         termsOfService: "Términos de servicio",
 
-        allRightsReserved: "TRIASURE. Todos los derechos reservados.",
+        allRightsReserved: "Bauly. Todos los derechos reservados.",
     }
 }

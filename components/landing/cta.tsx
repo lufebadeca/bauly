@@ -54,7 +54,7 @@ export function CTA() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto mb-10"
             >
-              {t.joinTriasure}
+              {t.joinBauly}
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}

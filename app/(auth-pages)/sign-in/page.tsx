@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/languageContext";
 import { translations } from "@/lib/translations";
 import { useEffect, useState } from "react";
+import { GoogleSignInButton } from "@/components/ui/google-signin-button";
 
 export default function Login({
   searchParams: searchParamsPromise,
@@ -63,6 +64,19 @@ export default function Login({
           {t.signIn}
         </SubmitButton>
         <FormMessage message={searchParams} />
+      </div>
+      <div className="relative my-6">
+        <div className="absolute inset-0 flex items-center">
+          <span className="w-full border-t" />
+        </div>
+        <div className="relative flex justify-center text-xs uppercase">
+          <span className="bg-background px-2 text-muted-foreground">
+            O inicia sesión con
+          </span>
+        </div>
+      </div>
+      <div className="mt-4">
+        <GoogleSignInButton />
       </div>
     </form>
   );

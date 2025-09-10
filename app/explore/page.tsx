@@ -14,7 +14,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import Image from "next/image";
-import { Footer } from "@/components/landing/footer";
 import Link from "next/link";
 import { ItemType, Vinyl, CardItem, Book, Manga, Other } from "@/types/types";
 
@@ -693,7 +692,6 @@ export default function ExplorePage() {
         )}
       </div>
 
-      <Footer />
     </div>
   );
 }

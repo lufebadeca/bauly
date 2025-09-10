@@ -19,7 +19,6 @@ import { createClient } from "@/utils/supabase/client";
 import { useLanguage } from "@/context/languageContext";
 import { translations } from "@/lib/translations";
 import { trackMarketplaceClick, trackCartClick } from "@/utils/analytics";
-import { CartDropdown } from "./CartDropdown";
 import Image from "next/image";
 import {
   Sheet,
@@ -157,11 +156,11 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/explore">{t.explore}</Link>
       </Button>
 
-      <Button asChild size="sm" variant="outline">
+      {/* <Button asChild size="sm" variant="outline">
         <Link href="/marketplace" onClick={handleMarketplaceClick}>
           Marketplace
         </Link>
-      </Button>
+      </Button> */}
 
       <Button asChild size="sm" variant="outline">
         <Link href="/protected/loadPicture/4">{t.scan}</Link>
@@ -230,7 +229,6 @@ export default function NavbarFinal({ user }: { user: any }) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <CartDropdown />
     </div>
   );
 
@@ -242,11 +240,11 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/explore">{t.explore}</Link>
       </Button>
 
-      <Button asChild size="sm" variant="outline">
+      {/* <Button asChild size="sm" variant="outline">
         <Link href="/marketplace" onClick={handleMarketplaceClick}>
           Marketplace
         </Link>
-      </Button>
+      </Button> */}
 
       <Button asChild size="sm" variant="outline">
         <Link href="/sign-in">{t.signIn}</Link>
@@ -255,7 +253,6 @@ export default function NavbarFinal({ user }: { user: any }) {
       <Button asChild size="sm" variant="default">
         <Link href="/sign-up">{t.signUp}</Link>
       </Button>
-      <CartDropdown />
     </div>
   );
 
@@ -298,9 +295,6 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/protected/loadPicture/4">{t.scan}</Link>
       </Button>
 
-      <div className="py-1">
-        <CartDropdown />
-      </div>
       <div className="border-t pt-3 mt-2">
         <div className="flex items-center gap-2 mb-3 px-2">
           <User className="h-4 w-4" />
@@ -395,9 +389,6 @@ export default function NavbarFinal({ user }: { user: any }) {
         </Link>
       </Button>
 
-      <div className="py-1">
-        <CartDropdown />
-      </div>
 
       <div className="border-t pt-3 mt-2">
         <div className="flex flex-col gap-2">
@@ -438,7 +429,7 @@ export default function NavbarFinal({ user }: { user: any }) {
               height={60}
               className="rounded-full"
             />
-            {/* <span className="text-xl font-bold">TRIASURE</span> */}
+            {/* <span className="text-xl font-bold">bauly</span> */}
           </Link>
         </div>
 

@@ -1,7 +1,8 @@
 import React, { useState } from "react";
+import { TranslationFunction } from "@/types/translations";
 
 interface HeroChatProps {
-  t: (key: string) => string;
+  t: TranslationFunction;
 }
 
 export const HeroChat: React.FC<HeroChatProps> = ({ t }) => {

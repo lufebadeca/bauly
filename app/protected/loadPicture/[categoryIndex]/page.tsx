@@ -94,16 +94,21 @@ export default function ElementoPage() {
 
     console.log("opcion denro de main es", opcion);
 
-    language == "en"
-      ? (geminiPropmt = `Analyze this ${opcion.clase.en} and return a JSON taking into account the following elements: ${opcion.campos.en.join(", ")}. If you don't find any field, return it as null, except for the price, which should be a number in COP.`)
-      : (Propmt = `Analiza este ${opcion.clase.es} y devuelve un JSON teniendo en cuenta los siguientes elementos: ${opcion.campos.es.join(", ")}. Si no encuentras algún campo, devuélvelo como null, excepto el precio, que debe ser un numero en COP.`);
-    console.log(Propmt);
+    const geminiPrompt = language === "en"
+      ? `Analyze this ${opcion.clase.en} and return a JSON taking into account the following elements: ${opcion.campos.en.join(", ")}. If you don't find any field, return it as null, except for the price, which should be a number in COP.`
+      : `Analiza este ${opcion.clase.es} y devuelve un JSON teniendo en cuenta los siguientes elementos: ${opcion.campos.es.join(", ")}. Si no encuentras algún campo, devuélvelo como null, excepto el precio, que debe ser un numero en COP.`;
+    console.log(geminiPrompt);
 
     const response = await ai.models.generateContent({
       // model: "gemini-2.5-pro-exp-03-25" pago
       // "gemini-2.0-flash" gratis
       model: geminiModel,
-      contents: [createUserContent([geminiPropmt, ...contents])],
+      contents: [
+        createUserContent([
+          geminiPrompt,
+          ...contents
+        ])
+      ],
     });
 
     console.log(response.text);

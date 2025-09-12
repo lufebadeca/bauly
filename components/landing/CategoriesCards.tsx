@@ -2,12 +2,15 @@ import React from "react";
 import { categories as allCategories } from "@/utils/categories/categories";
 import { useLanguage } from "@/context/languageContext";
 
+type LanguageKey = 'es' | 'en';
+
 interface CategoriesCardsProps {
   t: (key: string) => string;
 }
 
 export const CategoriesCards: React.FC<CategoriesCardsProps> = ({ t }) => {
-  const { language } = useLanguage ? useLanguage() : { language: "es" };
+  const languageContext = useLanguage ? useLanguage() : { language: "es" as LanguageKey };
+  const language = languageContext.language as LanguageKey;
   return (
     <section className="w-full py-12 bg-gradient-to-t from-[#ED1C24]/60 via-black/90 to-pink-900/60 flex flex-col items-center">
       <h2 className="text-2xl md:text-3xl font-bold text-white mb-10">

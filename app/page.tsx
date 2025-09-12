@@ -7,6 +7,8 @@ import { LandingCTA } from '@/components/landing/LandingCTA';
 import { translationsLandingNew } from '@/lib/translations-landing-new';
 import { useEffect, useState } from 'react';
 
+type TranslationKey = keyof typeof translationsLandingNew.es;
+
 export default function Home() {
   const [lang, setLang] = useState<'es' | 'en'>('es');
 
@@ -16,7 +18,10 @@ export default function Home() {
     setLang(browserLang as 'es' | 'en');
   }, []);
 
-  const t = (key: string) => translationsLandingNew[lang][key] || key;
+  const t = (key: string): string => {
+    const translations = translationsLandingNew[lang] as Record<string, string>;
+    return translations[key] || key;
+  };
 
   return (
     <div className="flex flex-col min-h-screen bg-white">

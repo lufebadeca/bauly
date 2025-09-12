@@ -1,6 +1,15 @@
 import React from "react";
 import { useLanguage } from "@/context/languageContext";
 
+type LanguageKey = 'es' | 'en';
+
+interface CategoryItem {
+  key: string;
+  label: Record<LanguageKey, string>;
+  desc: Record<LanguageKey, string>;
+  image: string;
+}
+
 const categories = [
   { key: "vinyls", label: { es: "Vinilos", en: "Vinyls" }, desc: { es: "Discos clásicos y modernos.", en: "Classic and modern records." }, image: "/cat-vinyls.jpg" },
   { key: "cassettes", label: { es: "Cassettes", en: "Cassettes" }, desc: { es: "Cintas magnéticas y rarezas.", en: "Magnetic tapes and rarities." }, image: "/cat-cassettes.jpg" },
@@ -17,14 +26,15 @@ const categories = [
 ];
 
 export const CategoriesGrid: React.FC = () => {
-  const { language } = useLanguage ? useLanguage() : { language: "es" };
+  const languageContext = useLanguage ? useLanguage() : { language: "es" as LanguageKey };
+  const language = languageContext.language as LanguageKey;
 
   return (
     <section className="w-full py-12 bg-white flex flex-col items-center px-4 sm:px-6 lg:px-8 border-t border-gray-100">
       <h2 className="text-2xl md:text-3xl font-bold text-black mb-10">
         Lo que guarda <span className="text-[#ED1C24]">Bauly</span>
       </h2>
-      <div className="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-2 md:px-0">
+      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-2 md:px-0">
         {categories.map((cat) => (
           <div
             key={cat.key}

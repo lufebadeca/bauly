@@ -1,6 +1,14 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/context/languageContext";
 
+type LanguageKey = 'es' | 'en';
+
+interface CategoryItem {
+  key: string;
+  label: Record<LanguageKey, string>;
+  image: string;
+}
+
 const categories = [
   { key: "vinyls", label: { es: "Vinilos", en: "Vinyls" }, image: "/cat-vinyls.jpg" },
   { key: "cassettes", label: { es: "Cassettes", en: "Cassettes" }, image: "/cat-cassettes.jpg" },
@@ -15,14 +23,15 @@ const categories = [
 ];
 
 export const CategoriesCarousel: React.FC = () => {
-  const { language } = useLanguage ? useLanguage() : { language: "es" };
+  const languageContext = useLanguage ? useLanguage() : { language: "es" as LanguageKey };
+  const language = languageContext.language as LanguageKey;
   const [active, setActive] = useState(4); // centro inicial
 
   const handleLeft = () => setActive((prev) => (prev > 0 ? prev - 1 : prev));
   const handleRight = () => setActive((prev) => (prev < categories.length - 1 ? prev + 1 : prev));
 
   return (
-    <section className="w-full py-12 bg-gradient-to-t from-[#ED1C24]/60 via-black/90 to-pink-900/60 flex flex-col items-center">
+    <section className="w-full py-16 bg-gradient-to-t from-[#ED1C24]/60 via-black/90 to-pink-900/60 flex flex-col items-center">
       <h2 className="text-2xl md:text-3xl font-bold text-white mb-10">
         Lo que guarda <span className="text-[#ED1C24]">Bauly</span>
       </h2>
@@ -48,29 +57,30 @@ export const CategoriesCarousel: React.FC = () => {
             return (
               <div
                 key={cat.key}
-                className={`transition-all duration-500 flex-shrink-0 rounded-3xl shadow-2xl border-2 border-[#ED1C24] bg-black/70 backdrop-blur-lg overflow-hidden cursor-pointer ${blur}`}
+                className={`transition-all duration-500 flex-shrink-0 rounded-3xl shadow-2xl border-2 border-[#ED1C24] bg-black/70 backdrop-blur-lg overflow-hidden cursor-pointer ${blur} group`}
                 style={{
-                  width: offset === 0 ? 270 : 180,
-                  height: offset === 0 ? 340 : 220,
+                  width: offset === 0 ? 300 : 200,
+                  height: offset === 0 ? 380 : 260,
                   transform: `scale(${scale}) translateY(${offset === 0 ? "0" : "40px"})`,
                   zIndex: z,
-                  marginLeft: offset < 0 ? 0 : -40,
-                  marginRight: offset > 0 ? 0 : -40,
-                  boxShadow: offset === 0 ? "0 8px 32px 0 #ED1C2455" : "0 2px 8px 0 #0006",
+                  marginLeft: offset < 0 ? 0 : -60,
+                  marginRight: offset > 0 ? 0 : -60,
+                  boxShadow: offset === 0 ? "0 20px 40px 0 #ED1C2577" : "0 5px 15px 0 #00000099",
                   opacity: Math.abs(offset) > 2 ? 0 : 1,
+                  transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)'
                 }}
                 onClick={() => setActive(idx)}
               >
-                <div className="w-full h-44 md:h-52 overflow-hidden">
+                <div className="w-full h-56 md:h-64 overflow-hidden">
                   <img
                     src={cat.image}
                     alt={cat.label[language]}
-                    className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                    className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
                     loading="lazy"
                   />
                 </div>
-                <div className="flex flex-col items-center justify-center p-4">
-                  <span className="text-lg md:text-2xl font-bold text-white text-center drop-shadow mb-1">
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
+                  <span className="text-lg md:text-xl font-bold text-white text-center drop-shadow-lg">
                     {cat.label[language]}
                   </span>
                 </div>

@@ -10,9 +10,13 @@ export const Footer = () => {
   return (
     <footer className="w-full bg-card border-t py-10 px-6 text-center text-sm text-gray-600 dark:text-gray-400">
       <div className="max-w-5xl mx-auto flex flex-col items-center gap-4">
-        <p className="text-base font-semibold text-gray-800 dark:text-white">
-          {t.footer1}
-        </p>
+        <div className="w-32 h-auto mb-2">
+          <img 
+            src="/bauly-footer.png" 
+            alt="Bauly" 
+            className="w-full h-auto"
+          />
+        </div>
 
         <p className="max-w-xl">{t.footer2}</p>
 

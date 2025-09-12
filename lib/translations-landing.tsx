@@ -1,5 +1,19 @@
 export const translationsLanding = {
     en: {
+        hero: {
+            title1: "The AI for",
+            title2: "collectors",
+            subtitle: "From vinyls to comics and figures, discover and enhance the value of your collection.",
+            joinButton: "Join Now",
+            exploreButton: "Explore"
+        },
+        cta: {
+            title1: "Join the",
+            title2: "largest community of collectors",
+            title3: "in Latin America",
+            description: "Connect, learn and share with thousands of collectors.",
+            highlight: "Make history with Bauly!"
+        },
         discover: "Discover and Share Your",
         uniqueCollections: "Unique Collections",
         join: "Join the future of collecting. Connect with fellow enthusiasts and showcase your treasures in an immersive digital experience.",
@@ -88,6 +102,20 @@ export const translationsLanding = {
     },
 
     es: {
+        hero: {
+            title1: "La IA de los",
+            title2: "coleccionistas",
+            subtitle: "De vinilos a cómics y figuras, conoce y potencia el valor de tu colección.",
+            joinButton: "Únete ahora",
+            exploreButton: "Explorar"
+        },
+        cta: {
+            title1: "Únete a la comunidad",
+            title2: "más grande de coleccionistas",
+            title3: "de Latam",
+            description: "Conecta, aprende y comparte con miles de coleccionistas.",
+            highlight: "¡Haz historia con Bauly!"
+        },
         discover: "Descubre y comparte tus",
         uniqueCollections: "Colecciones únicas",
         join: "Únete al futuro de la colección. Conéctate con entusiastas y exhibe tus tesoros en una experiencia digital inmersiva.",

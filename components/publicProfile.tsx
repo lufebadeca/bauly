@@ -264,14 +264,19 @@ export default function Profile({ userId }: { userId: string }) {
     id: profile?.id || "",
     nombre: profile?.nombre || "",
     apellido: profile?.apellido || "",
-    avatar_url: `https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url}`,
+    email: profile?.email || "",
+    photo_profile: profile?.photo_profile || "/default-avatar.png",
+    photo_banner: profile?.photo_banner || "/default-banner.jpg",
     bio: profile?.bio || "",
     genero: profile?.genero || "",
-    fecha_nacimiento: profile?.fecha_nacimiento || "",
+    fecha_nacimiento: profile?.fecha_nacimiento || null,
     pais: profile?.pais || "",
     ciudad: profile?.ciudad || "",
-    followers: 0,
-    following: 0,
+    rol: profile?.rol || "usuario",
+    fecha_creacion: profile?.fecha_creacion || "",
+    fecha_actualizacion: profile?.fecha_actualizacion || "",
+    followers: followStats.followersCount,
+    following: followStats.followingCount,
     collections: 0,
   };
 
@@ -468,20 +473,31 @@ export default function Profile({ userId }: { userId: string }) {
           <div className="container mx-auto px-4 py-8">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
               {/* Avatar */}
-              <div className="relative">
+              <div className="relative border-2 border-primary">
                 <img
                   src={
-                    userProfile.avatar_url + "?t=" + new Date().getTime() ||
-                    "/icons/logo1.jpg"
-                  } //para forzar browser de recargar img
+                    userProfile.photo_profile 
+                      ? userProfile.photo_profile.startsWith('http')
+                        ? userProfile.photo_profile.includes('googleusercontent.com')
+                          ? userProfile.photo_profile.replace(/=s\d+(-c)?$/, '=s400-c')
+                          : userProfile.photo_profile
+                        : `https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/avatars/${userProfile.photo_profile}`
+                      : "null"
+                  }
                   alt="Profile"
                   width={160}
                   height={160}
-                  className="rounded-full border-4 border-white shadow-lg"
+                  className="shadow-lg object-cover w-40 h-40"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = "null";
+                    target.onerror = null;
+                    console.error('Error al cargar la imagen de perfil:', userProfile.photo_profile);
+                  }}
                 />
-                {authUser?.id === userId && (
+                {/* {authUser?.id === userId && (
                   <EditProfilePicModal profile={userProfile} />
-                )}
+                )} */}
               </div>
 
               {/* Profile Info */}
@@ -494,6 +510,9 @@ export default function Profile({ userId }: { userId: string }) {
                     {authUser?.id === userId && (
                       <EditProfileDataModal profile={userProfile} type="icon" />
                     )}
+                    {/* {authUser?.id === userId && (
+                      <EditProfilePicModal profile={userProfile} />
+                    )} */}
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Button
@@ -508,6 +527,7 @@ export default function Profile({ userId }: { userId: string }) {
                         <p>{t.shareProfile}</p>
                       </TooltipContent>
                     </Tooltip>
+                    
                   </div>
                   {authUser?.id && authUser.id !== userId && (
                     <FollowButton
@@ -560,28 +580,7 @@ export default function Profile({ userId }: { userId: string }) {
 
                 {/* Action Buttons */}
                 <article className="flex flex-col md:flex-row justify-center md:justify-start gap-6 mb-6">
-                  <div className="flex gap-1 md:gap-4 justify-center md:justify-start">
-                    {authUser?.id === userId && (
-                      <EditProfileDataModal
-                        profile={userProfile}
-                        type="button"
-                      />
-                    )}
-
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="outline"
-                          onClick={() => shareProfile(userProfile)}
-                        >
-                          {t.shareProfile}
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{t.shareProfile}</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </div>
+                  
 
                   <div className="flex gap-1 md:gap-4 justify-center md:justify-start">
                     {authUser?.id === userId && (
@@ -592,12 +591,7 @@ export default function Profile({ userId }: { userId: string }) {
                       </Link>
                     )}
 
-                    <Button
-                      className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white"
-                      onClick={handlePremiumClick}
-                    >
-                      Premium
-                    </Button>
+                    
                     {profile?.rol === "admin" && (
                       <Link href="/protected/reporte">
                         <Button className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white">

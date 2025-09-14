@@ -74,7 +74,7 @@ export default function EditarFotoModal({ profile }: { profile: any }) {
         <>
             <Button
                 size="sm"
-                className="absolute bottom-2 right-2 rounded-full bg-[#E84E8A] hover:bg-[#D43D79]"
+                className="absolute  rounded-full bg-primary hover:bg-secondary"
                 onClick={() => setOpen(true)}
             >
                 <ImCamera className="text-white size-4" />

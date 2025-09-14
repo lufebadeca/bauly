@@ -16,16 +16,21 @@ interface Profile {
   id: string;
   nombre: string;
   apellido: string;
-  genero?: string;
-  fecha_nacimiento?: string;
-  email?: string;
-  avatar?: string;
+  email: string;
+  photo_profile?: string;
+  photo_banner?: string;
   bio?: string;
+  genero?: string;
+  fecha_nacimiento?: string | null;
+  pais?: string;
+  ciudad?: string;
+  rol?: string;
+  fecha_creacion?: string;
+  fecha_actualizacion?: string;
   followers?: number;
   following?: number;
   collections?: number;
-  pais?: string;
-  ciudad?: string;
+  isFollowing?: boolean;
 }
 
 export default function EditarPerfilModal({

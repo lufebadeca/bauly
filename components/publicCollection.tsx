@@ -49,7 +49,7 @@ type UserProfile = {
   id: string;
   nombre: string;
   apellido: string;
-  avatar_url: string;
+  photo_profile: string;
 };
 
 type CollectionItem = {
@@ -78,6 +78,8 @@ export default function PublicCollection({
   const router = useRouter();
   const [nonEmptyCategories, setNonEmptyCategories] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  console.log("PublicCollection props:", { userId, categoryName });
 
   // Cargar las categorías no vacías
   useEffect(() => {
@@ -222,7 +224,7 @@ export default function PublicCollection({
         // Fetch user profile (userId and category from URL)
         const { data: profileData, error: profileError } = await supabase
           .from("usuarios")
-          .select("id, nombre, apellido, avatar_url")
+          .select("id, nombre, apellido, photo_profile")
           .eq("id", userId)
           .single();
 
@@ -321,9 +323,13 @@ export default function PublicCollection({
   return (
     <div className="container bg-card mx-auto px-4 py-8">
       <div className="flex items-center gap-4 mb-8">
-        {profile.avatar_url && (
+        {profile.photo_profile && (
           <img
-            src={`https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url}`}
+            src={
+              profile.photo_profile.includes("googleusercontent")
+                ? profile.photo_profile
+                : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${profile.photo_profile}`
+            }
             alt={`${profile.nombre}'s avatar`}
             width={64}
             height={64}
@@ -398,7 +404,7 @@ export default function PublicCollection({
                             <img
                               src={
                                 item.imagen_url
-                                  ? `https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/collection-pics/${item.imagen_url}`
+                                  ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/collection-pics/${item.imagen_url}`
                                   : "https://png.pngtree.com/...default-placeholder.png"
                               }
                               alt={item.titulo}
@@ -580,7 +586,7 @@ export default function PublicCollection({
                                     <Image
                                       src={
                                         item.imagen_url
-                                          ? `https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/collection-pics/${item.imagen_url}`
+                                          ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/collection-pics/${item.imagen_url}`
                                           : "/placeholder.png"
                                       }
                                       alt={item.titulo}

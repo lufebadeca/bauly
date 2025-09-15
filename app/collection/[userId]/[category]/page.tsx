@@ -9,5 +9,6 @@ type PageProps = {
 
 export default async function Page({ params }: PageProps) {
   const { userId, category } = await params;
+  console.log("Page params:", { userId, category });
   return <PublicCollection userId={userId} category={category} />;
 }

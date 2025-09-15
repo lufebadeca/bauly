@@ -284,7 +284,7 @@ export default function ExplorePage() {
     }
 
     // Construimos la URL sin codificar la ruta completa
-    const url = `https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/collection-pics/${folder}/${filename}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/collection-pics/${folder}/${filename}`;
     console.log("Generated URL:", url);
 
     return url;
@@ -691,7 +691,6 @@ export default function ExplorePage() {
           </div>
         )}
       </div>
-
     </div>
   );
 }

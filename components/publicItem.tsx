@@ -44,6 +44,8 @@ export default function PublicItem({
   const params = useParams();
   console.log("params", params);
 
+  console.log("SUPABASE_URL", process.env.NEXT_PUBLIC_SUPABASE_URL);
+
   const deleteItem = async () => {
     try {
       // Primero, obtener el usuario autenticado
@@ -150,7 +152,7 @@ export default function PublicItem({
       try {
         const { data: profileData, error: profileError } = await supabase
           .from("usuarios")
-          .select("id, nombre, apellido, avatar_url")
+          .select("id, nombre, apellido, photo_profile")
           .eq("id", userId)
           .single();
 
@@ -293,9 +295,13 @@ export default function PublicItem({
           href={`/profile/${itemData?.user_id || userId}`}
           className="flex items-center gap-4 hover:opacity-80 transition-opacity"
         >
-          {profile.avatar_url && (
+          {profile.photo_profile && (
             <img
-              src={`https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/avatars/${profile.avatar_url}`}
+              src={
+                profile.photo_profile.includes("googleusercontent")
+                  ? profile.photo_profile
+                  : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${profile.photo_profile}`
+              }
               alt={`${profile.nombre}'s avatar`}
               width={64}
               height={64}
@@ -335,7 +341,7 @@ export default function PublicItem({
               <img
                 src={
                   itemData.imagen_url
-                    ? `https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/collection-pics/${itemData.imagen_url}`
+                    ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/collection-pics/${itemData.imagen_url}`
                     : "https://png.pngtree.com/png-vector/20221125/ourmid/pngtree-illustration-of-a-flat-vector-icon-set-featuring-a-camera-symbol-and-a-placeholder-image-icon-vector-png-image_40968740.jpg"
                 }
                 alt={itemData.titulo}

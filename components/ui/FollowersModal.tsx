@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   Dialog,
@@ -17,20 +17,20 @@ interface User {
   id: string;
   nombre: string;
   apellido: string;
-  avatar_url?: string;
+  photo_profile?: string;
 }
 
 interface ApiUser {
   id: string;
   nombre: string;
   apellido: string;
-  avatar_url?: string;
+  photo_profile?: string;
   [key: string]: any; // Para otros campos que puedan venir de la API
 }
 
 interface FollowersModalProps {
   userId: string;
-  type: 'followers' | 'following';
+  type: "followers" | "following";
   count: number;
 }
 
@@ -41,24 +41,27 @@ export function FollowersModal({ userId, type, count }: FollowersModalProps) {
   const loadUsers = async () => {
     setIsLoading(true);
     try {
-      const response = type === 'followers' 
-        ? await getFollowers(userId)
-        : await getFollowing(userId);
-      
+      const response =
+        type === "followers"
+          ? await getFollowers(userId)
+          : await getFollowing(userId);
+
       if (Array.isArray(response)) {
         const validUsers: User[] = response.map((user: ApiUser) => ({
           id: String(user.id),
           nombre: String(user.nombre),
           apellido: String(user.apellido),
-          avatar_url: user.avatar_url ? String(user.avatar_url) : undefined
+          photo_profile: user.photo_profile
+            ? String(user.photo_profile)
+            : undefined,
         }));
         setUsers(validUsers);
       } else {
-        console.error('Invalid response format');
+        console.error("Invalid response format");
         setUsers([]);
       }
     } catch (error) {
-      console.error('Error loading users:', error);
+      console.error("Error loading users:", error);
       setUsers([]);
     } finally {
       setIsLoading(false);
@@ -87,7 +90,7 @@ export function FollowersModal({ userId, type, count }: FollowersModalProps) {
             users.map((user) => (
               <div key={user.id} className="flex items-center gap-4 px-4">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src={user.avatar_url} />
+                  <AvatarImage src={user.photo_profile} />
                   <AvatarFallback>
                     {user.nombre[0]}
                     {user.apellido[0]}

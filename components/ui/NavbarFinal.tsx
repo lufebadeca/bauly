@@ -273,7 +273,7 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/explore">{t.explore}</Link>
       </Button>
 
-      <Button
+      {/* <Button
         asChild
         size="sm"
         variant="outline"
@@ -283,7 +283,7 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/marketplace" onClick={handleMarketplaceClick}>
           Marketplace
         </Link>
-      </Button>
+      </Button> */}
 
       <Button
         asChild
@@ -377,7 +377,7 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/explore">{t.explore}</Link>
       </Button>
 
-      <Button
+      {/* <Button
         asChild
         size="sm"
         variant="outline"
@@ -387,8 +387,7 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/marketplace" onClick={handleMarketplaceClick}>
           Marketplace
         </Link>
-      </Button>
-
+      </Button> */}
 
       <div className="border-t pt-3 mt-2">
         <div className="flex flex-col gap-2">

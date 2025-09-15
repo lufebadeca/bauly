@@ -55,7 +55,7 @@ const getImageUrl = (
   }
 
   // Construimos la URL sin codificar la ruta completa
-  const url = `https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/collection-pics/${folder}/${filename}`;
+  const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/collection-pics/${folder}/${filename}`;
   console.log("Generated URL:", url);
 
   return url;
@@ -152,11 +152,11 @@ export default function FavoritesPage() {
           <Heart className="h-24 w-24 mx-auto mb-6 text-gray-300" />
           <h1 className="text-3xl font-bold mb-4">No tienes favoritos aún</h1>
           <p className="text-gray-600 mb-8">
-            ¡Explora nuestro marketplace y marca artículos como favoritos para
+            ¡Explora otras colecciones y marca artículos como favoritos para
             encontrarlos fácilmente más tarde!
           </p>
           <Button asChild size="lg">
-            <Link href="/marketplace">Explorar Marketplace</Link>
+            <Link href="/explore">Explorar </Link>
           </Button>
         </div>
       </div>
@@ -168,9 +168,9 @@ export default function FavoritesPage() {
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
         <Button variant="ghost" size="sm" asChild>
-          <Link href="/marketplace">
+          <Link href="/">
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Volver al Marketplace
+            Volver al inicio
           </Link>
         </Button>
         <div>

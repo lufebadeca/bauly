@@ -476,12 +476,12 @@ export default function Profile({ userId }: { userId: string }) {
               <div className="relative border-2 border-primary">
                 <img
                   src={
-                    userProfile.photo_profile 
-                      ? userProfile.photo_profile.startsWith('http')
-                        ? userProfile.photo_profile.includes('googleusercontent.com')
-                          ? userProfile.photo_profile.replace(/=s\d+(-c)?$/, '=s400-c')
-                          : userProfile.photo_profile
-                        : `https://tfnjwlvgomxdwudjqrzz.supabase.co/storage/v1/object/public/avatars/${userProfile.photo_profile}`
+                    userProfile
+                      ? userProfile?.photo_profile?.includes(
+                          "googleusercontent"
+                        )
+                        ? userProfile?.photo_profile
+                        : `https://jgfnvrysmvodrhjbkxtn.supabase.co/storage/v1/object/public/avatars/${userProfile?.photo_profile}`
                       : "null"
                   }
                   alt="Profile"
@@ -492,7 +492,10 @@ export default function Profile({ userId }: { userId: string }) {
                     const target = e.target as HTMLImageElement;
                     target.src = "null";
                     target.onerror = null;
-                    console.error('Error al cargar la imagen de perfil:', userProfile.photo_profile);
+                    console.error(
+                      "Error al cargar la imagen de perfil:",
+                      userProfile?.photo_profile
+                    );
                   }}
                 />
                 {/* {authUser?.id === userId && (
@@ -527,7 +530,6 @@ export default function Profile({ userId }: { userId: string }) {
                         <p>{t.shareProfile}</p>
                       </TooltipContent>
                     </Tooltip>
-                    
                   </div>
                   {authUser?.id && authUser.id !== userId && (
                     <FollowButton
@@ -580,8 +582,6 @@ export default function Profile({ userId }: { userId: string }) {
 
                 {/* Action Buttons */}
                 <article className="flex flex-col md:flex-row justify-center md:justify-start gap-6 mb-6">
-                  
-
                   <div className="flex gap-1 md:gap-4 justify-center md:justify-start">
                     {authUser?.id === userId && (
                       <Link href="/protected/loadPicture/4">
@@ -591,7 +591,6 @@ export default function Profile({ userId }: { userId: string }) {
                       </Link>
                     )}
 
-                    
                     {profile?.rol === "admin" && (
                       <Link href="/protected/reporte">
                         <Button className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white">

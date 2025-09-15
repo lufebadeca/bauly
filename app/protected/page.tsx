@@ -24,8 +24,8 @@ export default async function ProtectedPage() {
     <div className="max-w-4xl mx-auto p-4 md:p-8">
       <div className="mb-8">
         <div className="bg-accent text-sm p-3 px-5 rounded-md text-foreground flex gap-3 items-center">
-          <InfoIcon size="16" strokeWidth={2} />
-          <Dashboard />
+          {/* <InfoIcon size="16" strokeWidth={2} />
+          <Dashboard /> */}
         </div>
       </div>
 

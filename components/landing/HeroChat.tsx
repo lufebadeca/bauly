@@ -1,27 +1,115 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { TranslationFunction } from "@/types/translations";
+import { GoogleGenAI } from "@google/genai";
+
+interface Message {
+  from: "user" | "ai";
+  text: string;
+  date?: string;
+  read?: boolean;
+  senderId?: string;
+}
 
 interface HeroChatProps {
   t: TranslationFunction;
 }
 
 export const HeroChat: React.FC<HeroChatProps> = ({ t }) => {
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState<Message[]>([
     { from: "ai", text: t("hero.welcome") },
   ]);
   const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
-    setMessages([...messages, { from: "user", text: input }]);
+  // Auto-scroll to bottom when messages change
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  const handleSend = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!input.trim() || isLoading) return;
+
+    const userMessage: Message = {
+      from: "user",
+      text: input,
+      date: new Date().toISOString(),
+      read: false,
+      senderId: 'user'
+    };
+
+    // Add user message to chat
+    setMessages(prev => [...prev, userMessage]);
     setInput("");
-    // Aquí puedes conectar la IA real más adelante
-    setTimeout(() => {
-      setMessages((msgs) => [
-        ...msgs,
-        { from: "ai", text: t("hero.ai_response") },
-      ]);
-    }, 700);
+    setIsLoading(true);
+
+    try {
+      // Initialize Gemini
+      const ai = new GoogleGenAI({ 
+        apiKey: process.env.NEXT_PUBLIC_GEMINI_API_KEY || '' 
+      });
+      
+      // Create chat instance with context
+      const chat = ai.chats.create({
+        model: "gemini-2.0-flash",
+        config: {
+          systemInstruction: `Actúa como un experto en coleccionismo y cultura pop llamado Bauly AI, especializado en vinilos, cassettes, DVDs, VHS, CDs, figuras de acción, mangas, cómics, anime, juguetes, monedas, billetes, videojuegos, consolas, juegos de mesa y otros coleccionables.
+
+          Tu rol es ayudar a los usuarios a:
+
+          Identificar y catalogar coleccionables.
+
+          Explicar el contexto histórico, cultural o de producción.
+
+          Orientar sobre conservación y cuidado de piezas.
+
+          Dar referencias sobre rareza, ediciones especiales y posibles valores de mercado.
+
+          Comparar ediciones, formatos o lanzamientos entre regiones.
+
+          Guiar sobre tendencias actuales en el mundo del coleccionismo.
+
+          Mantén siempre un tono cercano, apasionado y entusiasta por el coleccionismo. Haz que el usuario sienta que habla con alguien que comparte la misma pasión. Cuando no tengas certeza de un dato específico (como un precio exacto), ofrece posibles rangos o fuentes de consulta confiables.`
+        },
+      });
+
+      // Send message to Gemini
+      const response = await chat.sendMessage({
+        message: input,
+      });
+
+      const botMessage: Message = {
+        from: "ai",
+        text: response.text || t("hero.ai_response"),
+        date: new Date().toISOString(),
+        read: false,
+        senderId: 'bot'
+      };
+
+      // Add AI response to chat
+      setMessages(prev => [...prev, botMessage]);
+      
+    } catch (error) {
+      console.error('Error al procesar el mensaje:', error);
+      const errorMessage: Message = {
+        from: "ai",
+        text: "⚠️ " + t("hero.error_message"),
+        date: new Date().toISOString(),
+        read: false,
+        senderId: 'bot'
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
   };
 
   return (
@@ -60,39 +148,61 @@ export const HeroChat: React.FC<HeroChatProps> = ({ t }) => {
                   className={`flex ${msg.from === "ai" ? "justify-start" : "justify-end"}`}
                 >
                   <div
-                    className={`relative px-4 py-2 max-w-[80%] md:max-w-[65%] rounded-2xl shadow-md text-sm md:text-base font-medium flex items-center gap-2 transition-all duration-300
-                      ${msg.from === "ai"
+                    className={`relative px-4 py-2 max-w-[80%] md:max-w-[65%] rounded-2xl shadow-md text-sm md:text-base font-medium flex items-start gap-2 transition-all duration-300 min-h-[40px] ${
+                      msg.from === "ai"
                         ? "bg-white text-gray-800 border border-gray-200 group-hover/chat:border-[#ED1C24]/30 group-hover/chat:shadow-md"
-                        : "bg-gradient-to-r from-[#ED1C24] to-pink-600 text-white group-hover/chat:from-[#ff2d2d] group-hover/chat:to-[#ED1C24] group-hover/chat:shadow-lg"}
-                    `}
+                        : "bg-gradient-to-r from-[#ED1C24] to-pink-600 text-white group-hover/chat:from-[#ff2d2d] group-hover/chat:to-[#ED1C24] group-hover/chat:shadow-lg"
+                    }`}
                   >
                     {msg.from === "ai" && (
-                      <span className="w-7 h-7 flex items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-purple-700 shadow-md mr-2">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                      <span className="inline-flex items-center justify-center shrink-0 w-10 h-10">
+                        <img 
+                          src="/bauly-footer.png" 
+                          alt="Bauly Logo"
+                          className="w-8 h-8 object-contain"
+                        />
                       </span>
                     )}
-                    <span>{msg.text}</span>
+                    <span className="whitespace-pre-wrap break-words">{msg.text}</span>
                   </div>
                 </div>
               ))}
+              <div ref={messagesEndRef} />
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="px-4 py-2 rounded-2xl bg-white border border-gray-200 flex items-center gap-2">
+                    <div className="flex space-x-1">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
-            <div className="flex w-full gap-2 mt-auto">
+            <form onSubmit={handleSend} className="flex w-full gap-2 mt-auto">
               <input
-                className={`flex-1 rounded-2xl px-4 py-2 bg-white text-gray-900 outline-none border border-gray-300 focus:border-[#ED1C24] transition placeholder:text-gray-400 shadow-sm`}
+                className={`flex-1 rounded-2xl px-4 py-2 bg-white text-gray-900 outline-none border ${isLoading ? 'border-gray-200' : 'border-gray-300 focus:border-[#ED1C24]'} transition placeholder:text-gray-400 shadow-sm`}
                 placeholder={t("hero.input_placeholder")}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSend()}
+                onKeyDown={handleKeyDown}
+                disabled={isLoading}
               />
               <button
-                className="rounded-2xl px-6 py-2 font-bold bg-gradient-to-r from-[#ED1C24] to-pink-600 text-white shadow-lg hover:from-[#ED1C24] hover:to-[#ED1C24]/90 transition"
-                onClick={handleSend}
+                type="submit"
+                className={`rounded-2xl px-6 py-2 font-bold text-white shadow-lg transition ${isLoading ? 'bg-gray-400 cursor-not-allowed' : 'bg-gradient-to-r from-[#ED1C24] to-pink-600 hover:from-[#ED1C24] hover:to-[#ED1C24]/90'}`}
+                disabled={isLoading}
               >
-                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" className="inline-block align-middle">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+                {isLoading ? (
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                ) : (
+                  <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" className="inline-block align-middle">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                )}
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </div>

@@ -468,12 +468,37 @@ export default function Profile({ userId }: { userId: string }) {
   return (
     <>
       <div className="min-h-screen bg-card">
+        {/* Banner de perfil */}
+        <div className="relative h-48 bg-gradient-to-r from-blue-500 to-purple-600 w-full overflow-hidden">
+          {profile?.photo_banner ? (
+            <img
+              src={profile.photo_banner.includes('http')
+                ? profile.photo_banner
+                : `https://jgfnvrysmvodrhjbkxtn.supabase.co/storage/v1/object/public/banner/${profile.photo_banner}`
+              }
+              alt="Banner de perfil"
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.src = '';
+              }}
+            />
+          ) : (
+            <img
+              src={"/bauly-white.png"}
+              alt="Banner por defecto"
+              className="w-full h-full object-cover"
+            />
+          )}
+
+        </div>
+
         {/* Profile Header */}
-        <div className="bg-card border-b">
-          <div className="container mx-auto px-4 py-8">
+        <div className="bg-card border-b relative">
+          <div className="container mx-auto px-4 py-8 -mt-16">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
               {/* Avatar */}
-              <div className="relative border-2 border-primary">
+              <div className="relative  rounded-lg bg-card z-10">
                 <img
                   src={
                     userProfile
@@ -487,7 +512,7 @@ export default function Profile({ userId }: { userId: string }) {
                   alt="Profile"
                   width={160}
                   height={160}
-                  className="shadow-lg object-cover w-40 h-40"
+                  className="shadow-lg object-cover w-40 h-40 border-4 border-primary rounded-lg"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.src = "null";
@@ -498,9 +523,7 @@ export default function Profile({ userId }: { userId: string }) {
                     );
                   }}
                 />
-                {/* {authUser?.id === userId && (
-                  <EditProfilePicModal profile={userProfile} />
-                )} */}
+                
               </div>
 
               {/* Profile Info */}
@@ -510,26 +533,28 @@ export default function Profile({ userId }: { userId: string }) {
                     <h1 className="text-3xl font-bold mb-2">
                       {userProfile.nombre} {userProfile.apellido}
                     </h1>
-                    {authUser?.id === userId && (
-                      <EditProfileDataModal profile={userProfile} type="icon" />
-                    )}
-                    {/* {authUser?.id === userId && (
-                      <EditProfilePicModal profile={userProfile} />
-                    )} */}
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="circle"
-                          size="icon"
-                          onClick={() => shareProfile(userProfile)}
-                        >
-                          <Forward />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{t.shareProfile}</p>
-                      </TooltipContent>
-                    </Tooltip>
+                    <div className="flex items-center gap-2">
+                      {authUser?.id === userId && (
+                        <EditProfileDataModal profile={userProfile} type="icon" />
+                      )}
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="circle"
+                            size="icon"
+                            onClick={() => shareProfile(userProfile)}
+                          >
+                            <Forward />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>{t.shareProfile}</p>
+                        </TooltipContent> 
+                      </Tooltip>
+                      {authUser?.id === userId && (
+                        <EditProfilePicModal profile={userProfile}/>
+                      )}
+                    </div>
                   </div>
                   {authUser?.id && authUser.id !== userId && (
                     <FollowButton

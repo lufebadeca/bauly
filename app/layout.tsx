@@ -19,6 +19,7 @@ import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/footer";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import Chat from "@/components/chat";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -129,6 +130,7 @@ export default async function RootLayout({
         <Toaster position="top-right" richColors />{" "}
         {/* 👈 necesario para mostrar los toasts */}
         <Analytics />
+        <Chat />
       </body>
     </html>
   );

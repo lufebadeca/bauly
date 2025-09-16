@@ -26,7 +26,7 @@ export function GoogleSignInButton() {
     <Button
       type="button"
       variant="outline"
-      className="w-full flex items-center justify-center gap-2"
+      className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-secondary"
       onClick={handleGoogleSignIn}
     >
       <FaGoogle className="h-4 w-4" />

@@ -485,7 +485,7 @@ export default function Profile({ userId }: { userId: string }) {
             />
           ) : (
             <img
-              src={"/bauly-white.png"}
+              src={""}
               alt="Banner por defecto"
               className="w-full h-full object-cover"
             />

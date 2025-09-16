@@ -517,7 +517,7 @@ export default function ExplorePage() {
                       getImageUrl(
                         item.imagen_url,
                         item.tipo === "otro"
-                          ? "otros"
+                          ? "others"
                           : (`${item.tipo}s` as any)
                       ) || ""
                     }

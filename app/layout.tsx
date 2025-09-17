@@ -130,7 +130,7 @@ export default async function RootLayout({
         <Toaster position="top-right" richColors />{" "}
         {/* 👈 necesario para mostrar los toasts */}
         <Analytics />
-        <Chat />
+        {/* <Chat /> */}
       </body>
     </html>
   );

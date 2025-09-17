@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import {
   Menu,
   User,
-  Settings,
   Heart,
   LogOut,
   Globe,
@@ -331,7 +330,7 @@ export default function NavbarFinal({ user }: { user: any }) {
             </Link>
           </Button>
 
-          <Button
+          {/* <Button
             asChild
             size="sm"
             variant="ghost"
@@ -342,7 +341,7 @@ export default function NavbarFinal({ user }: { user: any }) {
               <Settings className="h-4 w-4" />
               {t.settings}
             </Link>
-          </Button>
+          </Button> */}
 
           <form action={signOutAction} className="w-full">
             <Button

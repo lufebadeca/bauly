@@ -498,7 +498,7 @@ export default function Profile({ userId }: { userId: string }) {
           <div className="container mx-auto px-4 py-8 -mt-16">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
               {/* Avatar */}
-              <div className="relative rounded-lg bg-card z-10">
+              <div className="relative  rounded-full bg-card z-10">
                 <img
                   src={
                     userProfile
@@ -512,7 +512,7 @@ export default function Profile({ userId }: { userId: string }) {
                   alt="Profile"
                   width={160}
                   height={160}
-                  className="shadow-lg object-cover w-40 h-40 border-4 border-primary rounded-lg"
+                  className="shadow-lg object-cover w-40 h-40 border-4 border-primary rounded-full"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.src = "/default-avatar.png";

@@ -42,6 +42,9 @@ export async function GET(request: Request) {
     // Verificar si el usuario tiene un perfil en la base de datos
     if (user) {
       console.log("[AUTH_CALLBACK] Verificando perfil en la base de datos...");
+      console.log("[AUTH_CALLBACK] ID de usuario:", user.id);
+      console.log("[AUTH_CALLBACK] Email:", user.email);
+      
       const { data: profile, error: profileError } = await supabase
         .from("usuarios")
         .select("id")
@@ -51,11 +54,11 @@ export async function GET(request: Request) {
       console.log("[AUTH_CALLBACK] Resultado de búsqueda de perfil:", {
         profile,
         profileError,
+        profileErrorCode: profileError?.code
       });
 
       // Si el usuario no tiene perfil, crearlo
       if (!profile && profileError?.code === "PGRST116") {
-        // PGRST116 es el código para "no se encontraron resultados"
         console.log("[AUTH_CALLBACK] Creando nuevo perfil de usuario...");
         const now = new Date().toISOString();
         const nameParts = (
@@ -72,47 +75,65 @@ export async function GET(request: Request) {
           nombre,
           apellido,
           email: user.email,
-          photo_profile:
-            user.user_metadata?.picture || user.user_metadata?.photo_profile,
+          photo_profile: user.user_metadata?.picture || user.user_metadata?.photo_profile,
         });
 
-        const { data: newProfile, error: upsertError } = await supabase
-          .from("usuarios")
-          .insert({
-            id: user.id,
-            nombre: nombre,
-            apellido: apellido,
-            email: user.email || "",
-            photo_profile:
-              user.user_metadata?.picture ||
-              user.user_metadata?.photo_profile ||
-              null,
-            photo_banner: null,
-            bio: "",
-            fecha_creacion: now,
-            fecha_actualizacion: now,
-            genero: "",
-            fecha_nacimiento: null,
-            pais: "",
-            ciudad: "",
-            rol: "usuario",
-          })
-          .select()
-          .single();
+        try {
+          const { data: newProfile, error: upsertError } = await supabase
+            .from("usuarios")
+            .insert({
+              id: user.id,
+              nombre: nombre,
+              apellido: apellido,
+              email: user.email || "",
+              photo_profile:
+                user.user_metadata?.picture ||
+                user.user_metadata?.photo_profile ||
+                null,
+              photo_banner: null,
+              bio: "",
+              fecha_creacion: now,
+              fecha_actualizacion: now,
+              genero: "",
+              fecha_nacimiento: null,
+              pais: "",
+              ciudad: "",
+              rol: "usuario",
+            })
+            .select()
+            .single();
 
-        if (upsertError) {
-          console.error(
-            "[AUTH_CALLBACK] Error al crear perfil de usuario:",
-            upsertError
-          );
-        } else {
-          console.log(
-            "[AUTH_CALLBACK] Perfil de usuario creado exitosamente:",
-            newProfile
-          );
+          console.log("[AUTH_CALLBACK] Respuesta de la inserción:", {
+            data: newProfile,
+            error: upsertError,
+            status: upsertError?.code,
+            message: upsertError?.message,
+            details: upsertError?.details,
+            hint: upsertError?.hint
+          });
+
+          if (upsertError) {
+            console.error(
+              "[AUTH_CALLBACK] Error al crear perfil de usuario:",
+              upsertError
+            );
+            // Lanzar el error para ser capturado por el catch externo
+            throw upsertError;
+          } else {
+            console.log(
+              "[AUTH_CALLBACK] Perfil de usuario creado exitosamente:",
+              newProfile
+            );
+          }
+        } catch (insertError) {
+          console.error("[AUTH_CALLBACK] Error en el bloque try-catch de inserción:", insertError);
+          throw insertError; // Re-lanzar para que lo capture el catch externo
         }
       } else if (profile) {
         console.log("[AUTH_CALLBACK] El perfil ya existe:", profile);
+      } else if (profileError) {
+        console.error("[AUTH_CALLBACK] Error al verificar el perfil:", profileError);
+        throw profileError; // Lanzar el error para que lo capture el catch externo
       }
     }
 

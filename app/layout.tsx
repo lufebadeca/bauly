@@ -1,16 +1,7 @@
-import DeployButton from "@/components/ui/deploy-button";
-import { EnvVarWarning } from "@/components/ui/env-var-warning";
-import { ThemeSwitcher } from "@/components/ui/theme-switcher";
-import { hasEnvVars } from "@/utils/supabase/check-env-vars";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import Link from "next/link";
 import "./globals.css";
-import { PackageOpen } from "lucide-react";
 import { createClient } from "@/utils/supabase/server";
-import { Button } from "@/components/ui/button";
-import { signOutAction } from "@/app/actions";
-import { Badge } from "@/components/ui/badge";
 import NavbarFinal from "@/components/ui/NavbarFinal";
 import { LanguageProvider } from "@/context/languageContext";
 import { CartProvider } from "@/context/cartContext";

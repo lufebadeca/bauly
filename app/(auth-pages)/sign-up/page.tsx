@@ -1,7 +1,6 @@
 "use client";
 import { signUpAction } from "@/app/actions";
 import { useState } from "react";
-import { FormMessage, Message } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -163,9 +162,7 @@ export default function SignUp() {
         </SubmitButton>
       </div>
       <div className="mt-6">
-        <h3>
-          O registrate con tu cuenta de Gmail
-        </h3>
+        <h3>O registrate con tu cuenta de Gmail</h3>
         <div className="mt-4">
           <GoogleSignInButton />
         </div>

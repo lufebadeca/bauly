@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
-import { LuBadgeDollarSign } from "react-icons/lu";
 import EditProfilePicModal from "@/components/ui/editProfilePicModal";
 import EditProfileDataModal from "@/components/ui/editProfileDataModal";
 import { useLanguage } from "@/context/languageContext";

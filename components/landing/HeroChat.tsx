@@ -24,7 +24,16 @@ export const HeroChat: React.FC<HeroChatProps> = ({ t }) => {
 
   // Auto-scroll to bottom when messages change
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (!messagesEndRef.current) return;
+
+    const chatContainer = messagesEndRef.current.parentElement;
+    if (!chatContainer) return;
+
+    // Scroll the chat container to the bottom
+    chatContainer.scrollTo({
+      top: chatContainer.scrollHeight,
+      behavior: "smooth",
+    });
   }, [messages]);
 
   const handleSend = async (e?: React.FormEvent) => {
@@ -149,7 +158,7 @@ export const HeroChat: React.FC<HeroChatProps> = ({ t }) => {
                   <div
                     className={`relative px-4 py-2 max-w-[80%] md:max-w-[65%] rounded-2xl shadow-md text-sm md:text-base font-medium flex items-start gap-2 transition-all duration-300 min-h-[40px] ${
                       msg.from === "ai"
-                        ? "bg-card text-gray-800 border border-border group-hover/chat:border-[#ED1C24]/30 group-hover/chat:shadow-md"
+                        ? "bg-card text-muted-foreground border border-border group-hover/chat:border-[#ED1C24]/30 group-hover/chat:shadow-md"
                         : "bg-gradient-to-r from-[#ED1C24] to-pink-600 text-card group-hover/chat:from-[#ff2d2d] group-hover/chat:to-[#ED1C24] group-hover/chat:shadow-lg"
                     }`}
                   >
@@ -192,7 +201,7 @@ export const HeroChat: React.FC<HeroChatProps> = ({ t }) => {
             </div>
             <form onSubmit={handleSend} className="flex w-full gap-2 mt-auto">
               <input
-                className={`flex-1 rounded-2xl px-4 py-2 bg-card text-accent outline-none border ${isLoading ? "border-border" : "border-muted-foreground/60 focus:border-[#ED1C24]"} transition placeholder:text-gray-400 shadow-sm`}
+                className={`flex-1 rounded-2xl px-4 py-2 bg-card text-muted-foreground outline-none border ${isLoading ? "border-border" : "border-muted-foreground/60 focus:border-[#ED1C24]"} transition placeholder:text-muted-foreground/60 shadow-sm`}
                 placeholder={t("hero.input_placeholder")}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}

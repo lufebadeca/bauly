@@ -346,7 +346,7 @@ export default function Profile({ userId }: { userId: string }) {
       }
 
       // Copiar el enlace al portapapeles
-      const profileUrl = `https://triasure-ai.vercel.app/profile/${profile.id}`;
+      const profileUrl = `https://bauly.vercel.app/profile/${profile.id}`;
       await navigator.clipboard.writeText(profileUrl);
       console.log("Enlace del perfil copiado:", profileUrl);
       toast.success(
@@ -472,25 +472,25 @@ export default function Profile({ userId }: { userId: string }) {
         <div className="relative h-48 bg-gradient-to-r from-blue-500 to-purple-600 w-full overflow-hidden">
           {profile?.photo_banner ? (
             <img
-              src={profile.photo_banner.includes('http')
-                ? profile.photo_banner
-                : `https://jgfnvrysmvodrhjbkxtn.supabase.co/storage/v1/object/public/banner/${profile.photo_banner}`
+              src={
+                profile.photo_banner.includes("http")
+                  ? profile.photo_banner
+                  : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/banner/${profile.photo_banner}`
               }
               alt="Banner de perfil"
               className="w-full h-full object-cover"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
-                target.src = '';
+                target.src = "/default-banner.png";
               }}
             />
           ) : (
             <img
-              src={""}
+              src={"/default-banner.png"}
               alt="Banner por defecto"
               className="w-full h-full object-cover"
             />
           )}
-
         </div>
 
         {/* Profile Header */}
@@ -498,7 +498,7 @@ export default function Profile({ userId }: { userId: string }) {
           <div className="container mx-auto px-4 py-8 -mt-16">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
               {/* Avatar */}
-              <div className="relative  rounded-lg bg-card z-10">
+              <div className="relative rounded-lg bg-card z-10">
                 <img
                   src={
                     userProfile
@@ -506,8 +506,8 @@ export default function Profile({ userId }: { userId: string }) {
                           "googleusercontent"
                         )
                         ? userProfile?.photo_profile
-                        : `https://jgfnvrysmvodrhjbkxtn.supabase.co/storage/v1/object/public/avatars/${userProfile?.photo_profile}`
-                      : "null"
+                        : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${userProfile?.photo_profile}`
+                      : "/default-avatar.png"
                   }
                   alt="Profile"
                   width={160}
@@ -515,7 +515,7 @@ export default function Profile({ userId }: { userId: string }) {
                   className="shadow-lg object-cover w-40 h-40 border-4 border-primary rounded-lg"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    target.src = "null";
+                    target.src = "/default-avatar.png";
                     target.onerror = null;
                     console.error(
                       "Error al cargar la imagen de perfil:",
@@ -523,7 +523,6 @@ export default function Profile({ userId }: { userId: string }) {
                     );
                   }}
                 />
-                
               </div>
 
               {/* Profile Info */}
@@ -535,7 +534,10 @@ export default function Profile({ userId }: { userId: string }) {
                     </h1>
                     <div className="flex items-center gap-2">
                       {authUser?.id === userId && (
-                        <EditProfileDataModal profile={userProfile} type="icon" />
+                        <EditProfileDataModal
+                          profile={userProfile}
+                          type="icon"
+                        />
                       )}
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -549,10 +551,10 @@ export default function Profile({ userId }: { userId: string }) {
                         </TooltipTrigger>
                         <TooltipContent>
                           <p>{t.shareProfile}</p>
-                        </TooltipContent> 
+                        </TooltipContent>
                       </Tooltip>
                       {authUser?.id === userId && (
-                        <EditProfilePicModal profile={userProfile}/>
+                        <EditProfilePicModal profile={userProfile} />
                       )}
                     </div>
                   </div>

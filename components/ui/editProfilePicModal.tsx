@@ -6,14 +6,18 @@ import { X } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { ImCamera } from "react-icons/im";
 import { useLanguage } from "@/context/languageContext";
-import { translations } from "@/lib/translations";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface UploadSectionProps {
   title: string;
   file: File | null;
   onFileChange: (file: File | null) => void;
   currentImage?: string | null;
-  bucket: 'avatars' | 'banner';
+  bucket: "avatars" | "banner";
   language: string;
 }
 
@@ -29,7 +33,7 @@ const UploadSection = ({
     <h3 className="font-medium">{title}</h3>
     <div className="p-4 border-2 border-primary rounded-lg">
       <div className="flex flex-col md:flex-row gap-4 items-center">
-        <div className="w-24 h-24 bg-gray-100 rounded-md overflow-hidden flex-shrink-0">
+        <div className="w-24 h-24 bg-muted rounded-md overflow-hidden flex-shrink-0">
           {file ? (
             <img
               src={URL.createObjectURL(file)}
@@ -38,24 +42,25 @@ const UploadSection = ({
             />
           ) : currentImage ? (
             <img
-              src={currentImage.includes('http')
-                ? currentImage
-                : `https://jgfnvrysmvodrhjbkxtn.supabase.co/storage/v1/object/public/${bucket}/${currentImage}`
+              src={
+                currentImage.includes("http")
+                  ? currentImage
+                  : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${bucket}/${currentImage}`
               }
               alt="Current"
               className="w-full h-full object-cover"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
-                target.src = '/placeholder-user.jpg';
+                target.src = "/placeholder-user.jpg";
               }}
             />
           ) : (
-            <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-              <span className="text-gray-400">No image</span>
+            <div className="w-full h-full bg-muted flex items-center justify-center">
+              <span className="text-muted">No image</span>
             </div>
           )}
         </div>
-        
+
         <div className="flex-1 w-full">
           <label className="block w-full">
             <span className="sr-only">
@@ -65,7 +70,7 @@ const UploadSection = ({
               type="file"
               accept="image/*"
               onChange={(e) => onFileChange(e.target.files?.[0] || null)}
-              className="block w-full text-sm text-gray-500
+              className="block w-full text-sm text-muted-foreground
                 file:mr-4 file:py-2 file:px-4
                 file:rounded-full file:border-0
                 file:text-sm file:font-semibold
@@ -73,10 +78,11 @@ const UploadSection = ({
                 hover:file:bg-primary/20"
             />
           </label>
-          <p className="text-xs text-gray-500 mt-1 truncate">
-            {file?.name || (language === "es" 
-              ? "Ningún archivo seleccionado" 
-              : "No file selected")}
+          <p className="text-xs text-muted-foreground mt-1 truncate">
+            {file?.name ||
+              (language === "es"
+                ? "Ningún archivo seleccionado"
+                : "No file selected")}
           </p>
         </div>
       </div>
@@ -101,29 +107,29 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
     setSuccessMsg(null);
 
     const supabase = createClient();
-    const extension = avatarFile.name.split('.').pop();
+    const extension = avatarFile.name.split(".").pop();
     const filePath = `${profile.id}/avatar.${extension}`;
 
     try {
       // Subir el archivo
       const { error: uploadError } = await supabase.storage
-        .from('avatars')
+        .from("avatars")
         .upload(filePath, avatarFile, { upsert: true });
 
       if (uploadError) throw uploadError;
 
       // Actualizar la base de datos
       const { error: updateError } = await supabase
-        .from('usuarios')
+        .from("usuarios")
         .update({ photo_profile: filePath })
-        .eq('id', profile.id);
+        .eq("id", profile.id);
 
       if (updateError) throw updateError;
 
       setSuccessMsg(
-        language === 'es' 
-          ? '¡Foto de perfil actualizada correctamente!'
-          : 'Profile picture updated successfully!'
+        language === "es"
+          ? "¡Foto de perfil actualizada correctamente!"
+          : "Profile picture updated successfully!"
       );
 
       // Limpiar el archivo del estado después de 2 segundos
@@ -134,7 +140,7 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
     } catch (error) {
       console.error(`Error al subir avatar:`, error);
       setErrorMsg(
-        language === 'es'
+        language === "es"
           ? `Error al subir la foto de perfil`
           : `Error uploading profile picture`
       );
@@ -151,29 +157,29 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
     setSuccessMsg(null);
 
     const supabase = createClient();
-    const extension = bannerFile.name.split('.').pop();
+    const extension = bannerFile.name.split(".").pop();
     const filePath = `${profile.id}/banner.${extension}`;
 
     try {
       // Subir el archivo
       const { error: uploadError } = await supabase.storage
-        .from('banner')
+        .from("banner")
         .upload(filePath, bannerFile, { upsert: true });
 
       if (uploadError) throw uploadError;
 
       // Actualizar la base de datos
       const { error: updateError } = await supabase
-        .from('usuarios')
+        .from("usuarios")
         .update({ photo_banner: filePath })
-        .eq('id', profile.id);
+        .eq("id", profile.id);
 
       if (updateError) throw updateError;
 
       setSuccessMsg(
-        language === 'es'
-          ? '¡Banner actualizado correctamente!'
-          : 'Banner updated successfully!'
+        language === "es"
+          ? "¡Banner actualizado correctamente!"
+          : "Banner updated successfully!"
       );
 
       // Limpiar el archivo del estado después de 2 segundos
@@ -184,7 +190,7 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
     } catch (error) {
       console.error(`Error al subir banner:`, error);
       setErrorMsg(
-        language === 'es'
+        language === "es"
           ? `Error al subir el banner`
           : `Error uploading banner`
       );
@@ -195,20 +201,23 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
 
   return (
     <>
-      <Button
-        size="sm"
-        className="rounded-full bg-primary hover:bg-secondary"
-        onClick={() => setOpen(true)}
-      >
-        <ImCamera className="text-white size-4" />
-      </Button>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="circle" size="icon" onClick={() => setOpen(true)}>
+            <ImCamera />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{language === "es" ? "Editar imágenes" : "Edit images"}</p>
+        </TooltipContent>
+      </Tooltip>
 
       {open && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl overflow-hidden">
+          <div className="bg-card rounded-lg shadow-xl w-full max-w-2xl overflow-hidden">
             <div className="flex justify-between items-center border-b p-4">
               <h2 className="text-xl font-semibold">
-                {language === 'es' ? 'Editar imágenes' : 'Edit images'}
+                {language === "es" ? "Editar imágenes" : "Edit images"}
               </h2>
               <button
                 onClick={() => {
@@ -238,7 +247,7 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
               )}
 
               <UploadSection
-                title={language === 'es' ? 'Foto de perfil' : 'Profile picture'}
+                title={language === "es" ? "Foto de perfil" : "Profile picture"}
                 file={avatarFile}
                 onFileChange={setAvatarFile}
                 currentImage={profile.photo_profile}
@@ -255,17 +264,21 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
                   {uploading ? (
                     <span className="flex items-center justify-center gap-2">
                       <span className="animate-spin">⟳</span>
-                      {language === 'es' ? 'Subiendo...' : 'Uploading...'}
+                      {language === "es" ? "Subiendo..." : "Uploading..."}
                     </span>
+                  ) : language === "es" ? (
+                    "Subir foto de perfil"
                   ) : (
-                    language === 'es' ? 'Subir foto de perfil' : 'Upload profile picture'
+                    "Upload profile picture"
                   )}
                 </Button>
               </div>
 
               <div className="border-t pt-6">
                 <UploadSection
-                  title={language === 'es' ? 'Banner de perfil' : 'Profile banner'}
+                  title={
+                    language === "es" ? "Banner de perfil" : "Profile banner"
+                  }
                   file={bannerFile}
                   onFileChange={setBannerFile}
                   currentImage={profile.photo_banner}
@@ -282,24 +295,26 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
                     {uploading ? (
                       <span className="flex items-center justify-center gap-2">
                         <span className="animate-spin">⟳</span>
-                        {language === 'es' ? 'Subiendo...' : 'Uploading...'}
+                        {language === "es" ? "Subiendo..." : "Uploading..."}
                       </span>
+                    ) : language === "es" ? (
+                      "Subir banner"
                     ) : (
-                      language === 'es' ? 'Subir banner' : 'Upload banner'
+                      "Upload banner"
                     )}
                   </Button>
                 </div>
               </div>
             </div>
 
-            <div className="bg-gray-50 px-6 py-4 border-t flex justify-end space-x-3">
+            <div className="bg-muted px-6 py-4 border-t flex justify-end space-x-3">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setOpen(false)}
                 disabled={uploading}
               >
-                {language === 'es' ? 'Cerrar' : 'Close'}
+                {language === "es" ? "Cerrar" : "Close"}
               </Button>
             </div>
           </div>

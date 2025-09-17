@@ -1,21 +1,21 @@
 "use client";
 
-import { HeroChat } from '@/components/landing/HeroChat';
-import { CategoriesGrid } from '@/components/landing/CategoriesGrid';
-import { StoresCards } from '@/components/landing/StoresCards';
-import { LandingCTA } from '@/components/landing/LandingCTA';
-import { translationsLandingNew } from '@/lib/translations-landing-new';
-import { useEffect, useState } from 'react';
+import { HeroChat } from "@/components/landing/HeroChat";
+import { CategoriesGrid } from "@/components/landing/CategoriesGrid";
+import { StoresCards } from "@/components/landing/StoresCards";
+import { LandingCTA } from "@/components/landing/LandingCTA";
+import { translationsLandingNew } from "@/lib/translations-landing-new";
+import { useEffect, useState } from "react";
 
 type TranslationKey = keyof typeof translationsLandingNew.es;
 
 export default function Home() {
-  const [lang, setLang] = useState<'es' | 'en'>('es');
+  const [lang, setLang] = useState<"es" | "en">("es");
 
   useEffect(() => {
     // Detectar idioma del navegador (simple)
-    const browserLang = navigator.language.startsWith('es') ? 'es' : 'en';
-    setLang(browserLang as 'es' | 'en');
+    const browserLang = navigator.language.startsWith("es") ? "es" : "en";
+    setLang(browserLang as "es" | "en");
   }, []);
 
   const t = (key: string): string => {
@@ -24,7 +24,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div className="flex flex-col min-h-screen bg-card">
       <main className="flex-grow">
         <HeroChat t={t} />
         <CategoriesGrid />

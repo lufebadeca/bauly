@@ -262,11 +262,11 @@ export default function PublicCollection({
   const shareCollection = (userId: string) => {
     console.log("Sharing collection:", userId);
     navigator.clipboard.writeText(
-      `https://triasure-ai.vercel.app/collection/${userId}/${categoryName}`
+      `${process.env.NEXT_PUBLIC_APP_URL}/collection/${userId}/${categoryName}`
     );
     console.log(
       "Copied to clipboard:",
-      `https://triasure-ai.vercel.app/collection/${userId}/${categoryName}`
+      `${process.env.NEXT_PUBLIC_APP_URL}/collection/${userId}/${categoryName}`
     );
     toast.success(t.collectionCopied);
   };

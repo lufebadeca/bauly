@@ -61,7 +61,7 @@ export const metadata = {
     siteName: "Bauly IA",
     images: [
       {
-        url: "https://triasure-ai.vercel.app/opengraph-image.png",
+        url: `${process.env.NEXT_PUBLIC_APP_URL}/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "Vista previa de Bauly IA",
@@ -75,7 +75,7 @@ export const metadata = {
     title: "Bauly IA",
     description:
       "Explora y colecciona con inteligencia artificial. Comparte tus hallazgos fácilmente.",
-    images: ["https://triasure-ai.vercel.app/twitter-image.png"],
+    images: [`${process.env.NEXT_PUBLIC_APP_URL}/twitter-image.png`],
   },
 };
 
@@ -97,14 +97,14 @@ export default async function RootLayout({
   return (
     <html lang="en" className={geistSans.className} suppressHydrationWarning>
       <body className="bg-background text-foreground">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <main className="min-h-screen flex flex-col items-center bg-background dark:bg-dark-background">
-            <LanguageProvider>
+        <LanguageProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <main className="min-h-screen flex flex-col items-center bg-background dark:bg-dark-background">
               <CartProvider>
                 <FavoritesProvider>
                   <header className="w-full fixed top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
@@ -124,13 +124,13 @@ export default async function RootLayout({
                   </TooltipProvider>
                 </FavoritesProvider>
               </CartProvider>
-            </LanguageProvider>
-          </main>
-        </ThemeProvider>
-        <Toaster position="top-right" richColors />{" "}
-        {/* 👈 necesario para mostrar los toasts */}
-        <Analytics />
-        <Chat />
+            </main>
+          </ThemeProvider>
+          <Toaster position="top-right" richColors />{" "}
+          {/* 👈 necesario para mostrar los toasts */}
+          <Analytics />
+          <Chat />
+        </LanguageProvider>
       </body>
     </html>
   );

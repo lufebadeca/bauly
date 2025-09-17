@@ -215,7 +215,7 @@ export default function PublicItem({
       }
 
       // Copiar el enlace al portapapeles
-      const shareUrl = `https://triasure-ai.vercel.app/collection/${userId}/${categoryName}/${itemData.id}`;
+      const shareUrl = `${process.env.NEXT_PUBLIC_APP_URL}/collection/${userId}/${categoryName}/${itemData.id}`;
       await navigator.clipboard.writeText(shareUrl);
       console.log("Enlace copiado al portapapeles:", shareUrl);
       toast.success(t.itemCopied);

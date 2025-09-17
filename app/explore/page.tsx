@@ -16,8 +16,13 @@ import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ItemType, Vinyl, CardItem, Book, Manga, Other } from "@/types/types";
+import { useLanguage } from "@/context/languageContext";
+import { translations } from "@/lib/translations";
 
 export default function ExplorePage() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   const [items, setItems] = useState<ItemType[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -50,7 +55,7 @@ export default function ExplorePage() {
           .select(
             `
             *,
-            profiles:user_id (nombre, apellido)
+            usuarios:user_id (nombre, apellido)
           `
           )
           .order("fecha_agregacion", { ascending: false });
@@ -60,7 +65,7 @@ export default function ExplorePage() {
           .select(
             `
             *,
-            profiles:user_id (nombre, apellido)
+            usuarios:user_id (nombre, apellido)
           `
           )
           .order("fecha_agregacion", { ascending: false });
@@ -70,7 +75,7 @@ export default function ExplorePage() {
           .select(
             `
             *,
-            profiles:user_id (nombre, apellido)
+            usuarios:user_id (nombre, apellido)
           `
           )
           .order("fecha_agregacion", { ascending: false });
@@ -80,7 +85,7 @@ export default function ExplorePage() {
           .select(
             `
             *,
-            profiles:user_id (nombre, apellido)
+            usuarios:user_id (nombre, apellido)
           `
           )
           .order("fecha_agregacion", { ascending: false });
@@ -90,7 +95,7 @@ export default function ExplorePage() {
           .select(
             `
             *,
-            profiles:user_id (nombre, apellido)
+            usuarios:user_id (nombre, apellido)
           `
           )
           .order("fecha_agregacion", { ascending: false });
@@ -176,6 +181,12 @@ export default function ExplorePage() {
           );
         }
 
+        console.log("Vinyls query:", vinylsQuery);
+        console.log("Cards query:", cardsQuery);
+        console.log("Books query:", booksQuery);
+        console.log("Mangas query:", mangasQuery);
+        console.log("Otros query:", otrosQuery);
+
         // Ejecutar consultas
         const [
           otrosResult,
@@ -190,6 +201,12 @@ export default function ExplorePage() {
           booksQuery,
           mangasQuery,
         ]);
+
+        console.log("Otros results:", otrosResult.data?.length);
+        console.log("Vinyl results:", vinylsResult.data?.length);
+        console.log("Cards results:", cardsResult.data?.length);
+        console.log("Books results:", booksResult.data?.length);
+        console.log("Mangas results:", mangasResult.data?.length);
 
         // Procesar resultados
         const vinilos = (vinylsResult.data || []).map((v) => ({
@@ -299,6 +316,18 @@ export default function ExplorePage() {
       console.log("Creando cliente Supabase");
       const supabase = createClient();
 
+      const { data: rlsEnabled } = await supabase.rpc("is_rls_enabled");
+      console.log("RLS enabled:", rlsEnabled);
+
+      const { data: tables } = await supabase
+        .from("pg_tables")
+        .select("tablename")
+        .in("schemaname", ["public"]);
+      console.log(
+        "Available tables:",
+        tables?.map((t) => t.tablename)
+      );
+
       console.log("Obteniendo usuario");
       const {
         data: { user },
@@ -368,13 +397,13 @@ export default function ExplorePage() {
   };
 
   const rangosPrecio = [
-    { valor: "todos", etiqueta: "Todos los precios" },
-    { valor: "0-50000", etiqueta: "Hasta $50,000" },
+    { valor: "todos", etiqueta: t.allPrices },
+    { valor: "0-50000", etiqueta: t.priceupTo50K },
     { valor: "50000-100000", etiqueta: "$50,000 - $100,000" },
     { valor: "100000-200000", etiqueta: "$100,000 - $200,000" },
     { valor: "200000-500000", etiqueta: "$200,000 - $500,000" },
     { valor: "500000-1000000", etiqueta: "$500,000 - $1,000,000" },
-    { valor: "1000000-", etiqueta: "Más de $1,000,000" },
+    { valor: "1000000-", etiqueta: t.priceMoreThan1M },
   ];
 
   if (loading) {
@@ -412,7 +441,7 @@ export default function ExplorePage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">Explorar tesoros</h1>
+      <h1 className="text-3xl font-bold mb-8">{t.exploreTreasures}</h1>
 
       {/* Filtros */}
       <div className="mb-8 space-y-4">
@@ -421,7 +450,7 @@ export default function ExplorePage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Buscar por título o artista..."
+              placeholder={t.searchPlaceholder}
               className="pl-10"
               value={tempSearchTerm}
               onChange={(e) => setTempSearchTerm(e.target.value)}
@@ -435,7 +464,7 @@ export default function ExplorePage() {
             className="h-10"
           >
             <Search className="h-4 w-4 mr-2" />
-            Buscar
+            {t.searchButton}
           </Button>
         </div>
 
@@ -447,19 +476,19 @@ export default function ExplorePage() {
               value={filters.tipo}
               onChange={(e) => setFilters({ ...filters, tipo: e.target.value })}
             >
-              <option value="todos">Todos los ítems</option>
-              <option value="vinyl">Solo vinilos</option>
-              <option value="card">Solo cartas</option>
-              <option value="book">Solo libros</option>
-              <option value="manga">Solo mangas</option>
-              <option value="otro">Solo otros</option>
+              <option value="todos">{t.allItems}</option>
+              <option value="vinyl">{t.vinyls}</option>
+              <option value="card">{t.cards}</option>
+              <option value="book">{t.books}</option>
+              <option value="manga">{t.mangas}</option>
+              <option value="otro">{t.others}</option>
             </select>
           </div>
 
           {/* Filtro de rango de precios */}
           <div>
             <label className="block text-sm font-medium mb-1">
-              Rango de precios
+              {t.priceRange}
             </label>
             <select
               value={filters.precioRango}
@@ -495,7 +524,7 @@ export default function ExplorePage() {
               });
             }}
           >
-            Limpiar filtros
+            {t.clearFilters}
           </Button>
         </div>
       </div>
@@ -669,15 +698,15 @@ export default function ExplorePage() {
                 href={`/collection/${item.user_id}/${item.tipo === "vinyl" ? "vinilos" : item.tipo === "card" ? "cartas" : item.tipo === "book" ? "libros" : item.tipo === "manga" ? "mangas" : "otros"}/${item.id}`}
               >
                 <Button className="w-full" variant="outline">
-                  Ver detalles
+                  {t.viewDetails}
                 </Button>
               </Link>
               <Link
                 href={`/profile/${item.user_id}`}
                 className="text-xs text-muted-foreground w-full text-center"
               >
-                Posted by: {(item as any).profiles?.nombre}{" "}
-                {(item as any).profiles?.apellido}
+                Posted by: {(item as any).usuarios?.nombre}{" "}
+                {(item as any).usuarios?.apellido}
               </Link>
             </CardFooter>
           </Card>

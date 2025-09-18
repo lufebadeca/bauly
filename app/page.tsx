@@ -26,10 +26,10 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-card">
       <main className="flex-grow">
-        <HeroChat t={t} />
+        <HeroChat />
         <CategoriesGrid />
-        <StoresCards t={t} />
-        <LandingCTA t={t} />
+        <StoresCards />
+        <LandingCTA />
       </main>
     </div>
   );

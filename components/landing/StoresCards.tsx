@@ -12,10 +12,6 @@ interface Store {
   link?: string;
 }
 
-interface StoresCardsProps {
-  tr: (key: string) => string;
-}
-
 const stores: Store[] = [
   {
     name: "VinylShop",
@@ -51,7 +47,7 @@ const stores: Store[] = [
   },
 ];
 
-export const StoresCards: React.FC<StoresCardsProps> = ({ tr }) => {
+export const StoresCards: React.FC = () => {
   const { language } = useLanguage();
   const t = translationsLandingNew[language];
   return (

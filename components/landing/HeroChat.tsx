@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from "react";
 import { GoogleGenAI } from "@google/genai";
 import { useLanguage } from "@/context/languageContext";
 import { translationsLandingNew } from "@/lib/translations-landing-new";
-import { TranslationFunction } from "@/types/translations";
 
 interface Message {
   from: "user" | "ai";

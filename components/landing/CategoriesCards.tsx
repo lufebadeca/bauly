@@ -1,20 +1,22 @@
 import React from "react";
 import { categories as allCategories } from "@/utils/categories/categories";
 import { useLanguage } from "@/context/languageContext";
+import { translationsLandingNew } from "@/lib/translations-landing-new";
 
-type LanguageKey = 'es' | 'en';
+type LanguageKey = "es" | "en";
 
-interface CategoriesCardsProps {
-  t: (key: string) => string;
-}
+interface CategoriesCardsProps {}
 
-export const CategoriesCards: React.FC<CategoriesCardsProps> = ({ t }) => {
-  const languageContext = useLanguage ? useLanguage() : { language: "es" as LanguageKey };
+export const CategoriesCards: React.FC<CategoriesCardsProps> = () => {
+  const languageContext = useLanguage
+    ? useLanguage()
+    : { language: "es" as LanguageKey };
   const language = languageContext.language as LanguageKey;
+  const t = translationsLandingNew[language];
   return (
     <section className="w-full py-12 bg-gradient-to-t from-[#ED1C24]/60 via-black/90 to-pink-900/60 flex flex-col items-center">
       <h2 className="text-2xl md:text-3xl font-bold text-white mb-10">
-        Lo que guarda <span className="text-pink-400">Bauly</span>
+        {t["stores.what"]} <span className="text-pink-400">Bauly</span>
       </h2>
       <div className="flex flex-wrap gap-8 justify-center">
         {allCategories.map((cat) => (

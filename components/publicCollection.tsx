@@ -214,11 +214,8 @@ export default function PublicCollection({
     const fetchData = async () => {
       try {
         // Fetch current authenticated user
-        const {
-          data: { user },
-          error: authError,
-        } = await supabase.auth.getUser();
-        if (authError) throw authError;
+        const { data: sessionData } = await supabase.auth.getSession();
+        const user = sessionData?.session?.user ?? null;
         setCurrentUser(user);
 
         // Fetch user profile (userId and category from URL)
@@ -367,7 +364,7 @@ export default function PublicCollection({
 
       <div className="container bg-muted/40 mx-auto px-4 py-8">
         <Tabs defaultValue="cards" className="w-full ">
-          <TabsList className="mb-8">
+          <TabsList className="mb-8 bg-primary/30 text-white">
             <TabsTrigger value="cards" className="flex items-center gap-2">
               <Grid className="w-4 h-4" />
               {t.cardView}

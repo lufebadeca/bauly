@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/context/languageContext";
+import { translationsLandingNew } from "@/lib/translations-landing-new";
 
-type LanguageKey = 'es' | 'en';
+type LanguageKey = "es" | "en";
 
 interface CategoryItem {
   key: string;
@@ -10,30 +11,66 @@ interface CategoryItem {
 }
 
 const categories = [
-  { key: "vinyls", label: { es: "Vinilos", en: "Vinyls" }, image: "/cat-vinyls.jpg" },
-  { key: "cassettes", label: { es: "Cassettes", en: "Cassettes" }, image: "/cat-cassettes.jpg" },
+  {
+    key: "vinyls",
+    label: { es: "Vinilos", en: "Vinyls" },
+    image: "/cat-vinyls.jpg",
+  },
+  {
+    key: "cassettes",
+    label: { es: "Cassettes", en: "Cassettes" },
+    image: "/cat-cassettes.jpg",
+  },
   { key: "vhs", label: { es: "VHS", en: "VHS" }, image: "/cat-vhs.jpg" },
   { key: "dvd", label: { es: "DVD", en: "DVD" }, image: "/cat-dvd.jpg" },
-  { key: "cards", label: { es: "Cards", en: "Cards" }, image: "/cat-cards.jpg" },
-  { key: "manga", label: { es: "Manga", en: "Manga" }, image: "/cat-manga.jpg" },
-  { key: "comics", label: { es: "Cómics", en: "Comics" }, image: "/cat-comics.jpg" },
-  { key: "figures", label: { es: "Figuras de acción", en: "Action Figures" }, image: "/cat-figures.jpg" },
-  { key: "toys", label: { es: "Juguetes", en: "Toys" }, image: "/cat-toys.jpg" },
-  { key: "others", label: { es: "Otros coleccionables", en: "Other Collectibles" }, image: "/cat-others.jpg" },
+  {
+    key: "cards",
+    label: { es: "Cards", en: "Cards" },
+    image: "/cat-cards.jpg",
+  },
+  {
+    key: "manga",
+    label: { es: "Manga", en: "Manga" },
+    image: "/cat-manga.jpg",
+  },
+  {
+    key: "comics",
+    label: { es: "Cómics", en: "Comics" },
+    image: "/cat-comics.jpg",
+  },
+  {
+    key: "figures",
+    label: { es: "Figuras de acción", en: "Action Figures" },
+    image: "/cat-figures.jpg",
+  },
+  {
+    key: "toys",
+    label: { es: "Juguetes", en: "Toys" },
+    image: "/cat-toys.jpg",
+  },
+  {
+    key: "others",
+    label: { es: "Otros coleccionables", en: "Other Collectibles" },
+    image: "/cat-others.jpg",
+  },
 ];
 
 export const CategoriesCarousel: React.FC = () => {
-  const languageContext = useLanguage ? useLanguage() : { language: "es" as LanguageKey };
+  const languageContext = useLanguage
+    ? useLanguage()
+    : { language: "es" as LanguageKey };
   const language = languageContext.language as LanguageKey;
+  const t = translationsLandingNew[language];
   const [active, setActive] = useState(4); // centro inicial
 
   const handleLeft = () => setActive((prev) => (prev > 0 ? prev - 1 : prev));
-  const handleRight = () => setActive((prev) => (prev < categories.length - 1 ? prev + 1 : prev));
+  const handleRight = () =>
+    setActive((prev) => (prev < categories.length - 1 ? prev + 1 : prev));
 
   return (
     <section className="w-full py-16 bg-gradient-to-t from-[#ED1C24]/60 via-black/90 to-pink-900/60 flex flex-col items-center">
       <h2 className="text-2xl md:text-3xl font-bold text-white mb-10">
-        Lo que guarda <span className="text-[#ED1C24]">Bauly</span>
+        {t["stores.what"]} <span className="text-[#ED1C24]">Bauly</span>
       </h2>
       <div className="w-full max-w-6xl relative flex items-center">
         {/* Flecha izquierda */}
@@ -44,7 +81,18 @@ export const CategoriesCarousel: React.FC = () => {
           style={{ top: "50%", transform: "translateY(-50%)" }}
           disabled={active === 0}
         >
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
         </button>
         {/* Carrusel */}
         <div className="flex w-full items-center justify-center gap-0 md:gap-6 overflow-visible relative">
@@ -52,7 +100,12 @@ export const CategoriesCarousel: React.FC = () => {
             const offset = idx - active;
             // coverflow effect
             const scale = offset === 0 ? 1 : 0.75;
-            const blur = Math.abs(offset) === 2 ? "blur-sm" : Math.abs(offset) > 2 ? "blur-md opacity-0 pointer-events-none" : "";
+            const blur =
+              Math.abs(offset) === 2
+                ? "blur-sm"
+                : Math.abs(offset) > 2
+                  ? "blur-md opacity-0 pointer-events-none"
+                  : "";
             const z = 10 - Math.abs(offset);
             return (
               <div
@@ -65,9 +118,12 @@ export const CategoriesCarousel: React.FC = () => {
                   zIndex: z,
                   marginLeft: offset < 0 ? 0 : -60,
                   marginRight: offset > 0 ? 0 : -60,
-                  boxShadow: offset === 0 ? "0 20px 40px 0 #ED1C2577" : "0 5px 15px 0 #00000099",
+                  boxShadow:
+                    offset === 0
+                      ? "0 20px 40px 0 #ED1C2577"
+                      : "0 5px 15px 0 #00000099",
                   opacity: Math.abs(offset) > 2 ? 0 : 1,
-                  transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)'
+                  transition: "all 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
                 }}
                 onClick={() => setActive(idx)}
               >
@@ -96,7 +152,18 @@ export const CategoriesCarousel: React.FC = () => {
           style={{ top: "50%", transform: "translateY(-50%)" }}
           disabled={active === categories.length - 1}
         >
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
         </button>
       </div>
       {/* Indicadores para mobile */}

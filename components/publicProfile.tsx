@@ -345,7 +345,7 @@ export default function Profile({ userId }: { userId: string }) {
       }
 
       // Copiar el enlace al portapapeles
-      const profileUrl = `https://bauly.vercel.app/profile/${profile.id}`;
+      const profileUrl = `${process.env.NEXT_PUBLIC_APP_URL}/profile/${profile.id}`;
       await navigator.clipboard.writeText(profileUrl);
       console.log("Enlace del perfil copiado:", profileUrl);
       toast.success(
@@ -632,9 +632,9 @@ export default function Profile({ userId }: { userId: string }) {
         </div>
 
         {/* Content Tabs */}
-        <div className="container bg-muted/70 mx-auto px-4 py-8">
+        <div className="container dark:bg-muted/70 bg-foreground/5 mx-auto px-4 py-8">
           <Tabs value="collections" id="collections-section" className="w-full">
-            <TabsList className="mb-8">
+            <TabsList className="mb-8 bg-primary/30 text-white">
               <TabsTrigger
                 value="collections"
                 className="flex items-center gap-2"
@@ -669,7 +669,10 @@ export default function Profile({ userId }: { userId: string }) {
                       ];
 
                     return (
-                      <Card className="hover:shadow-lg transition-shadow group flex flex-col h-full justify-between">
+                      <Card
+                        className="hover:shadow-lg transition-shadow group flex flex-col h-full justify-between"
+                        key={category.name}
+                      >
                         <Link
                           href={`/collection/${profile?.id}/${category?.name}`}
                         >
@@ -693,12 +696,14 @@ export default function Profile({ userId }: { userId: string }) {
 
                             <div className="flex justify-between w-full my-4">
                               <span className="text-sm text-muted-foreground">
-                                {categoryItems?.length || 0} items
-                              </span>
-                              <span className="text-sm text-muted-foreground">
-                                {categoryItems?.[0]?.precio_estimado
+                                {categoryItems?.length > 0
                                   ? formatPriceInCop(
-                                      categoryItems[0].precio_estimado
+                                      categoryItems.reduce(
+                                        (sum, item) =>
+                                          sum +
+                                          (Number(item?.precio_estimado) || 0),
+                                        0
+                                      )
                                     )
                                   : "No price"}
                               </span>

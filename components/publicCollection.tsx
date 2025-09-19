@@ -362,9 +362,9 @@ export default function PublicCollection({
         </Tooltip>
       </div>
 
-      <div className="container bg-muted/40 mx-auto px-4 py-8">
+      <div className="container dark:bg-muted/70 bg-primary/5 mx-auto px-4 py-8">
         <Tabs defaultValue="cards" className="w-full ">
-          <TabsList className="mb-8 bg-primary/30 text-white">
+          <TabsList className="mb-8 bg-primary text-card">
             <TabsTrigger value="cards" className="flex items-center gap-2">
               <Grid className="w-4 h-4" />
               {t.cardView}
@@ -422,53 +422,6 @@ export default function PublicCollection({
                             </p>
                           </CardFooter>
                         </Link>
-
-                        {/* Sale Switch - Only show if current user owns this collection */}
-                        {currentUser?.id === userId && (
-                          <div className="px-4 pb-4">
-                            <div className="flex items-center justify-between gap-2">
-                              <Label
-                                htmlFor={`sale-switch-${item.id}`}
-                                className="text-sm font-medium"
-                              >
-                                {language === "es"
-                                  ? "¿Quieres venderlo?"
-                                  : "Do you want to sell it?"}
-                              </Label>
-                              <div className="flex items-center gap-2">
-                                <span
-                                  className={`text-xs font-medium ${
-                                    item.venta
-                                      ? "text-primary"
-                                      : "text-muted-foreground/70"
-                                  }`}
-                                >
-                                  {language === "es" ? "No" : "No"}
-                                </span>
-                                <Switch
-                                  id={`sale-switch-${item.id}`}
-                                  checked={item.venta || false}
-                                  onCheckedChange={() =>
-                                    handleSaleToggle(
-                                      item.id,
-                                      item.venta || false
-                                    )
-                                  }
-                                  className="data-[state=checked]:bg-accent data-[state=unchecked]:bg-red-500"
-                                />
-                                <span
-                                  className={`text-xs font-medium ${
-                                    item.venta
-                                      ? "text-accent"
-                                      : "text-muted-foreground/70"
-                                  }`}
-                                >
-                                  {language === "es" ? "Sí" : "Yes"}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
                       </Card>
                     ))}
                 </div>
@@ -523,16 +476,16 @@ export default function PublicCollection({
                 />
                 <div className="rounded-md border w-[90vw] md:w-full">
                   <div className="w-full overflow-x-scroll">
-                    <table className="w-full caption-bottom text-sm">
+                    <table className="w-full caption-bottom text-sm bg-card">
                       <thead className="[&_tr]:border-b">
-                        <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                        <tr className="border-b transition-colors bg-primary/30 data-[state=selected]:bg-muted hover:bg-primary/50">
+                          <th className="h-12 px-4 text-left align-middle font-semibold text-foreground">
                             #
                           </th>
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                          <th className="h-12 px-4 text-left align-middle font-semibold text-foreground">
                             {language === "es" ? t.tableImage : "Image"}
                           </th>
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                          <th className="h-12 px-4 text-left align-middle font-semibold text-foreground">
                             {categoryName === "vinilos" ||
                             categoryName === "mangas" ||
                             categoryName === "libros"
@@ -541,24 +494,19 @@ export default function PublicCollection({
                                 ? t.condition
                                 : t.type_of_article}
                           </th>
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                          <th className="h-12 px-4 text-left align-middle font-semibold text-foreground">
                             {language === "es" ? t.tableTitle : "Title"}
                           </th>
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                          <th className="h-12 px-4 text-left align-middle font-semibold text-foreground">
                             {categoryName === "vinilos"
                               ? t.tableLabel
                               : categoryName === "libros"
                                 ? t.genero
                                 : t.franchise}
                           </th>
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                          <th className="h-12 px-4 text-left align-middle font-semibold text-foreground">
                             {language === "es" ? t.tablePrice : "Price"}
                           </th>
-                          {currentUser?.id === userId && (
-                            <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
-                              {language === "es" ? "¿En venta?" : "For sale?"}
-                            </th>
-                          )}
                         </tr>
                       </thead>
                       <tbody className="[&_tr:last-child]:border-0">
@@ -619,41 +567,6 @@ export default function PublicCollection({
                               <td className="p-4 align-middle">
                                 {formatPriceInCop(item.precio_estimado)}
                               </td>
-                              {currentUser?.id === userId && (
-                                <td className="p-4 align-middle">
-                                  <div className="flex items-center gap-2">
-                                    <span
-                                      className={`text-xs font-medium ${
-                                        item.venta
-                                          ? "text-primary"
-                                          : "text-muted-foreground"
-                                      }`}
-                                    >
-                                      {language === "es" ? "No" : "No"}
-                                    </span>
-                                    <Switch
-                                      id={`table-sale-switch-${item.id}`}
-                                      checked={item.venta || false}
-                                      onCheckedChange={() =>
-                                        handleSaleToggle(
-                                          item.id,
-                                          item.venta || false
-                                        )
-                                      }
-                                      className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-red-500"
-                                    />
-                                    <span
-                                      className={`text-xs font-medium ${
-                                        item.venta
-                                          ? "text-green-600"
-                                          : "text-gray-500"
-                                      }`}
-                                    >
-                                      {language === "es" ? "Sí" : "Yes"}
-                                    </span>
-                                  </div>
-                                </td>
-                              )}
                             </tr>
                           ))}
                       </tbody>

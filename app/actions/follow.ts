@@ -135,7 +135,7 @@ export async function getFollowers(userId: string): Promise<UserData[]> {
     .select(
       `
       follower_id,
-      usuarios!follows_follower_id_fkey (
+      usuarios!follow_follower_id_fkey (
         id,
         nombre,
         apellido,
@@ -159,7 +159,7 @@ export async function getFollowing(userId: string): Promise<UserData[]> {
     .select(
       `
       following_id,
-      usuarios!follows_following_id_fkey (
+      usuarios!follow_following_id_fkey (
         id,
         nombre,
         apellido,

@@ -90,7 +90,16 @@ export function FollowersModal({ userId, type, count }: FollowersModalProps) {
             users.map((user) => (
               <div key={user.id} className="flex items-center gap-4 px-4">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src={user.photo_profile} />
+                  <AvatarImage
+                    src={
+                      user.photo_profile
+                        ? user.photo_profile.includes("http") ||
+                          user.photo_profile.includes("googleusercontent")
+                          ? user.photo_profile
+                          : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${user.photo_profile}`
+                        : "/default-avatar.png"
+                    }
+                  />
                   <AvatarFallback>
                     {user.nombre[0]}
                     {user.apellido[0]}

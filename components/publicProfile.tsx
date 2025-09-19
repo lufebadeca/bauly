@@ -494,10 +494,10 @@ export default function Profile({ userId }: { userId: string }) {
 
         {/* Profile Header */}
         <div className="bg-card border-b relative">
-          <div className="container mx-auto px-4 py-8 -mt-16">
+          <div className="container mx-auto px-4 py-4 -mt-16 ">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
               {/* Avatar */}
-              <div className="relative  rounded-full bg-card z-10">
+              <div className="relative rounded-full bg-card z-10">
                 <img
                   src={
                     userProfile
@@ -511,7 +511,7 @@ export default function Profile({ userId }: { userId: string }) {
                   alt="Profile"
                   width={160}
                   height={160}
-                  className="shadow-lg object-cover w-40 h-40 border-4 border-primary rounded-full"
+                  className="shadow-lg object-cover w-40 h-40 border-4 border-primary/90 rounded-full"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.src = "/default-avatar.png";
@@ -632,19 +632,23 @@ export default function Profile({ userId }: { userId: string }) {
         </div>
 
         {/* Content Tabs */}
-        <div className="container dark:bg-muted/70 bg-foreground/5 mx-auto px-4 py-8">
-          <Tabs value="collections" id="collections-section" className="w-full">
-            <TabsList className="mb-8 bg-primary/30 text-white">
+        <div className="container dark:bg-muted/70 bg-primary/5 mx-auto px-4 py-8">
+          <Tabs
+            defaultValue="collections"
+            id="collections-section"
+            className="w-full"
+          >
+            <TabsList className="mb-8 bg-primary text-card">
               <TabsTrigger
                 value="collections"
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 "
               >
                 <Grid className="w-4 h-4" />
                 {t.collections}
               </TabsTrigger>
               <TabsTrigger
                 value="achievements"
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 "
               >
                 <BookMarked className="w-4 h-4" />
                 {t.achievements}
@@ -725,6 +729,20 @@ export default function Profile({ userId }: { userId: string }) {
                       </Card>
                     );
                   })}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="achievements">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="flex items-center justify-center h-40">
+                  <CardContent className="flex flex-col items-center justify-center py-6">
+                    <BookMarked className="w-8 h-8 mb-2 text-primary" />
+                    <CardTitle className="text-lg">{t.achievements}</CardTitle>
+                    <CardDescription>
+                      {language === "es" ? "Próximamente" : "Coming soon"}
+                    </CardDescription>
+                  </CardContent>
+                </Card>
               </div>
             </TabsContent>
           </Tabs>

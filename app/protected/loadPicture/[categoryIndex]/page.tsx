@@ -94,21 +94,17 @@ export default function ElementoPage() {
 
     console.log("opcion denro de main es", opcion);
 
-    const geminiPrompt = language === "en"
-      ? `Analyze this ${opcion.clase.en} and return a JSON taking into account the following elements: ${opcion.campos.en.join(", ")}. If you don't find any field, return it as null, except for the price, which should be a number in COP.`
-      : `Analiza este ${opcion.clase.es} y devuelve un JSON teniendo en cuenta los siguientes elementos: ${opcion.campos.es.join(", ")}. Si no encuentras algún campo, devuélvelo como null, excepto el precio, que debe ser un numero en COP.`;
+    const geminiPrompt =
+      language === "en"
+        ? `Analyze this ${opcion.clase.en} and return a JSON taking into account the following elements: ${opcion.campos.en.join(", ")}. If you don't find any field, return it as null, except for the price, which should be a number in COP.`
+        : `Analiza este ${opcion.clase.es} y devuelve un JSON teniendo en cuenta los siguientes elementos: ${opcion.campos.es.join(", ")}. Si no encuentras algún campo, devuélvelo como null, excepto el precio, que debe ser un numero en COP.`;
     console.log(geminiPrompt);
 
     const response = await ai.models.generateContent({
       // model: "gemini-2.5-pro-exp-03-25" pago
       // "gemini-2.0-flash" gratis
       model: geminiModel,
-      contents: [
-        createUserContent([
-          geminiPrompt,
-          ...contents
-        ])
-      ],
+      contents: [createUserContent([geminiPrompt, ...contents])],
     });
 
     console.log(response.text);
@@ -204,7 +200,7 @@ export default function ElementoPage() {
               {/* Botón para ir a la colección */}
               <Link
                 href={`/collection/${authUser?.id}/${categories[selectedOptionIndex]?.clase.es}`}
-                className="mt-2 w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#E84E8A] hover:bg-[#d4427a] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E84E8A] transition"
+                className="mt-2 w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-card bg-primary hover:bg-primary/60 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#fcb900] transition"
               >
                 {language === "en" ? "Go to Collection" : "Ir a la Colección"}
               </Link>

@@ -425,7 +425,7 @@ export default function NavbarFinal({ user }: { user: any }) {
               alt="Logo"
               width={180}
               height={60}
-              className="rounded-full"
+              className="rounded-full hover:scale-110 transition-all duration-300"
             />
             {/* <span className="text-xl font-bold">bauly</span> */}
           </Link>

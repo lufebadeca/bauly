@@ -52,7 +52,7 @@ export const metadata = {
     siteName: "Bauly IA",
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_APP_URL}/opengraph-image.png`,
+        url: `https://bauly.co/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "Vista previa de Bauly IA",
@@ -66,7 +66,7 @@ export const metadata = {
     title: "Bauly IA",
     description:
       "Explora y colecciona con inteligencia artificial. Comparte tus hallazgos fácilmente.",
-    images: [`${process.env.NEXT_PUBLIC_APP_URL}/twitter-image.png`],
+    images: [`https://bauly.co/twitter-image.png`],
   },
 };
 

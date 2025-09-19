@@ -339,11 +339,16 @@ export default function PublicCollection({
               ? `Colección de ${category?.title[language]}`
               : `${category?.title[language]}'s collection`}
           </h2>
-          <p className="text-muted-foreground">
-            {language === "es"
-              ? `De ${profile.nombre} ${profile.apellido}`
-              : `By ${profile.nombre} ${profile.apellido}`}
-          </p>
+          <Link
+            href={`/profile/${userId}`}
+            className="flex items-center gap-4 hover:opacity-80 transition-opacity"
+          >
+            <p className="text-muted-foreground">
+              {language === "es"
+                ? `De ${profile.nombre} ${profile.apellido}`
+                : `By ${profile.nombre} ${profile.apellido}`}
+            </p>
+          </Link>
         </div>
         <Tooltip>
           <TooltipTrigger asChild>

@@ -316,22 +316,22 @@ export default function PublicItem({
             </h2>
             <p className="text-muted-foreground">{category?.title[language]}</p>
           </div>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="circle"
-                size="icon"
-                className=""
-                onClick={() => shareItem(itemData)}
-              >
-                <Forward />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>{t.shareItem}</p>
-            </TooltipContent>
-          </Tooltip>
         </Link>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="circle"
+              size="icon"
+              className=""
+              onClick={() => shareItem(itemData)}
+            >
+              <Forward />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>{t.shareItem}</p>
+          </TooltipContent>
+        </Tooltip>
       </div>
 
       {itemData ? (

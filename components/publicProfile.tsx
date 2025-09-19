@@ -345,7 +345,7 @@ export default function Profile({ userId }: { userId: string }) {
       }
 
       // Copiar el enlace al portapapeles
-      const profileUrl = `${process.env.NEXT_PUBLIC_APP_URL}/profile/${profile.id}`;
+      const profileUrl = `https://bauly.co/profile/${profile.id}`;
       await navigator.clipboard.writeText(profileUrl);
       console.log("Enlace del perfil copiado:", profileUrl);
       toast.success(

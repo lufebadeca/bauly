@@ -10,7 +10,10 @@ import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/footer";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Chat from "@/components/chat";
+import { ChatProvider } from "@/context/ChatContext";
+import { Component } from "react";
+
+// import Chat from "@/components/chat/index";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -107,7 +110,13 @@ export default async function RootLayout({
                     {/* Main content */}
                     <div className="flex-1 w-full flex flex-col gap-20 items-center pt-20">
                       <div className="flex flex-col gap-20 max-w-5xl p-5">
+                      <ChatProvider currentUser={user ? {
+                        id: user.id,
+                        displayName: user.user_metadata.full_name || user.email?.split('@')[0] || 'User',
+                        photoURL: user.user_metadata.avatar_url || undefined
+                      } : null}>
                         {children}
+                      </ChatProvider>
                       </div>
 
                       <Footer />
@@ -120,7 +129,7 @@ export default async function RootLayout({
           <Toaster position="top-right" richColors />{" "}
           {/* 👈 necesario para mostrar los toasts */}
           <Analytics />
-          <Chat />
+          
         </LanguageProvider>
       </body>
     </html>

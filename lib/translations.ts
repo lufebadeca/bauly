@@ -89,6 +89,10 @@ export const translations = {
     allPrices: "All prices",
     clearFilters: "Clear filters",
     viewDetails: "View details",
+    closeChat: "Close chat",
+    openChat: "Open chat",
+    startConversation: "Start conversation",
+    startingChat: "Starting conversation...",
 
     footer1: "Bauly",
     footer2:
@@ -222,6 +226,10 @@ export const translations = {
     allPrices: "Todos los precios",
     clearFilters: "Limpiar filtros",
     viewDetails: "Ver detalles",
+    closeChat: "Cerrar chat",
+    openChat: "Abrir chat",
+    startConversation: "Iniciar conversación",
+    startingChat: "Iniciando conversación...",
 
     footer1: "Bauly — gestión de colecciones impulsada por IA",
     footer2:

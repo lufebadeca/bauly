@@ -32,6 +32,8 @@ import { toast } from "sonner";
 import { FollowersModal } from "@/components/ui/FollowersModal";
 import { FollowButton } from "@/components/ui/FollowButton";
 import { PremiumQuestionModal } from "./PremiumQuestionModal";
+import { getOrCreateDirectChat } from "@/lib/firebase/chatService";
+import { useChat } from "@/context/ChatContext";
 
 import { UserProfile, AuthProfile } from "@/types/types";
 import { categories } from "@/utils/categories/categories";
@@ -46,6 +48,12 @@ type Carta = { titulo: string; [key: string]: any };
 type Manga = { titulo: string; [key: string]: any };
 type Libro = { titulo: string; [key: string]: any };
 type Otro = { titulo: string; [key: string]: any };
+
+interface User {
+  id: string;
+  displayName: string;
+  photoURL?: string;
+}
 
 export default function Profile({ userId }: { userId: string }) {
   const supabase = createClient();
@@ -65,8 +73,14 @@ export default function Profile({ userId }: { userId: string }) {
 
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
 
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [currentChatId, setCurrentChatId] = useState<string | null>(null);
+  const [isStartingChat, setIsStartingChat] = useState(false);
+
   const { language } = useLanguage();
   const t = translations[language];
+
+  const { openChat } = useChat();
 
   // Effect to fetch initial user data and set up real-time subscription
   // Effect to fetch initial user data and set up real-time subscription
@@ -464,6 +478,44 @@ export default function Profile({ userId }: { userId: string }) {
     }
   };
 
+  const handleStartConversation = async () => {
+    console.log("handleStartConversation llamado con userId:", userId);
+    if (!authUser) {
+      console.log("Usuario no autenticado");
+      toast.error('Debes iniciar sesión para enviar mensajes');
+      return;
+    }
+    
+    if (!profile) {
+      console.error("No se pudo cargar el perfil del usuario");
+      return;
+    }
+    
+    try {
+      setIsStartingChat(true);
+      
+      // Crear un objeto de usuario con la información del perfil
+      const chatUser = {
+        id: userId,
+        displayName: profile.nombre || 'Usuario',
+        photoURL: profile.photo_profile || undefined
+      };
+      
+      console.log("Iniciando chat con usuario:", chatUser);
+      
+      // Usar la función openChat del contexto
+      await openChat(chatUser);
+      
+      // Mostrar retroalimentación al usuario
+      toast.success(`Chat iniciado con ${chatUser.displayName}`);
+    } catch (error) {
+      console.error("Error al iniciar el chat:", error);
+      toast.error('Error al iniciar el chat. Por favor, inténtalo de nuevo.');
+    } finally {
+      setIsStartingChat(false);
+    }
+  };
+
   return (
     <>
       <div className="min-h-screen bg-card">
@@ -623,6 +675,17 @@ export default function Profile({ userId }: { userId: string }) {
                           Reporte
                         </Button>
                       </Link>
+                    )}
+                    {authUser?.id !== userId && (
+                      <div className="mt-4 md:mt-0">
+                        <Button
+                          onClick={handleStartConversation}
+                          disabled={isStartingChat}
+                          className="w-full"
+                        >
+                          {isStartingChat ? t.startingChat : t.startConversation}
+                        </Button>
+                      </div>
                     )}
                   </div>
                 </article>

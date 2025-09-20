@@ -18,6 +18,7 @@ import { ImageUploader } from "@/components/ui/imageUploader";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { categories } from "@/utils/categories/categories";
 import { Category } from "@/types/types";
+import { generatePrompt, buildResponseSchema } from "@/utils/prompt-generator";
 
 const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
 
@@ -90,29 +91,58 @@ export default function ElementoPage() {
       createPartFromUri(image.uri ?? "", image.mimeType ?? "")
     );
 
-    let geminiPropmt;
-
     console.log("opcion denro de main es", opcion);
 
-    const geminiPrompt =
-      language === "en"
-        ? `Analyze this ${opcion.clase.en} and return a JSON taking into account the following elements: ${opcion.campos.en.join(", ")}. If you don't find any field, return it as null, except for the price, which should be a number in COP.`
-        : `Analiza este ${opcion.clase.es} y devuelve un JSON teniendo en cuenta los siguientes elementos: ${opcion.campos.es.join(", ")}. Si no encuentras algún campo, devuélvelo como null, excepto el precio, que debe ser un numero en COP.`;
+    const geminiPrompt = generatePrompt(opcion, language);
     console.log(geminiPrompt);
 
+    //const generatedResponseSchema = buildResponseSchema(opcion, language);
+    //console.log(generatedResponseSchema);
+
     const response = await ai.models.generateContent({
-      // model: "gemini-2.5-pro-exp-03-25" pago
-      // "gemini-2.0-flash" gratis
       model: geminiModel,
       contents: [createUserContent([geminiPrompt, ...contents])],
+      config: {
+        systemInstruction: `
+          ROL: Eres un autómata de extracción de datos para un catálogo.
+          FUNCIÓN: Tu única salida debe ser un objeto JSON válido y completo.
+          REGLAS ESTRICTAS:
+          1. Los valores de los campos no deben superar 150 caracteres como máximo.
+          2. NO generes NADA de texto, explicaciones, markdown (como \`\`\`json), o comentarios.
+          3. Los valores de los campos deben ser extremadamente concisos y directos, extraídos de la imagen.
+          4. NUNCA uses saltos de línea (\n) dentro de los valores string.
+        `,
+        temperature: 0.3,
+      },
     });
 
     console.log(response.text);
     const cleanedText = response.text?.replace(/^```json\s*|\s*```$/g, "");
     // const cleanedText = response.text?.replace(/^json\s*|\s*$/g, '');
-    // const cleanedText2 = cleanedText?.replace('```', '');
+    // const cleanedText2 = cleanedText?.replace('```', '');
     const jsonResp = JSON.parse(cleanedText ?? "");
     console.log(jsonResp, "!!!");
+
+    // Reorder fields to match the original category fields order
+    const fieldsOrder = language === "en" ? opcion.campos.en : opcion.campos.es;
+    const reorderObject = (obj: any) => {
+      const ordered: Record<string, any> = {};
+      // Insert known fields first, in the defined order
+      fieldsOrder.forEach((f: string) => {
+        ordered[f] = obj?.[f] ?? null;
+      });
+      // Append any extra fields returned by the model, preserving their order
+      Object.keys(obj || {}).forEach((k) => {
+        if (!(k in ordered)) {
+          ordered[k] = obj[k];
+        }
+      });
+      return ordered;
+    };
+
+    const orderedJsonResp = Array.isArray(jsonResp)
+      ? jsonResp.map(reorderObject)
+      : reorderObject(jsonResp);
 
     const supabase = createClient();
     const extension = files[0].name.split(".").pop();
@@ -132,16 +162,17 @@ export default function ElementoPage() {
 
     setForms((prevForms) => [
       ...prevForms,
-      ...(Array.isArray(jsonResp) ? jsonResp : [jsonResp]).map(
-        (form, index) => ({
-          //pasa uno o lista jsonResp
-          ...form,
-          imagen_url: filePath,
-          __id: crypto.randomUUID(),
-          __fileIndex: selectedFiles.length - files.length + index,
-          // Store the index of the file that generated this form
-        })
-      ),
+      ...(Array.isArray(orderedJsonResp)
+        ? orderedJsonResp
+        : [orderedJsonResp]
+      ).map((form, index) => ({
+        //pasa uno o lista jsonResp
+        ...form,
+        imagen_url: filePath,
+        __id: crypto.randomUUID(),
+        __fileIndex: selectedFiles.length - files.length + index,
+        // Store the index of the file that generated this form
+      })),
     ]);
     console.log(forms);
     setIsLoading(false);

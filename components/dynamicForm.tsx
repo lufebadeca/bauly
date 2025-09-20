@@ -76,6 +76,23 @@ export default function DynamicForm({
     e.preventDefault();
     setIsSubmitting(true);
 
+    const firstKey = entries[0]?.[0];
+    const firstValue = firstKey !== undefined ? formData[firstKey] : undefined;
+    if (
+      firstKey &&
+      (firstValue === null ||
+        firstValue === undefined ||
+        String(firstValue).trim() === "")
+    ) {
+      toast.error(
+        language === "en"
+          ? "The title field cannot be empty."
+          : "El campo título no puede estar vacío."
+      );
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
       const supabase = createClient();
       // 1) Obtener usuario autenticado
@@ -225,7 +242,13 @@ export default function DynamicForm({
 
         {entries.map(([key, value], index) => {
           // Ocultar campos específicos
-          const hiddenFields = ["id", "user_id", "created_at", "categoria", "fecha_agregacion"];
+          const hiddenFields = [
+            "id",
+            "user_id",
+            "created_at",
+            "categoria",
+            "fecha_agregacion",
+          ];
           if (hiddenFields.includes(key)) {
             return null;
           }

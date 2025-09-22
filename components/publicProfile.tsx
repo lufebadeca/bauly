@@ -498,7 +498,8 @@ export default function Profile({ userId }: { userId: string }) {
       const chatUser = {
         id: userId,
         displayName: profile.nombre || 'Usuario',
-        photoURL: profile.photo_profile || undefined
+        photoURL: profile.photo_profile || undefined,
+        conversationId: userId
       };
       
       console.log("Iniciando chat con usuario:", chatUser);

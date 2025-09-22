@@ -113,7 +113,8 @@ export default async function RootLayout({
                       <ChatProvider currentUser={user ? {
                         id: user.id,
                         displayName: user.user_metadata.full_name || user.email?.split('@')[0] || 'User',
-                        photoURL: user.user_metadata.avatar_url || undefined
+                        photoURL: user.user_metadata.avatar_url || undefined,
+                        conversationId: user.id
                       } : null}>
                         {children}
                       </ChatProvider>

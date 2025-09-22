@@ -20,6 +20,7 @@ interface ChatUser {
   id: string;
   displayName: string;
   photoURL?: string;
+  conversationId: string;
 }
 
 // Actualizamos el tipo del contexto
@@ -50,6 +51,8 @@ export function ChatProvider({
     
     try {
       const userChats = await getUserChats(currentUser.id);
+      console.log("los chats que tengo son: ", userChats);
+      console.log("mi id es: ", currentUser.id);
       const formattedChats = userChats.map(chat => {
         const otherParticipant = getOtherParticipant(chat, currentUser.id);
         
@@ -89,6 +92,10 @@ export function ChatProvider({
         // 3. Si no existe, crear uno nuevo
         const chatId = await createDirectChat(
           currentUser.id,
+          {
+            displayName: currentUser.displayName,
+            photoURL: currentUser.photoURL
+          },
           user.id,
           {
             displayName: user.displayName,

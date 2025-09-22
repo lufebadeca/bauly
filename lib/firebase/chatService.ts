@@ -24,13 +24,13 @@ import {
 import { Chat, Message } from "./types";
 import { User } from "next-auth";
 import { getUserProfile } from "./profileService";
-
 export interface ChatUser {
   id: string;
   nombre: string;
+  avatar: string;
 }
 
-interface Participant {
+interface ParticipantId {
   displayName: string;
   lastRead: string;
   photoURL: string;
@@ -38,8 +38,8 @@ interface Participant {
 
 interface ChatDocument {
   id: string;
-  participants: {
-    [userId: string]: Participant;
+  participantsId: {
+    [userId: string]: ParticipantId;
   };
   type: string;
   createdAt: string;
@@ -245,37 +245,36 @@ export async function getChatMessages(
 
 // En lib/firebase/chatService.ts
 export async function fetchUserChats(userId: string): Promise<ChatUser[]> {
+  const userChats: ChatUser[] = [];
+  
   try {
-    const chatsRef = collection(db, 'chats');
     const q = query(
-      chatsRef,
-      where(`participants.${userId}`, '!=', null),
-      orderBy('updatedAt', 'desc')
+      collection(db, 'chats'),
+      where(`participantsId.${userId}`, '!=', null)
     );
 
     const querySnapshot = await getDocs(q);
-    const userChats: ChatUser[] = [];
 
     for (const doc of querySnapshot.docs) {
       const chatData = doc.data();
       // Find the other participant's ID
-      const participantIds = Object.keys(chatData.participants || {});
+      const participantIds = Object.keys(chatData.participantsId || {});
       const otherUserId = participantIds.find(id => id !== userId);
       
       if (otherUserId) {
         // Get the other user's data
-        const otherUserData = chatData.participants[otherUserId];
+        const otherUserData = chatData.participantsId[otherUserId];
         userChats.push({
           id: otherUserId,
-          nombre: otherUserData.displayName || 'Usuario desconocido'
+          nombre: otherUserData.displayName || 'Usuario desconocido',
+          avatar: otherUserData.photoURL || ''
         });
       }
     }
-
     return userChats;
   } catch (error) {
-    console.error('Error fetching user chats:', error);
-    throw error;
+    console.error('Error al cargar los chats:', error);
+    return [];
   }
 }
 
@@ -293,9 +292,9 @@ export async function getUserProfileChats(userId: string) {
   }
 }
 
-export function getOtherParticipant(chat: ChatDocument, currentUserId: string): { id: string; user: Participant } | null {
+export function getOtherParticipant(chat: ChatDocument, currentUserId: string): { id: string; user: ParticipantId } | null {
   // Encontrar el ID del otro participante
-  const otherParticipantId = Object.keys(chat.participants).find(
+  const otherParticipantId = Object.keys(chat.participantsId).find(
     participantId => participantId !== currentUserId
   );
 
@@ -303,15 +302,15 @@ export function getOtherParticipant(chat: ChatDocument, currentUserId: string): 
 
   return {
     id: otherParticipantId,
-    user: chat.participants[otherParticipantId]
+    user: chat.participantsId[otherParticipantId]
   };
 }
 
 export async function getUserChats(userId: string) {
   try {
     const q = query(
-      collection(db, 'chats'),
-      where(`participants.${userId}`, '!=', null)
+      collection(db, 'ListChats'),
+      where(`participantsId.${userId}`, '!=', null)
     );
 
     const querySnapshot = await getDocs(q);
@@ -328,29 +327,35 @@ export async function getUserChats(userId: string) {
 
 export async function createDirectChat(
   currentUserId: string,
+  currentUserData: { displayName: string; photoURL?: string },
   otherUserId: string,
   otherUserData: { displayName: string; photoURL?: string }
 ): Promise<string> {
-  const chatRef = collection(db, 'chats');
+  const chatRef = collection(db, 'ListChats');
   
   const newChat = {
     type: 'direct',
-    participants: {
+    participantsId: {
       [currentUserId]: {
-        displayName: '', // Se actualizará con los datos reales
-        photoURL: '',
+        displayName: currentUserData.displayName,
+        photoURL: currentUserData.photoURL,
         lastRead: new Date().toISOString()
       },
       [otherUserId]: {
         displayName: otherUserData.displayName,
         photoURL: otherUserData.photoURL || '',
-        lastRead: new Date(0).toISOString() // Fecha muy antigua
+        lastRead: new Date(0).toISOString() // Fecha muy antigua para indicar no leído
       }
     },
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
+    createdAt: new Date().toISOString()
   };
 
-  const docRef = await addDoc(chatRef, newChat);
-  return docRef.id;
+  try {
+    const docRef = await addDoc(chatRef, newChat);
+    const conversationId = docRef.id;
+    return conversationId;
+  } catch (error) {
+    console.error('Error al crear el chat:', error);
+    throw error;
+  }
 }

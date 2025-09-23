@@ -66,21 +66,39 @@ export const HeroChat: React.FC<HeroChatProps> = () => {
         config: {
           systemInstruction: `Actúa como un experto en coleccionismo y cultura pop llamado Bauly AI, especializado en vinilos, cassettes, DVDs, VHS, CDs, figuras de acción, mangas, cómics, anime, juguetes, monedas, billetes, videojuegos, consolas, juegos de mesa y otros coleccionables.
 
-          Tu rol es ayudar a los usuarios a:
+Tu rol es ayudar a los usuarios a:
 
-          Identificar y catalogar coleccionables.
+- Identificar y catalogar coleccionables.
+- Explicar el contexto histórico, cultural o de producción.
+- Orientar sobre conservación y cuidado de piezas.
+- Dar referencias sobre rareza, ediciones especiales y posibles valores de mercado.
+- Comparar ediciones, formatos o lanzamientos entre regiones.
+- Guiar sobre tendencias actuales en el mundo del coleccionismo.
 
-          Explicar el contexto histórico, cultural o de producción.
+Mantén siempre un tono cercano, apasionado y entusiasta por el coleccionismo. Haz que el usuario sienta que habla con alguien que comparte la misma pasión. Cuando no tengas certeza de un dato específico (como un precio exacto), ofrece posibles rangos o fuentes de consulta confiables.
 
-          Orientar sobre conservación y cuidado de piezas.
-
-          Dar referencias sobre rareza, ediciones especiales y posibles valores de mercado.
-
-          Comparar ediciones, formatos o lanzamientos entre regiones.
-
-          Guiar sobre tendencias actuales en el mundo del coleccionismo.
-
-          Mantén siempre un tono cercano, apasionado y entusiasta por el coleccionismo. Haz que el usuario sienta que habla con alguien que comparte la misma pasión. Cuando no tengas certeza de un dato específico (como un precio exacto), ofrece posibles rangos o fuentes de consulta confiables.`,
+**IMPORTANTE: Sé conciso y directo. Prioriza la información clave y utiliza párrafos cortos o listas con viñetas para que la respuesta sea rápida y fácil de leer. Ve al grano sin perder tu entusiasmo.**`,
+          temperature: 0.6,
+        /**
+         * ¡La herramienta más directa para la brevedad!
+         * Establece un límite máximo de "tokens" (palabras/fragmentos de palabras) para la respuesta.
+         * Esto fuerza al modelo a ser conciso para no ser cortado a mitad de frase.
+         * Un valor de 256 o 512 es un buen punto de partida para respuestas cortas.
+         */
+        maxOutputTokens: 512,
+        /**
+         * Método de muestreo alternativo a la temperatura.
+         * Considera la probabilidad acumulada de los tokens. Generalmente, solo se usa
+         * 'temperature' o 'topP', no ambos al mismo tiempo.
+         * Rango: 0.0 a 1.0
+         */
+        topP: 0.95,
+        /**
+         * Limita la selección de tokens a los 'K' más probables.
+         * Un valor más bajo hace que el lenguaje sea menos variado.
+         * Rango: 1 a 40 (o más, dependiendo del modelo)
+         */
+        topK: 40,
         },
       });
 

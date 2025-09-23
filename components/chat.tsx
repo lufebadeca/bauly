@@ -195,6 +195,8 @@ const Chat = forwardRef<ChatHandles, ChatProps>(({ initialUser }, ref) => {
 
   useImperativeHandle(ref, () => ({
     openChat: async (user: ChatUser) => {
+      console.log("Datos del usuario recibidos en Chat.openChat:", JSON.stringify(user, null, 2));
+      
       // 1. Actualizar el usuario seleccionado
       setSelectedUser(user);
       // console.log("Abriendo chat con:", {
@@ -251,6 +253,9 @@ const Chat = forwardRef<ChatHandles, ChatProps>(({ initialUser }, ref) => {
 
     setMessages((prev) => [...prev, userMessage]);
     setInputValue("");
+    console.log("el usuario seleccionado es: ", selectedUser?.id);
+    console.log("el id de la conversacion del usuario seleccionado es: ", selectedUser?.conversationId);
+    console.log("el id de la conversacion del mensaje es: ", selectedUser?.conversationId);
 
     try {
       // Aquí iría la lógica para enviar el mensaje al backend
@@ -273,6 +278,7 @@ const Chat = forwardRef<ChatHandles, ChatProps>(({ initialUser }, ref) => {
         ),
         messageData
       );
+      console.log("Mensaje guardado en la database:", messageRef.path);
 
       // Actualizar la conversación
     const chatRef = doc(db, 'chats', selectedUser?.conversationId!);

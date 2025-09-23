@@ -82,11 +82,25 @@ export function ChatProvider({
     const existingChat = chats.find(chat => 
       chat.otherParticipant?.id === user.id
     );
+    
+    console.log("Chat existente encontrado:", existingChat);
+    console.log("Lista completa de chats:", chats);
 
     if (existingChat) {
-      // 2. Si existe, abrir el chat existente
+      // 2. Si existe, actualizar el usuario con el conversationId correcto
+      const updatedUser = {
+        ...user,
+        conversationId: existingChat.id
+      };
+      
+      console.log("Actualizando usuario con conversationId correcto:", {
+        userId: updatedUser.id,
+        conversationId: updatedUser.conversationId,
+        displayName: updatedUser.displayName
+      });
+      
       setCurrentChatId(existingChat.id);
-      chatRef.current?.openChat(user);
+      chatRef.current?.openChat(updatedUser);
     } else {
       try {
         // 3. Si no existe, crear uno nuevo
@@ -106,9 +120,17 @@ export function ChatProvider({
         // Actualizar la lista de chats
         await loadChats();
         
+        // Crear un nuevo objeto de usuario con el conversationId correcto
+        const updatedUser = {
+          ...user,
+          conversationId: chatId
+        };
+        
+        console.log("Nuevo chat creado con ID:", chatId);
+        
         // Establecer el nuevo chat como activo
         setCurrentChatId(chatId);
-        chatRef.current?.openChat(user);
+        chatRef.current?.openChat(updatedUser);
       } catch (error) {
         console.error("Error al crear el chat:", error);
       }

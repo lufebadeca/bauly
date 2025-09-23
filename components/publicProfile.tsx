@@ -502,7 +502,7 @@ export default function Profile({ userId }: { userId: string }) {
         conversationId: userId
       };
       
-      console.log("Iniciando chat con usuario:", chatUser);
+      console.log("Usuario con el que se inicia el chat:", JSON.stringify(chatUser, null, 2));
       
       // Usar la función openChat del contexto
       await openChat(chatUser);

@@ -69,7 +69,7 @@ export const metadata = {
     title: "Bauly IA",
     description:
       "Explora y colecciona con inteligencia artificial. Comparte tus hallazgos fácilmente.",
-    images: [`https://bauly.co/twitter-image.png`],
+    images: [`https://bauly.co/twitter-image.jpg`],
   },
 };
 

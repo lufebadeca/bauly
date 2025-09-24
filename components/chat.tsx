@@ -5,8 +5,11 @@ import { ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
 import { useLanguage } from "@/context/languageContext";
 import { translations } from "@/lib/translations-chat";
 import { useChat } from "@/context/ChatContext";
-import { addDoc, collection, doc, updateDoc, setDoc, query, where, orderBy, getDocs, onSnapshot } from "firebase/firestore";
+import { addDoc, collection, doc, updateDoc, setDoc, query, where, orderBy, getDocs, onSnapshot, collectionGroup, limit } from "firebase/firestore";
 import { db } from "@/lib/firebase/client";
+import { markMessagesAsRead } from "@/lib/firebase/chatService";
+import { UnreadBadge } from "./UnreadBadge";
+import { getCountFromServer } from "firebase/firestore";
 
 type ChatUser = {
   id: string;
@@ -48,6 +51,8 @@ const Chat = forwardRef<ChatHandles, ChatProps>(({ initialUser }, ref) => {
   const [users, setUsers] = useState<ChatUser[]>([]);
   const { openChat, chats, currentUser } = useChat();
   const [selectedUser, setSelectedUser] = useState<ChatUser | null>(null);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>({});
 
   useEffect(() => {
     const loadChats = async () => {
@@ -298,16 +303,142 @@ const Chat = forwardRef<ChatHandles, ChatProps>(({ initialUser }, ref) => {
     }
   };
 
+  // Agregar este efecto para marcar mensajes como leídos cuando se selecciona un chat
+useEffect(() => {
+  const markMessagesAsReadOnOpen = async () => {
+    if (!selectedUser?.conversationId || !currentUser?.id) return;
+    
+    try {
+      // Obtener mensajes no leídos del otro usuario
+      const messagesRef = collection(db, `chats/${selectedUser.conversationId}/messages`);
+      const q = query(
+        messagesRef,
+        where('read', '==', false),
+        where('senderId', '!=', currentUser.id)
+      );
+      
+      const querySnapshot = await getDocs(q);
+      const unreadMessages = querySnapshot.docs.map(doc => doc.id);
+      
+      if (unreadMessages.length > 0) {
+        console.log(`Marcando ${unreadMessages.length} mensajes como leídos...`);
+        await markMessagesAsRead(
+          selectedUser.conversationId,
+          currentUser.id,
+          unreadMessages
+        );
+      }
+    } catch (error) {
+      console.error('Error al marcar mensajes como leídos:', error);
+    }
+  };
+
+  markMessagesAsReadOnOpen();
+}, [selectedUser, currentUser?.id]); // Se ejecuta cuando cambia el chat seleccionado o el usuario actual
+
+  // Efecto para contar mensajes no leídos
+
+
+// Agrega esto con los demás hooks al inicio del componente
+const unsubscribeRef = useRef<(() => void) | null>(null);
+
+useEffect(() => {
+  if (!currentUser?.id) {
+    setUnreadCount(0);
+    return;
+  }
+
+  // Limpiar suscripción anterior si existe
+  if (unsubscribeRef.current) {
+    unsubscribeRef.current();
+    unsubscribeRef.current = null;
+  }
+
+  try {
+    // Usamos collectionGroup para buscar en todas las subcolecciones 'messages'
+    const messagesQuery = query(
+      collectionGroup(db, 'messages'),
+      where('read', '==', false),
+      where('senderId', '!=', currentUser.id)
+    );
+
+    // Suscribirse a cambios en los mensajes no leídos
+    const unsubscribe = onSnapshot(messagesQuery, (snapshot) => {
+      // Contar solo los mensajes de chats en los que el usuario actual participa
+      const chatIds = new Set(chats?.map(chat => chat.id) || []);
+      const relevantMessages = snapshot.docs.filter(doc => {
+        const path = doc.ref.path;
+        // Extraer el ID del chat de la ruta del documento
+        const chatId = path.split('/')[1]; // asumiendo la estructura: chats/{chatId}/messages/{messageId}
+        return chatIds.has(chatId);
+      });
+      
+      setUnreadCount(relevantMessages.length);
+    });
+
+    // Guardar la función de limpieza
+    unsubscribeRef.current = unsubscribe;
+
+  } catch (error) {
+    console.error('Error al configurar la suscripción:', error);
+  }
+
+  // Limpiar suscripción al desmontar o cuando cambian las dependencias
+  return () => {
+    if (unsubscribeRef.current) {
+      unsubscribeRef.current();
+      unsubscribeRef.current = null;
+    }
+  };
+}, [currentUser?.id, JSON.stringify(chats?.map(chat => chat.id))]);
+
+// Efecto para contar mensajes no leídos por chat
+useEffect(() => {
+  if (!currentUser?.id || !chats?.length) {
+    setUnreadCounts({});
+    return;
+  }
+
+  const unsubscribeFunctions: (() => void)[] = [];
+
+  try {
+    chats.forEach(chat => {
+      const q = query(
+        collection(db, 'chats', chat.id, 'messages'),
+        where('read', '==', false),
+        where('senderId', '!=', currentUser.id)
+      );
+
+      const unsubscribe = onSnapshot(q, (snapshot) => {
+        setUnreadCounts(prev => ({
+          ...prev,
+          [chat.id]: snapshot.size
+        }));
+      });
+
+      unsubscribeFunctions.push(unsubscribe);
+    });
+  } catch (error) {
+    console.error('Error al configurar las suscripciones:', error);
+  }
+
+  // Limpiar suscripciones
+  return () => {
+    unsubscribeFunctions.forEach(unsubscribe => unsubscribe());
+  };
+}, [currentUser?.id, JSON.stringify(chats?.map(chat => chat.id))]);
+
   return (
     <div className="fixed bottom-6 right-6 z-50">
       {currentUser && (
       <button
-        onClick={handleChatButtonClick}
-        className="bg-primary border-2 border-tertiary hover:bg-primary/90 text-card rounded-full p-4 shadow-lg transition-colors"
-        aria-label={t.chatButton}
-      >
-        <ChatBubbleLeftRightIcon className="w-6 h-6" />
-      </button>
+      onClick={handleChatButtonClick}
+      className="relative bg-primary border-2 border-tertiary hover:bg-primary/90 text-card rounded-full p-4 shadow-lg transition-colors"
+      aria-label={t.chatButton}
+    >
+      <ChatBubbleLeftRightIcon className="w-6 h-6" />
+      {unreadCount > 0 && <UnreadBadge count={unreadCount} />}
+    </button>
       )}
       {/* User List Modal */}
       {showUserList && (
@@ -319,11 +450,17 @@ const Chat = forwardRef<ChatHandles, ChatProps>(({ initialUser }, ref) => {
             {isLoading ? (
               <div className="p-4 text-center">Cargando...</div>
             ) : users.length > 0 ? (
-              users.map((user) => (
+              users.map((user) => {
+                const unread = unreadCounts[user.conversationId] || 0;
+                console.log('Chats y contadores:', {
+                  users: users.map(u => ({id: u.id, name: u.displayName, chatId: u.conversationId})),
+                  unreadCounts
+                });
+                return (
                 <button
                   key={user.id}
                   onClick={() => handleUserSelect(user)}
-                  className={`w-full text-left p-3 hover:bg-muted-foreground/20 flex items-center space-x-3 ${selectedUser?.id === user.id ? 'bg-primary/10' : ''}`}
+                  className={`w-full text-left p-3 hover:bg-muted-foreground/20 flex border-primary border-b-2 p-2  items-center space-x-3 ${selectedUser?.id === user.id ? 'bg-primary/10' : ''}`}
                 >
                   <div className="w-8 h-8 rounded-full bg-primary text-card flex items-center justify-center overflow-hidden">
                   {user.photoURL ? (
@@ -352,9 +489,18 @@ const Chat = forwardRef<ChatHandles, ChatProps>(({ initialUser }, ref) => {
                       <span>{user.displayName.charAt(0).toUpperCase()}</span>
                     )}
                   </div>
-                  <span>{user.displayName}</span>
-                </button>
-              ))
+                  <div className="flex items-center space-x-2  relative">
+                    {/* Nombre del usuario */}
+                  <span className="flex-1 ">{user.displayName}</span>
+                  
+                  {/* Contador de no leídos */}
+                  {unread > 0 && (
+                    <UnreadBadge count={unread} variant="inline" className="ml-2" />
+                  )}
+                  </div>
+                   
+               </button>
+              )})
             ) : (
               <div className="p-4 text-center text-muted-foreground">
                 No hay conversaciones
@@ -364,7 +510,7 @@ const Chat = forwardRef<ChatHandles, ChatProps>(({ initialUser }, ref) => {
         </div>
       )}
       {selectedUser && (
-          <div className="fixed bottom-4 right-4 left-4 top-auto h-[70vh] sm:absolute sm:bottom-full sm:right-0 sm:left-auto sm:top-auto sm:mb-4 bg-card rounded-lg shadow-xl overflow-hidden flex flex-col border-primary border-2 w-auto sm:w-80 sm:h-[500px] md:w-[400px]">
+          <div className="fixed bottom-4 right-4 left-4 top-auto h-[50vh] sm:absolute sm:bottom-full sm:right-0 sm:left-auto sm:top-auto sm:mb-4 bg-card rounded-lg shadow-xl overflow-hidden flex flex-col border-primary border-2 w-auto sm:w-80 sm:h-[500px] md:w-[500px] md:h-[400px]">
             <div className="bg-card text-primary p-4 flex justify-between items-center border-primary border-2 rounded-t-lg">
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 rounded-full bg-card text-primary flex items-center justify-center font-bold">

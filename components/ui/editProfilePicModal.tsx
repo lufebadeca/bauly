@@ -213,8 +213,8 @@ export default function EditProfilePicModal({ profile }: { profile: any }) {
       </Tooltip>
 
       {open && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-lg shadow-xl w-full max-w-2xl overflow-hidden">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 border">
+          <div className="bg-card rounded-lg shadow-xl w-full max-w-2xl overflow-hidden border-2 border-primary max-h-[90vh] flex flex-col overflow-y-auto">
             <div className="flex justify-between items-center border-b p-4">
               <h2 className="text-xl font-semibold">
                 {language === "es" ? "Editar imágenes" : "Edit images"}

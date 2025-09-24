@@ -199,27 +199,34 @@ export function subscribeToMessages(
 
 // Marcar mensajes como leídos
 export async function markMessagesAsRead(
-  chatId: string,
-  userId: string,
-  messageIds: string[]
+  chatId: string,          // ID de la conversación
+  userId: string,          // ID del usuario que está leyendo
+  messageIds: string[]     // Array de IDs de mensajes a marcar como leídos
 ): Promise<void> {
-  if (messageIds.length === 0) return;
+  console.log('Iniciando markMessagesAsRead', { chatId, userId, messageIds });
   
-  const batch = writeBatch(db);
-  const now = new Date().toISOString();
+  if (messageIds.length === 0) {
+    console.log('No hay mensajes para marcar como leídos');
+    return;
+  }
   
-  messageIds.forEach(messageId => {
-    const messageRef = doc(db, `chats/${chatId}/messages/${messageId}`);
-    batch.update(messageRef, { read: true });
-  });
-  
-  // Actualizar el lastRead del usuario en el chat
-  const chatRef = doc(db, 'chats', chatId);
-  batch.update(chatRef, {
-    [`participants.${userId}.lastRead`]: now
-  });
-  
-  await batch.commit();
+  try {
+    const batch = writeBatch(db);
+    console.log(`Marcando ${messageIds.length} mensajes como leídos...`);
+    
+    messageIds.forEach(messageId => {
+      const messageRef = doc(db, `chats/${chatId}/messages/${messageId}`);
+      batch.update(messageRef, { read: true });
+      console.log(`Mensaje ${messageId} marcado como leído`);
+    });
+    
+    console.log('Ejecutando batch de actualizaciones...');
+    await batch.commit();
+    console.log('Mensajes marcados como leídos exitosamente');
+  } catch (error) {
+    console.error('Error al marcar mensajes como leídos:', error);
+    throw error; // Relanzar el error para manejarlo en el componente
+  }
 }
 
 // Obtener el historial de mensajes

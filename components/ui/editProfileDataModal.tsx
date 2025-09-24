@@ -132,82 +132,82 @@ export default function EditarPerfilModal({
 
       {open && (
         <div className="fixed inset-0 bg-popover-foreground/70  flex items-center justify-center z-50 overflow-y-scroll font-normal">
-          <div className="container modal-content bg-card p-6 rounded-lg shadow-lg w-3/4 md:w-1/2">
+          <div className="container modal-content bg-card p-6 rounded-lg shadow-lg w-3/4 md:w-1/2 border-primary border-2">
             <h2 className="text-lg font-semibold mb-4">{t.editProfile}</h2>
             <form onSubmit={handleEditProfile}>
               <div className="mb-4 flex flex-col md:flex-row gap-4">
-                <label className="block text-sm font-medium text-gray-400 dark:text-gray-500">
+                <label className="block text-sm font-medium text-primary dark:text-gray-500">
                   {t.nombre}
                 </label>
                 <input
                   type="text"
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
-                  className="mt-1 block w-full rounded-md border-input shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 bg-secondary/50 block w-full rounded-md border-primary border-2 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
                 />
-                <label className="block text-sm font-medium text-gray-400 dark:text-gray-500">
+                <label className="block text-sm font-medium text-primary dark:text-gray-500">
                   {t.apellido}
                 </label>
                 <input
                   type="text"
                   value={apellido}
                   onChange={(e) => setApellido(e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-primary border-2 bg-secondary/50 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
                 />
               </div>
               <div className="mb-4 flex flex-col items-left">
-                <label className="text-sm font-medium text-gray-400 dark:text-gray-500">
+                <label className="text-sm font-medium text-primary dark:text-gray-500">
                   Bio
                 </label>
                 <textarea
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 w-full rounded-md border-primary border-2 bg-secondary/50 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
                 />
               </div>
               <div className="mb-4 flex flex-col md:flex-row gap-4 items-center">
-                <label className="block w-1/2 text-sm font-medium text-gray-400 dark:text-gray-500">
+                <label className="block w-1/2 text-sm font-medium text-primary dark:text-gray-500">
                   {t.genero}
                 </label>
                 <select
                   value={genero}
                   onChange={(e) => setGenero(e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full rounded-md border-primary border-2 bg-secondary/50 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
                 >
                   <option value="Masculino">M</option>
                   <option value="Femenino">F</option>
                   <option value="Otro">Prefiero no decirlo</option>
                 </select>
 
-                <label className="block w-1/2 text-sm font-medium text-gray-400 dark:text-gray-500">
+                <label className="block w-1/2 text-sm font-medium text-primary dark:text-gray-500">
                   {t.fecha_nacimiento}
                 </label>
                 <input
                   type="date"
                   value={fecha_nacimiento}
                   onChange={(e) => setFechaNacimiento(e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block bg-secondary/50 w-full rounded-md border-primary border-2 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
                 />
               </div>
 
               <div className="mb-4 flex flex-col md:flex-row gap-4 items-center">
-                <label className="block w-1/2 text-sm font-medium text-gray-400 dark:text-gray-500">
+                <label className="block w-1/2 text-sm font-medium text-primary dark:text-gray-500">
                   {t.pais}
                 </label>
                 <input
                   type="text"
                   value={pais}
                   onChange={(e) => setPais(e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block bg-secondary/50 w-full rounded-md border-primary border-2 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
                 />
-                <label className="block w-1/2 text-sm font-medium text-gray-400 dark:text-gray-500">
+                <label className="block w-1/2 text-sm font-medium text-primary dark:text-gray-500">
                   {t.ciudad}
                 </label>
                 <input
                   type="text"
                   value={ciudad}
                   onChange={(e) => setCiudad(e.target.value)}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                  className="mt-1 block bg-secondary/50 w-full rounded-md border-primary border-2 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
                 />
               </div>
 

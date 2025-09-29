@@ -106,4 +106,16 @@ export type Other = BaseItem & {
   fecha_agregacion: string;
 };
 
+export type StoreProfileProps = {
+  storeData: {
+    id: string;
+    nombre: string;
+    apellido?: string;
+    photo_profile?: string;
+    photo_banner?: string;
+    bio?: string;
+    // Agrega aquí cualquier otro campo específico para tiendas
+  };
+};
+
 export type Item = Vinyl | CardItem | Book | Manga | Other;

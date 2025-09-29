@@ -665,7 +665,7 @@ export default function PublicCollection({
         </div>
       </div>
       {/* Navegación entre categorías */}
-      <div className="fixed bottom-4 right-4 flex gap-2 bg-background/80 backdrop-blur-sm p-2 rounded-lg border shadow-lg">
+      <div className="fixed bottom-4 left-4 flex gap-2 bg-primary/50 backdrop-blur-sm p-2 rounded-lg border-2 border-primary shadow-lg">
         <Button asChild variant="outline" size="icon">
           <Link href={`/collection/${userId}/${prevCategory}`}>
             <ChevronLeft className="h-4 w-4" />

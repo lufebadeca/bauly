@@ -172,5 +172,10 @@ export async function getFollowing(userId: string): Promise<UserData[]> {
   if (error) throw new Error(error.message);
 
   const typedData = data as unknown as FollowWithFollowing[];
+  console.log(`📡 Fetching followers for user: ${userId}`);
+  const response = await fetch(`/api/followers/${userId}`);
+  console.log('Followers API response status:', response.status);
+  return response.json();
   return typedData.map((follow) => follow.usuarios);
+  
 }

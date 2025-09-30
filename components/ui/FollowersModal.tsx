@@ -35,6 +35,7 @@ interface FollowersModalProps {
 }
 
 export function FollowersModal({ userId, type, count }: FollowersModalProps) {
+
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 

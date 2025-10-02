@@ -453,8 +453,8 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
             </div>
 
             {/* Store Info */}
-            <div className="flex justify-between w-3/4 relative text-center md:text-left ">
-              <div >
+            <div className="flex flex-col md:flex-row justify-between w-3/4 relative text-center md:text-left">
+              <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <h1 className="text-3xl font-bold mb-2">
@@ -478,28 +478,26 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
                 </p>
 
                 {/* Stats de la tienda */}
-                <div className="flex flex-col md:flex-row justify-center md:justify-start gap-6 mb-6 ">
-                  <div className="text-center">
-                    <div className="font-semibold text-lg">{storeItems.length}</div>
-                    <div className="text-muted-foreground text-sm">Productos</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="font-semibold text-lg">0</div>
-                    <div className="text-muted-foreground text-sm">Valoraciones</div>
-                  </div>
+                <div className="flex flex-row justify-center md:justify-start gap-6 mb-6 text-center ">
+                    <div className="flex flex-col items-center font-semibold text-lg">{storeItems.length}
+                      <span className="text-muted-foreground text-sm">Productos</span>
+                    </div>
+                    <div className="flex flex-col items-center font-semibold text-lg">0
+                      <span className="text-muted-foreground text-sm">Valoraciones</span>
+                    </div>
                 </div>
               </div>
 
               {/* relaciones de seguimiento */}
-              <div className=" md:flex-row items-center gap-2">
+              <div className="flex flex-col items-center gap-2 ">
                 {currentUser?.id && currentUser?.id !== storeData?.id && (
                   <FollowButton
                       targetUserId={storeData.id }
                       initialIsFollowing={isFollowing}
                       className="m-4"
                     />
-                )} 
-                <article className="flex flex-col gap-2 justify-center">
+                 )} 
+                 <div className="flex flex-row md:flex-col lg:flex-col justify-center gap-2"> 
                   <FollowersModal
                     userId={storeProfile?.user_id || storeData.id}
                     type="followers"
@@ -510,14 +508,14 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
                     type="following"
                     count={followStats.followingCount}
                   />
-                </article>
+                </div>
               </div>
               
 
               {storeProfile?.maps_url && (
               <div>
                 <h3 className="text-lg font-semibold mb-2 flex items-center gap-2"> <FaMapMarkerAlt className="h-5 w-5 text-primary mr-2" /> Ubicación</h3>
-                <div className="relative group w-10vh h-10vh rounded-xl overflow-hidden shadow-lg hover:shadow-[0_10px_25px_-5px_rgba(220,38,38,0.8)] transition-all duration-300 hover:-translate-y-1 hover:scale-110 ">
+                <div className="relative group w-10vh h-10vh rounded-xl overflow-hidden p-2 shadow-lg hover:shadow-[0_10px_25px_-5px_rgba(220,38,38,0.8)] transition-all duration-300 hover:-translate-y-1 hover:scale-110 ">
                   <iframe
                     src={storeProfile?.maps_url}
                     width="100%"

@@ -12,15 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Heart,
-  Share2,
-  MessageCircle,
-  Grid,
-  BookMarked,
-  Edit,
-  Forward,
-} from "lucide-react";
+import { Share2, Grid, BookMarked } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import EditProfilePicModal from "@/components/ui/editProfilePicModal";
@@ -482,36 +474,39 @@ export default function Profile({ userId }: { userId: string }) {
     console.log("handleStartConversation llamado con userId:", userId);
     if (!authUser) {
       console.log("Usuario no autenticado");
-      toast.error('Debes iniciar sesión para enviar mensajes');
+      toast.error("Debes iniciar sesión para enviar mensajes");
       return;
     }
-    
+
     if (!profile) {
       console.error("No se pudo cargar el perfil del usuario");
       return;
     }
-    
+
     try {
       setIsStartingChat(true);
-      
+
       // Crear un objeto de usuario con la información del perfil
       const chatUser = {
         id: userId,
-        displayName: profile.nombre || 'Usuario',
+        displayName: profile.nombre || "Usuario",
         photoURL: profile.photo_profile || undefined,
-        conversationId: userId
+        conversationId: userId,
       };
-      
-      console.log("Usuario con el que se inicia el chat:", JSON.stringify(chatUser, null, 2));
-      
+
+      console.log(
+        "Usuario con el que se inicia el chat:",
+        JSON.stringify(chatUser, null, 2)
+      );
+
       // Usar la función openChat del contexto
       await openChat(chatUser);
-      
+
       // Mostrar retroalimentación al usuario
       toast.success(`Chat iniciado con ${chatUser.displayName}`);
     } catch (error) {
       console.error("Error al iniciar el chat:", error);
-      toast.error('Error al iniciar el chat. Por favor, inténtalo de nuevo.');
+      toast.error("Error al iniciar el chat. Por favor, inténtalo de nuevo.");
     } finally {
       setIsStartingChat(false);
     }
@@ -598,7 +593,7 @@ export default function Profile({ userId }: { userId: string }) {
                             size="icon"
                             onClick={() => shareProfile(userProfile)}
                           >
-                            <Forward />
+                            <Share2 />
                           </Button>
                         </TooltipTrigger>
                         <TooltipContent>
@@ -684,7 +679,9 @@ export default function Profile({ userId }: { userId: string }) {
                           disabled={isStartingChat}
                           className="w-full"
                         >
-                          {isStartingChat ? t.startingChat : t.startConversation}
+                          {isStartingChat
+                            ? t.startingChat
+                            : t.startConversation}
                         </Button>
                       </div>
                     )}

@@ -16,10 +16,8 @@ import {
 import Link from "next/link";
 import { Button } from "@/components/ui/button"; // Ajusta a tu estructura
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import {
-  Forward,
+  Share2,
   Grid,
   ChevronLeft,
   ChevronRight,
@@ -358,7 +356,7 @@ export default function PublicCollection({
               className=""
               onClick={() => shareCollection(profile.id)}
             >
-              <Forward />
+              <Share2 />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
@@ -655,7 +653,7 @@ export default function PublicCollection({
                 className="md:ml-4"
                 onClick={() => shareCollection(profile.id)}
               >
-                <Forward />
+                <Share2 />
               </Button>
             </TooltipTrigger>
             <TooltipContent>

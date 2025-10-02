@@ -10,12 +10,11 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Forward, SquarePenIcon, Trash, Upload } from "lucide-react";
+import { Share2, SquarePenIcon, Trash, Upload } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
 import { DeleteButton } from "./ui/delete-button";
 import { useParams } from "next/navigation";
-import { Category } from "@/types/types";
 import { categories } from "@/utils/categories/categories";
 import DynamicForm from "./dynamicForm";
 import {
@@ -254,6 +253,10 @@ export default function PublicItem({
     (cat) => cat.name === categoryName
   )?.selectIndex;
 
+  console.log("Current language:", language);
+  console.log("Campos:", campos);
+  console.log("Item Data:", itemData);
+
   // Si estamos en modo edición, mostrar el formulario
   if (isEditing && itemData) {
     return (
@@ -325,7 +328,7 @@ export default function PublicItem({
               className=""
               onClick={() => shareItem(itemData)}
             >
-              <Forward />
+              <Share2 />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
@@ -401,7 +404,7 @@ export default function PublicItem({
                     variant="circle"
                     size="icon"
                   >
-                    <Forward />
+                    <Share2 />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>

@@ -26,7 +26,7 @@ import { UserProfile, AuthProfile } from "@/types/types";
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase/server';
 import { StoreHotItem } from './StoreHotItem';
-
+import { CarruselMobile } from './carruselmobile';
 
 type StoreProfileProps = {
   storeData: {
@@ -93,7 +93,8 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
         price: 99.99,
         imageUrl: "/bauly2.png",
         discount: 20, // opcional
-        isNew: true  // opcional
+        isNew: true,  // opcional
+        link: "/"
       },
       {
         id: 2,
@@ -101,7 +102,8 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
         price: 90.99,
         imageUrl: "/bauly-fondo-rojo.png",
         discount: 25, // opcional
-        isNew: true  // opcional
+        isNew: true,  // opcional
+        link: "/"
       },
       {
         id: 3,
@@ -109,7 +111,8 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
         price: 67.99,
         imageUrl: "/cat-action.jpg",
         discount: 40, // opcional
-        isNew: true  // opcional
+        isNew: true, // opcional
+        link: "/"
       },
       {
         id: 4,
@@ -117,7 +120,8 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
         price: 59.99,
         imageUrl: "/cat-comics.jpg",
         discount: 15, // opcional
-        isNew: true  // opcional
+        isNew: true,  // opcional
+        link: "/"
       },
       {
         id: 5,
@@ -125,7 +129,8 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
         price: 99.99,
         imageUrl: "/cd shak.png",
         discount: 10, // opcional
-        isNew: true  // opcional
+        isNew: true,  // opcional
+        link: "/"
       },
       {
         id: 6,
@@ -133,7 +138,8 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
         price: 99.99,
         imageUrl: "/hero-bg.jpg",
         discount: 10, // opcional
-        isNew: true  // opcional
+        isNew: true,  // opcional
+        link: "/"
       }
       // más productos...
     ]
@@ -372,7 +378,7 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
 
   // console.log('Usuario autenticado:', user.id);
   return (
-    <div className="min-h-screen bg-card ">
+    <main className="flex min-h-screen flex-col">
       {/* Banner de perfil */}
       <div className="relative h-48 bg-gradient-to-r from-blue-500 to-purple-600 w-full overflow-hidden">
         {storeData?.photo_banner ? (
@@ -486,15 +492,6 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
           </div>
         </div>
       </div>
-      {/* className="relative bg-card group rounded-lg border-2 border-primary overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 h-[300px] w-[100%]"
-                style={{
-                    backgroundImage: 'url(/hotborder.png)',
-                    backgroundSize: '170% 120%',
-                    backgroundPosition: 'center',
-                    backgroundRepeat: 'no-repeat',
-                    padding: 0, 
-                }}
-                > */}
       <div className="hidden md:block">
         <StoreHotItem 
           items={items}
@@ -507,7 +504,18 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
           showArrows={true}
         />
       </div>
-
+      <CarruselMobile 
+      items={items}
+        options={{ 
+          loop: true,
+          align: 'center',
+          dragFree: true
+        }}
+        showDots={true}
+        showArrows={false}
+      />
+     
+      
       <div className="container mx-auto px-4 py-8 ">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-2xl font-bold">Productos en venta</h2>
@@ -599,6 +607,6 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

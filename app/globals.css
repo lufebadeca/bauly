@@ -72,6 +72,28 @@
   }
 }
 
+/* En tu archivo global.css */
+.swiper {
+    width: 100%;
+    padding: 0 16px;
+}
+
+.swiper-slide {
+    width: auto !important;
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .swiper {
+        padding: 0;
+    }
+    
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: flex !important;
+    }
+}
+
 @layer base {
   * {
     @apply border-border;

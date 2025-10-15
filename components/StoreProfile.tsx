@@ -25,7 +25,8 @@ import { FollowButton } from "@/components/ui/FollowButton";
 import { UserProfile, AuthProfile } from "@/types/types";
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase/server';
-
+import { StoreHotItem } from './StoreHotItem';
+import { CarruselMobile } from './carruselmobile';
 
 type StoreProfileProps = {
   storeData: {
@@ -85,87 +86,63 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
       priceRange: 'todos' as PriceRange,
     });
 
-    // const getProfile = async () => {
-    //     let active = true;
-    //     let subscription: RealtimeChannel;
-    
-    //     const setupURLProfile = async () => {
-    //       //userId extraido de la URL
-    //       const { data: profileData, error: profileError } = await supabase
-    //         .from("usuarios")
-    //         .select("*")
-    //         .eq("id", storeData.id)
-    //         .single();
-    
-    //       if (!active) return;
-    
-    //       if (profileError) {
-    //         console.error("Error fetching profile:", profileError);
-    //         setStoreProfile(null);
-    //         return;
-    //       }
-    
-    //       setStoreProfile({ ...profileData });
-    //     };
-    
-    //     const setupAuthProfile = async () => {
-    //       const {
-    //         data: { user },
-    //         error: authError,
-    //       } = await supabase.auth.getUser();
-    
-    //       if (!active) return;
-    
-    //       if (authError || !user) {
-    //         console.error("Error getting user:", authError);
-    //         setStoreProfile(null);
-    //         return;
-    //       }
-    
-    //       if (!storeData.id) {
-    //         console.error("No user ID provided");
-    //         setStoreProfile(null);
-    //         return;
-    //       }
-    
-    //       setAuthUser({ ...user });
-    
-    //       // 👉 Aquí la suscripción
-    //       subscription = supabase
-    //         .channel(`public:usuarios:id=eq.${user.id}`)
-    //         .on(
-    //           "postgres_changes",
-    //           {
-    //             event: "UPDATE",
-    //             schema: "public",
-    //             table: "usuarios",
-    //             filter: `id=eq.${user.id}`,
-    //           },
-    //           (payload) => {
-    //             console.log("Real-time update received:", payload);
-    //             setStoreProfile(payload.new as StoreProfileData);
-    //           }
-    //         )
-    //         .subscribe((status) => {
-    //           if (status === "SUBSCRIBED") {
-    //             console.log("✅ Subscribed to real-time profile updates");
-    //           }
-    //         });
-    //     };
-    
-    //     setupAuthProfile();
-    //     console.log(" el authUser:", authUser?.id);
-    
-    //     setupURLProfile();
-    
-    //     return () => {
-    //       active = false;
-    //       if (subscription) {
-    //         //console.log('❌ Unsubscribing from profile channel');
-    //         supabase.removeChannel(subscription);
-    //       }
-    //     };
-    //   };
+    const items = [
+      {
+        id: 1,
+        title: "Producto 1",
+        price: 99.99,
+        imageUrl: "/bauly2.png",
+        discount: 20, // opcional
+        isNew: true,  // opcional
+        link: "/"
+      },
+      {
+        id: 2,
+        title: "Producto 2",
+        price: 90.99,
+        imageUrl: "/bauly-fondo-rojo.png",
+        discount: 25, // opcional
+        isNew: true,  // opcional
+        link: "/"
+      },
+      {
+        id: 3,
+        title: "Producto 3",
+        price: 67.99,
+        imageUrl: "/cat-action.jpg",
+        discount: 40, // opcional
+        isNew: true, // opcional
+        link: "/"
+      },
+      {
+        id: 4,
+        title: "Producto 4",
+        price: 59.99,
+        imageUrl: "/cat-comics.jpg",
+        discount: 15, // opcional
+        isNew: true,  // opcional
+        link: "/"
+      },
+      {
+        id: 5,
+        title: "Producto 5",
+        price: 99.99,
+        imageUrl: "/cd shak.png",
+        discount: 10, // opcional
+        isNew: true,  // opcional
+        link: "/"
+      },
+      {
+        id: 6,
+        title: "Producto 6",
+        price: 99.99,
+        imageUrl: "/hero-bg.jpg",
+        discount: 10, // opcional
+        isNew: true,  // opcional
+        link: "/"
+      }
+      // más productos...
+    ]
 
     const fetchOrCreateStoreReview = async (tiendaId: string) => {
       const supabase = createClient();
@@ -401,7 +378,7 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
 
   // console.log('Usuario autenticado:', user.id);
   return (
-    <div className="min-h-screen bg-card ">
+    <main className="flex min-h-screen flex-col">
       {/* Banner de perfil */}
       <div className="relative h-48 bg-gradient-to-r from-blue-500 to-purple-600 w-full overflow-hidden">
         {storeData?.photo_banner ? (
@@ -453,8 +430,8 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
             </div>
 
             {/* Store Info */}
-            <div className="flex justify-between w-3/4 relative text-center md:text-left ">
-              <div >
+            <div className="flex flex-col md:flex-row justify-between w-3/4 relative text-center md:text-left">
+              <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <h1 className="text-3xl font-bold mb-2">
@@ -478,28 +455,26 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
                 </p>
 
                 {/* Stats de la tienda */}
-                <div className="flex flex-col md:flex-row justify-center md:justify-start gap-6 mb-6 ">
-                  <div className="text-center">
-                    <div className="font-semibold text-lg">{storeItems.length}</div>
-                    <div className="text-muted-foreground text-sm">Productos</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="font-semibold text-lg">0</div>
-                    <div className="text-muted-foreground text-sm">Valoraciones</div>
-                  </div>
+                <div className="flex flex-row justify-center md:justify-start gap-6 mb-6 text-center ">
+                    <div className="flex flex-col items-center font-semibold text-lg">{storeItems.length}
+                      <span className="text-muted-foreground text-sm">Productos</span>
+                    </div>
+                    <div className="flex flex-col items-center font-semibold text-lg">0
+                      <span className="text-muted-foreground text-sm">Valoraciones</span>
+                    </div>
                 </div>
               </div>
 
               {/* relaciones de seguimiento */}
-              <div className=" md:flex-row items-center gap-2">
+              <div className="flex flex-col items-center gap-2 ">
                 {currentUser?.id && currentUser?.id !== storeData?.id && (
                   <FollowButton
                       targetUserId={storeData.id }
                       initialIsFollowing={isFollowing}
                       className="m-4"
                     />
-                )} 
-                <article className="flex flex-col gap-2 justify-center">
+                 )} 
+                 <div className="flex flex-row md:flex-col lg:flex-col justify-center gap-2"> 
                   <FollowersModal
                     userId={storeProfile?.user_id || storeData.id}
                     type="followers"
@@ -510,79 +485,37 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
                     type="following"
                     count={followStats.followingCount}
                   />
-                </article>
-              </div>
-              
-
-              {storeProfile?.maps_url && (
-              <div>
-                <h3 className="text-lg font-semibold mb-2 flex items-center gap-2"> <FaMapMarkerAlt className="h-5 w-5 text-primary mr-2" /> Ubicación</h3>
-                <div className="relative group w-10vh h-10vh rounded-xl overflow-hidden shadow-lg hover:shadow-[0_10px_25px_-5px_rgba(220,38,38,0.8)] transition-all duration-300 hover:-translate-y-1 hover:scale-110 ">
-                  <iframe
-                    src={storeProfile?.maps_url}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  ></iframe>
                 </div>
               </div>
-              )}
-
-              
+                         
             </div>
           </div>
         </div>
       </div>
-
-      <div className="max-w-6xl mx-auto">
-        <div className="bg-red-50 rounded-lg border border-primary p-6 md:p-8">
-          <div className="space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-              <div className="space-y-2">
-                <div className="flex items-center">
-                  <MapPinIcon className="h-5 w-5 text-primary mr-2" />
-                  <h3 className="text-xl font-semibold text-gray-800">
-                    Donde nos encuentras: {storeProfile?.ubicacion_texto}
-                  </h3>
-                </div>
-                <p className="text-lg text-gray-700">Envíos: {storeProfile?.domicilios}</p>
-              </div>
-              <div className="flex items-center space-x-4 mt-4 md:mt-0">
-              {storeProfile?.instagram_url && (
-                <Link href={`${storeProfile?.instagram_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
-                  <FaInstagram className="h-8 w-8"/>
-                </Link>
-              )}
-              {storeProfile?.facebook_url && (
-                <Link href={`${storeProfile?.facebook_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
-                  <FaSquareFacebook className="h-8 w-8"/>
-                </Link>
-              )}
-              {storeProfile?.tiktok_url && (
-                <Link href={`${storeProfile?.tiktok_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
-                  <FaTiktok className="h-8 w-8"/>
-                </Link>
-              )}
-              {storeProfile?.youtube_url && (
-                <Link href={`${storeProfile?.youtube_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
-                  <FaYoutube className="h-8 w-8"/>
-                </Link>
-              )}
-              {storeProfile?.website_url && (
-                <Link href={`${storeProfile?.website_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
-                  <MdOutlineWebAsset className="h-8 w-8"/>
-                </Link>
-              )}
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="hidden md:block">
+        <StoreHotItem 
+          items={items}
+          options={{ 
+            loop: true,
+            align: 'center',
+            dragFree: true
+          }}
+          showDots={true}
+          showArrows={true}
+        />
       </div>
+      <CarruselMobile 
+      items={items}
+        options={{ 
+          loop: true,
+          align: 'center',
+          dragFree: true
+        }}
+        showDots={true}
+        showArrows={false}
+      />
+     
       
-
       <div className="container mx-auto px-4 py-8 ">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-2xl font-bold">Productos en venta</h2>
@@ -611,6 +544,69 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
           <ItemsGrid items={storeItems} userId={storeData.id} />
         )}
       </div>
-    </div>
+      {/* info lugar */}
+      <div className="max-w-6xl mx-auto">
+        <div className="bg-red-50 rounded-lg border border-primary p-6 md:p-8">
+          <div className="space-y-4">
+            <div className="flex md:flex-row md:items-center md:justify-between">
+              <div className='flex flex-col gap-8 items-between'>
+                <div className="space-y-2">
+                  <div className="flex items-center">
+                    <MapPinIcon className="h-5 w-5 text-primary mr-2" />
+                    <h3 className="text-xl font-semibold text-gray-800">
+                      Donde nos encuentras: {storeProfile?.ubicacion_texto}
+                    </h3>
+                  </div>
+                  <p className="text-lg text-gray-700">Envíos: {storeProfile?.domicilios}</p>
+                </div>
+                <div className="flex items-center space-x-4 mt-4 md:mt-0">
+                {storeProfile?.instagram_url && (
+                  <Link href={`${storeProfile?.instagram_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
+                    <FaInstagram className="h-8 w-8"/>
+                  </Link>
+                )}
+                {storeProfile?.facebook_url && (
+                  <Link href={`${storeProfile?.facebook_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
+                    <FaSquareFacebook className="h-8 w-8"/>
+                  </Link>
+                )}
+                {storeProfile?.tiktok_url && (
+                  <Link href={`${storeProfile?.tiktok_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
+                    <FaTiktok className="h-8 w-8"/>
+                  </Link>
+                )}
+                {storeProfile?.youtube_url && (
+                  <Link href={`${storeProfile?.youtube_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
+                    <FaYoutube className="h-8 w-8"/>
+                  </Link>
+                )}
+                {storeProfile?.website_url && (
+                  <Link href={`${storeProfile?.website_url}`} className="group flex items-center justify-center h-12 w-12 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
+                    <MdOutlineWebAsset className="h-8 w-8"/>
+                  </Link>
+                )}
+                </div>
+              </div>
+              {storeProfile?.maps_url && (
+              <div>
+                <h3 className="text-lg font-semibold mb-2 flex items-center gap-2"> <FaMapMarkerAlt className="h-5 w-5 text-primary mr-2" /> Ubicación</h3>
+                <div className="relative group w-10vh h-10vh rounded-xl overflow-hidden p-2 shadow-lg hover:shadow-[0_10px_25px_-5px_rgba(220,38,38,0.8)] transition-all duration-300 hover:-translate-y-1 hover:scale-110 ">
+                  <iframe
+                    src={storeProfile?.maps_url}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  ></iframe>
+                </div>
+              </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }

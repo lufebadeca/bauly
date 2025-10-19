@@ -26,9 +26,9 @@ const ai = new GoogleGenAI({ apiKey });
 
 export default function ElementoPage() {
   const params = useParams();
-  const categoryIndex = Number(params.categoryIndex);
-  const [selectedOptionIndex, setSelectedOptionIndex] =
-    useState<number>(categoryIndex);
+  const categoryParam = params.categoryName as string;
+  const [selectedOptionName, setSelectedOptionName] =
+    useState<string>(categoryParam);
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [forms, setForms] = useState<any[]>([]);
@@ -186,7 +186,7 @@ export default function ElementoPage() {
   // };
 
   const handleOptionChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedOptionIndex(Number(event.target.value));
+    setSelectedOptionName(event.target.value);
   };
 
   const handleScanUpload = () => {
@@ -196,7 +196,13 @@ export default function ElementoPage() {
       return;
     }
     toast.info(t.processingWithAI);
-    scanUpload(selectedFiles, categories[selectedOptionIndex]).catch(
+    const category = categories.find((category)=>category.name===selectedOptionName);
+    if (!category) {
+      console.error("Category not found");
+      toast.error("Category not found");
+      return;
+    }
+    scanUpload(selectedFiles, category).catch(
       (error) => {
         console.error("Error executing main function:", error);
       }
@@ -217,20 +223,20 @@ export default function ElementoPage() {
                 {t.category}
               </label>
               <select
-                value={selectedOptionIndex}
-                onChange={(e) => setSelectedOptionIndex(Number(e.target.value))}
+                value={selectedOptionName}
+                onChange={(e) => setSelectedOptionName(e.target.value)}
                 className="w-full md:w-full rounded-md border border-input bg-card/40 px-3 py-2 text-sm shadow-sm focus:border-[#E84E8A] focus:ring-1 focus:ring-[#E84E8A] transition"
               >
                 {categories.map((opcion, index) => (
-                  <option key={index} value={index}>
-                    {language === "en" ? opcion.clase.en : opcion.clase.es}
+                  <option key={index} value={opcion.name}>
+                    {language === "en" ? opcion.title.en : opcion.title.es}
                   </option>
                 ))}
               </select>
 
               {/* Botón para ir a la colección */}
               <Link
-                href={`/collection/${authUser?.id}/${categories[selectedOptionIndex]?.clase.es}`}
+                href={`/collection/${authUser?.id}/${categories.find((category)=>category.name===selectedOptionName)?.clase.es}`}
                 className="mt-2 w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-card bg-primary hover:bg-primary/60 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#fcb900] transition"
               >
                 {language === "en" ? "Go to Collection" : "Ir a la Colección"}
@@ -245,7 +251,7 @@ export default function ElementoPage() {
               setPreviews((prev) => [...prev, previewUrl]);
             }}
             isProcessing={isLoading}
-            category={categories[selectedOptionIndex]?.clase?.es}
+            category={categories.find((category)=>category.name===selectedOptionName)?.clase?.es}
             clearSelectedFiles={() => setSelectedFiles([])}
           />
 
@@ -268,8 +274,8 @@ export default function ElementoPage() {
                 data={item}
                 type={
                   language === "en"
-                    ? categories[selectedOptionIndex]?.clase?.en
-                    : categories[selectedOptionIndex]?.clase?.es
+                    ? categories.find((category) => category.name === selectedOptionName)?.clase?.en || categories.find((category) => category.name === "otros")!.clase?.en
+                    : categories.find((category) => category.name === selectedOptionName)?.clase?.es || categories.find((category) => category.name === "otros")!.clase?.es
                 }
                 onDelete={() => handleDeleteForm(item.__id)}
                 formIndex={index}

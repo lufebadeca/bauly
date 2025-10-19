@@ -778,7 +778,7 @@ export default function Profile({ userId }: { userId: string }) {
 
                         <CardFooter className="flex justify-between flex-col">
                           <Link
-                            href={`/protected/loadPicture/${category.selectIndex}`}
+                            href={`/protected/loadPicture/${category.name}`}
                           >
                             <Button className="mt-2 w-full">
                               {language === "es"

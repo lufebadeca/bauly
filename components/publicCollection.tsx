@@ -311,9 +311,6 @@ export default function PublicCollection({
     return <div className="container mx-auto px-4 py-8">{t.userNotFound}</div>;
 
   const category = categories.find((cat) => cat.name === categoryName);
-  const categoryIndex = categories.find(
-    (cat) => cat.name === categoryName
-  )?.selectIndex;
 
   return (
     <div className="container bg-card mx-auto px-4 py-8">
@@ -638,7 +635,7 @@ export default function PublicCollection({
           )}
         </Tabs>
         <div className="flex items-center justify-between md:justify-start mt-6 gap-2">
-          <Link href={"/protected/loadPicture/" + categoryIndex}>
+          <Link href={"/protected/loadPicture/" + categoryName}>
             <Button>
               {language === "es"
                 ? "Cargar " + category?.clase[language]

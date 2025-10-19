@@ -249,9 +249,6 @@ export default function PublicItem({
 
   const campos = categories.find((cat) => cat.name === categoryName)?.campos;
   const category = categories.find((cat) => cat.name === categoryName);
-  const categoryIndex = categories.find(
-    (cat) => cat.name === categoryName
-  )?.selectIndex;
 
   console.log("Current language:", language);
   console.log("Campos:", campos);
@@ -428,7 +425,7 @@ export default function PublicItem({
                 </Tooltip>
               )}
 
-              <Link href={"/protected/loadPicture/" + categoryIndex}>
+              <Link href={"/protected/loadPicture/" + categoryName}>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button variant="circle" size="icon">

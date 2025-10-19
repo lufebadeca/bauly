@@ -43,19 +43,21 @@ export interface Category {
   database_fields: string[];
 }
 
-export type ItemType = Vinyl | CardItem | Book | Manga | Other;
+export type ItemType = Vinyl | CardItem | Book | Manga | Other | Cassette | VHS | DVD | Comic | ScaleModel | VideoGame | Toy | ActionFigure;
 
 export type BaseItem = {
   id: string;
   user_id: string;
   titulo: string;
+  descripcion: string;
   precio_estimado: number;
   imagen_url: string | null;
+  fecha_agregacion: string;
   tipo: ItemType;
 };
 
 export type Vinyl = BaseItem & {
-  tipo: "vinyl";
+  tipo: "vinyls";
   autor?: string;
   año_de_lanzamiento: number;
   estado_del_disco: string;
@@ -63,7 +65,7 @@ export type Vinyl = BaseItem & {
 };
 
 export type CardItem = BaseItem & {
-  tipo: "card";
+  tipo: "cards";
   franquicia: string;
   rareza: string;
   cantidad: number;
@@ -72,17 +74,16 @@ export type CardItem = BaseItem & {
 };
 
 export type Book = BaseItem & {
-  tipo: "book";
+  tipo: "books";
   autor?: string;
   editorial: string;
   genero: string;
   estado: string;
   formato: string;
-  fecha_agregacion: string;
 };
 
 export type Manga = BaseItem & {
-  tipo: "manga";
+  tipo: "mangas";
   autor?: string;
   editorial: string;
   genero: string;
@@ -90,12 +91,10 @@ export type Manga = BaseItem & {
   formato: string;
   pais_de_origen: string;
   franquicia: string;
-  fecha_agregacion: string;
 };
 
 export type Other = BaseItem & {
-  tipo: "otro";
-  descripcion: string;
+  tipo: "otros";
   tipo_de_articulo: string;
   material: string;
   marca: string;
@@ -103,8 +102,80 @@ export type Other = BaseItem & {
   año_de_fabricacion: number;
   estado: string;
   franquicia: string;
-  fecha_agregacion: string;
 };
+
+export type Cassette = BaseItem & {
+  tipo: "cassettes";
+  autor?: string;
+  año_de_lanzamiento: number;
+  estado_del_disco: string;
+  genero: string;
+  material: string;
+};
+
+export type VHS = BaseItem & {
+  tipo: "vhs";
+  autor?: string;
+  año_de_lanzamiento: number;
+  estado_del_disco: string;
+  genero: string;
+  material: string;
+};
+
+export type DVD = BaseItem & {
+  tipo: "dvd";
+  autor?: string;
+  año_de_lanzamiento: number;
+  estado_del_disco: string;
+  genero: string;
+  material: string;
+};
+
+export type Comic = BaseItem & {
+  tipo: "comics";
+  autor?: string;
+  año_de_lanzamiento: number;
+  estado_del_disco: string;
+  genero: string;
+  material: string;
+};
+
+export type ScaleModel = BaseItem & {
+  tipo: "scale_models";
+  autor?: string;
+  año_de_lanzamiento: number;
+  estado_del_disco: string;
+  genero: string;
+  material: string;
+};
+
+export type VideoGame = BaseItem & {
+  tipo: "video_games";
+  autor?: string;
+  año_de_lanzamiento: number;
+  estado_del_disco: string;
+  genero: string;
+  material: string;
+};
+
+export type Toy = BaseItem & {
+  tipo: "toys";
+  autor?: string;
+  año_de_lanzamiento: number;
+  estado_del_disco: string;
+  genero: string;
+  material: string;
+};
+
+export type ActionFigure = BaseItem & {
+  tipo: "action_figures";
+  autor?: string;
+  año_de_lanzamiento: number;
+  estado_del_disco: string;
+  genero: string;
+  material: string;
+};
+
 
 export type StoreProfileProps = {
   storeData: {
@@ -118,4 +189,4 @@ export type StoreProfileProps = {
   };
 };
 
-export type Item = Vinyl | CardItem | Book | Manga | Other;
+export type Item = Vinyl | CardItem | Book | Manga | Other | Cassette | VHS | DVD | Comic | ScaleModel | VideoGame | Toy | ActionFigure;

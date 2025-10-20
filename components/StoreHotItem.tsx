@@ -86,7 +86,7 @@ export function StoreHotItem({
 
   return (
     <div className={cn("relative w-full ", className)} {...props}>
-      <div className="absolute -top-2 -right-2 z-10 bg-primary text-white font-extrabold text-xl font-bold px-3 py-1 rounded-full transform rotate-12 border border-black shadow-[0_0_25px_8px_rgba(239,68,68,1)]">
+      <div className="absolute -top-2 -right-2 z-10 bg-primary text-white font-extrabold text-xl px-3 py-1 rounded-full transform rotate-12 border border-black shadow-[0_0_25px_8px_rgba(239,68,68,1)]">
         <span className="drop-shadow-md">HOT</span>
       </div>
       <div className="overflow-hidden mt-2 p-4 border-2 border-primary rounded-lg" ref={emblaRef}>

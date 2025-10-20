@@ -3,11 +3,11 @@
 import PublicItem from "@/components/publicItem";
 
 type PageProps = {
-  params: {
+  params: Promise<{
     userId: string;
     category: string;
     item: string;
-  };
+  }>;
 };
 
 export default async function Page({ params }: PageProps) {

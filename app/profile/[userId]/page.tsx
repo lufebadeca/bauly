@@ -6,9 +6,9 @@ import StoreProfile from '@/components/StoreProfile';
 
 
 type PageProps = {
-  params: {
+  params: Promise<{
     userId: string;
-  };
+  }>;
 };
 
 export default async function Page({ params }: PageProps) {

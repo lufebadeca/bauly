@@ -1,5 +1,15 @@
 import { Category } from "@/types/types";
 
+//1. crear la categoria aqui, en el objeto categories (array) siguiendo la estructura de 
+// las demás y prestando atención a los campos comunes
+//2. crear la tabla en base de datos con los mismos campos que en database_fields (en español)
+//3. crear los types de la categoria en types.ts (con campos en español)
+//4. agregar el campo en el objeto de traducciones, con el nombre de la propiedad de objeto igual a name acá
+//5. agregar el nombre name del campo en el select options de explore.tsx para filtrado
+//6. crear el fetch de la categoria en useFetchItems.tsx
+//7. crear el fetch de la categoria en useFetchUserCollections.tsx
+
+
 export const categories: Category[] = [
   {
     selectIndex: 0,

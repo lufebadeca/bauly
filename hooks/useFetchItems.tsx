@@ -5,7 +5,6 @@ import {createClient } from '@/utils/supabase/client';
 import { ItemType } from '@/types/types';
 
 const useFetchItems = (searchTerm: string, filters: any) => {
-    const supabase = createClient();
     const [items, setItems] = useState<ItemType[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -135,6 +134,15 @@ const useFetchItems = (searchTerm: string, filters: any) => {
               if (filters.tipo !== "action_figures") {
                 actionFiguresQuery = actionFiguresQuery.eq("id", "no-results");
               }
+              if (filters.tipo !== "dvd") {
+                dvdQuery = dvdQuery.eq("id", "no-results");
+              }
+              if (filters.tipo !== "cassettes") {
+                cassettesQuery = cassettesQuery.eq("id", "no-results");
+              }
+              if (filters.tipo !== "vhs") {
+                vhsQuery = vhsQuery.eq("id", "no-results");
+              }
             }
     
             // Aplicar búsqueda
@@ -154,6 +162,31 @@ const useFetchItems = (searchTerm: string, filters: any) => {
               mangasQuery = mangasQuery.or(
                 `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
               );
+              comicsQuery = comicsQuery.or(
+                `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
+              );
+              dvdQuery = dvdQuery.or(
+                `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
+              );
+              cassettesQuery = cassettesQuery.or(
+                `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
+              );
+              vhsQuery = vhsQuery.or(
+                `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
+              );
+              toysQuery = toysQuery.or(
+                `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
+              );
+              actionFiguresQuery = actionFiguresQuery.or(
+                `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
+              );
+              scaleModelsQuery = scaleModelsQuery.or(
+                `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
+              );
+              videoGamesQuery = videoGamesQuery.or(
+                `titulo.ilike.%${searchTerm}%,descripcion.ilike.%${searchTerm}%,marca.ilike.%${searchTerm}%`
+              );
+
             }
     
             // Aplicar filtro de rango de precios
@@ -174,6 +207,14 @@ const useFetchItems = (searchTerm: string, filters: any) => {
               cardsQuery = applyPriceFilter(cardsQuery);
               booksQuery = applyPriceFilter(booksQuery);
               mangasQuery = applyPriceFilter(mangasQuery);
+              comicsQuery = applyPriceFilter(comicsQuery);
+              dvdQuery = applyPriceFilter(dvdQuery);
+              cassettesQuery = applyPriceFilter(cassettesQuery);
+              vhsQuery = applyPriceFilter(vhsQuery);
+              toysQuery = applyPriceFilter(toysQuery);
+              actionFiguresQuery = applyPriceFilter(actionFiguresQuery);
+              scaleModelsQuery = applyPriceFilter(scaleModelsQuery);
+              videoGamesQuery = applyPriceFilter(videoGamesQuery);
             }
     
             // Aplicar otros filtros
@@ -190,12 +231,6 @@ const useFetchItems = (searchTerm: string, filters: any) => {
               );
             }
     
-            console.log("Vinyls query:", vinylsQuery);
-            console.log("Cards query:", cardsQuery);
-            console.log("Books query:", booksQuery);
-            console.log("Mangas query:", mangasQuery);
-            console.log("Otros query:", otrosQuery);
-    
             // Ejecutar consultas
             const [
               otrosResult,
@@ -203,12 +238,28 @@ const useFetchItems = (searchTerm: string, filters: any) => {
               cardsResult,
               booksResult,
               mangasResult,
+              comicsResult,
+              dvdResult,
+              cassettesResult,
+              vhsResult,
+              toysResult,
+              actionFiguresResult,
+              scaleModelsResult,
+              videoGamesResult,
             ] = await Promise.all([
               otrosQuery,
               vinylsQuery,
               cardsQuery,
               booksQuery,
               mangasQuery,
+              comicsQuery,
+              dvdQuery,
+              cassettesQuery,
+              vhsQuery,
+              toysQuery,
+              actionFiguresQuery,
+              scaleModelsQuery,
+              videoGamesQuery,
             ]);
     
             console.log("Otros results:", otrosResult.data?.length);
@@ -216,6 +267,14 @@ const useFetchItems = (searchTerm: string, filters: any) => {
             console.log("Cards results:", cardsResult.data?.length);
             console.log("Books results:", booksResult.data?.length);
             console.log("Mangas results:", mangasResult.data?.length);
+            console.log("Comics results:", comicsResult.data?.length);
+            console.log("DVD results:", dvdResult.data?.length);
+            console.log("Cassettes results:", cassettesResult.data?.length);
+            console.log("VHS results:", vhsResult.data?.length);
+            console.log("Toys results:", toysResult.data?.length);
+            console.log("Action Figures results:", actionFiguresResult.data?.length);
+            console.log("Scale Models results:", scaleModelsResult.data?.length);
+            console.log("Video Games results:", videoGamesResult.data?.length);
     
             // Procesar resultados
             const vinilos = (vinylsResult.data || []).map((v) => ({
@@ -243,6 +302,46 @@ const useFetchItems = (searchTerm: string, filters: any) => {
               ...o,
               tipo: "otros" as const,
             }));
+
+            const comics = (comicsResult.data || []).map((c) => ({
+              ...c,
+              tipo: "comics" as const,
+            }));
+
+            const dvd = (dvdResult.data || []).map((d) => ({
+              ...d,
+              tipo: "dvd" as const,
+            }));
+
+            const cassettes = (cassettesResult.data || []).map((c) => ({
+              ...c,
+              tipo: "cassettes" as const,
+            }));
+
+            const vhs = (vhsResult.data || []).map((v) => ({
+              ...v,
+              tipo: "vhs" as const,
+            }));
+
+            const toys = (toysResult.data || []).map((t) => ({
+              ...t,
+              tipo: "toys" as const,
+            }));
+
+            const actionFigures = (actionFiguresResult.data || []).map((a) => ({
+              ...a,
+              tipo: "action_figures" as const,
+            }));
+
+            const scaleModels = (scaleModelsResult.data || []).map((s) => ({
+              ...s,
+              tipo: "scale_models" as const,
+            }));
+
+            const videoGames = (videoGamesResult.data || []).map((v) => ({
+              ...v,
+              tipo: "video_games" as const,
+            }));
     
             // Combinar resultados
             const allItems = [
@@ -251,6 +350,14 @@ const useFetchItems = (searchTerm: string, filters: any) => {
               ...libros,
               ...mangas,
               ...otros,
+              ...comics,
+              ...dvd,
+              ...cassettes,
+              ...vhs,
+              ...toys,
+              ...actionFigures,
+              ...scaleModels,
+              ...videoGames,
             ];
     
             // Ordenar por fecha de creación (más reciente primero)
@@ -263,6 +370,7 @@ const useFetchItems = (searchTerm: string, filters: any) => {
             setItems(sortedItems);
           } catch (error) {
             console.error("Error al cargar los datos:", error);
+            setError("Error al cargar los datos");
           } finally {
             setLoading(false);
           }

@@ -273,9 +273,7 @@ export default function ElementoPage() {
               <DynamicForm
                 data={item}
                 type={
-                  language === "en"
-                    ? categories.find((category) => category.name === selectedOptionName)?.clase?.en || categories.find((category) => category.name === "otros")!.clase?.en
-                    : categories.find((category) => category.name === selectedOptionName)?.clase?.es || categories.find((category) => category.name === "otros")!.clase?.es
+                categories.find((category) => category.name === selectedOptionName)?.name || "otros"
                 }
                 onDelete={() => handleDeleteForm(item.__id)}
                 formIndex={index}

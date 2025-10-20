@@ -227,8 +227,10 @@ export default function DynamicForm({
     }
   };
 
+  const categoryTitle = categories.find(category => category.name === type)?.title[language] || "Articulo";
+
   const formattedType =
-    type.charAt(0).toUpperCase() + type.slice(1, type.length - 1);
+  categoryTitle.charAt(0).toUpperCase() + categoryTitle.slice(1, categoryTitle.length );
 
   return (
     <>

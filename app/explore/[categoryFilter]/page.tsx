@@ -463,6 +463,17 @@ export default function ExplorePage() {
     );
   }
 
+  if (error) {
+    return (
+      <div className="col-span-full text-center py-12">
+            <h3 className="text-lg font-medium">Error al cargar los ítems</h3>
+            <p className="text-muted-foreground mt-2">
+              Hubo un error. Intenta de nuevo.
+            </p>
+          </div>
+    );
+  }
+
   // Obtener opciones únicas para los filtros
   const generos = Array.from(
     new Set(

@@ -24,8 +24,8 @@ import { toast } from "sonner";
 import { FollowersModal } from "@/components/ui/FollowersModal";
 import { FollowButton } from "@/components/ui/FollowButton";
 import { PremiumQuestionModal } from "./PremiumQuestionModal";
-import { getOrCreateDirectChat } from "@/lib/firebase/chatService";
 import { useChat } from "@/context/ChatContext";
+import useFetchUserCollections from "@/hooks/useFetchUserCollections";
 
 import { UserProfile, AuthProfile } from "@/types/types";
 import { categories } from "@/utils/categories/categories";
@@ -34,12 +34,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-
-type Vinilo = { titulo: string; [key: string]: any };
-type Carta = { titulo: string; [key: string]: any };
-type Manga = { titulo: string; [key: string]: any };
-type Libro = { titulo: string; [key: string]: any };
-type Otro = { titulo: string; [key: string]: any };
 
 interface User {
   id: string;
@@ -57,22 +51,35 @@ export default function Profile({ userId }: { userId: string }) {
   const [isFollowing, setIsFollowing] = useState(false);
   const [authUser, setAuthUser] = useState<AuthProfile | null>(null);
 
-  const [vinilos, setVinilos] = useState<Vinilo[]>([]);
-  const [cartas, setCartas] = useState<Carta[]>([]);
-  const [mangas, setMangas] = useState<Manga[]>([]);
-  const [libros, setLibros] = useState<Libro[]>([]);
-  const [otros, setOtros] = useState<Otro[]>([]);
-
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
-
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const [currentChatId, setCurrentChatId] = useState<string | null>(null);
   const [isStartingChat, setIsStartingChat] = useState(false);
 
   const { language } = useLanguage();
   const t = translations[language];
 
   const { openChat } = useChat();
+
+  // Mock data - replace with real data from your backend
+  const userProfile: UserProfile = {
+    id: profile?.id || "",
+    nombre: profile?.nombre || "",
+    apellido: profile?.apellido || "",
+    email: profile?.email || "",
+    photo_profile: profile?.photo_profile || "/default-avatar.png",
+    photo_banner: profile?.photo_banner || "/default-banner.jpg",
+    bio: profile?.bio || "",
+    genero: profile?.genero || "",
+    fecha_nacimiento: profile?.fecha_nacimiento || null,
+    pais: profile?.pais || "",
+    ciudad: profile?.ciudad || "",
+    rol: profile?.rol || "usuario",
+    fecha_creacion: profile?.fecha_creacion || "",
+    fecha_actualizacion: profile?.fecha_actualizacion || "",
+    followers: followStats.followersCount,
+    following: followStats.followingCount,
+    collections: 0,
+  };
+
 
   // Effect to fetch initial user data and set up real-time subscription
   // Effect to fetch initial user data and set up real-time subscription
@@ -177,142 +184,11 @@ export default function Profile({ userId }: { userId: string }) {
     };
   };
 
-  // Effect to fetch products data when profile.id changes (or loads)
-  useEffect(() => {
-    if (!profile?.id) return;
-    fetchVinilos();
-    fetchCartas();
-    fetchMangas();
-    fetchLibros();
-    fetchOtros();
-
-    setProfile(profile);
-  }, [profile?.id]);
-
-  const fetchVinilos = async () => {
-    try {
-      const { data: productsData, error: productsError } = await supabase
-        .from("vinilos")
-        .select("*")
-        .eq("user_id", profile?.id); // Filtra por user_id;
-      if (productsError) throw productsError;
-      setVinilos(() => productsData);
-      console.log("Vinilos fetched for user:", vinilos.length);
-    } catch (error) {
-      console.error("Error fetching products:", error);
-    }
-  };
-
-  const fetchCartas = async () => {
-    try {
-      const { data: productsData, error: productsError } = await supabase
-        .from("cartas")
-        .select("*")
-        .eq("user_id", profile?.id); // Filtra por user_id;
-      if (productsError) throw productsError;
-      setCartas(() => productsData);
-      console.log("Cartas fetched for user:", cartas.length);
-    } catch (error) {
-      console.error("Error fetching products:", error);
-    }
-  };
-
-  const fetchMangas = async () => {
-    try {
-      console.log("Fetching mangas for user:", profile?.id);
-      if (!profile?.id) {
-        console.warn("El perfil no está cargado todavía");
-        return; // Evita ejecutar la consulta si el ID no está disponible
-      }
-      const { data: productsData, error: productsError } = await supabase
-        .from("mangas")
-        .select("*")
-        .eq("user_id", profile?.id); // Filtra por user_id;
-      if (productsError) throw productsError;
-      setMangas(() => productsData);
-      console.log("Mangas fetched for user:", mangas.length);
-    } catch (error) {
-      console.error("Error fetching products:", error);
-    }
-  };
-
-  const fetchLibros = async () => {
-    try {
-      const { data: productsData, error: productsError } = await supabase
-        .from("libros")
-        .select("*")
-        .eq("user_id", profile?.id); // Filtra por user_id;
-      if (productsError) throw productsError;
-      setLibros(() => productsData);
-      console.log("Libros fetched for user:", libros.length);
-    } catch (error) {
-      console.error("Error fetching products:", error);
-    }
-  };
-
-  const fetchOtros = async () => {
-    try {
-      const { data: productsData, error: productsError } = await supabase
-        .from("otros")
-        .select("*")
-        .eq("user_id", profile?.id); // Filtra por user_id;
-      if (productsError) throw productsError;
-      setOtros(() => productsData);
-      console.log("Otros fetched for user:", otros.length);
-    } catch (error) {
-      console.error("Error fetching products:", error);
-    }
-  };
-
-  // Mock data - replace with real data from your backend
-  const userProfile: UserProfile = {
-    id: profile?.id || "",
-    nombre: profile?.nombre || "",
-    apellido: profile?.apellido || "",
-    email: profile?.email || "",
-    photo_profile: profile?.photo_profile || "/default-avatar.png",
-    photo_banner: profile?.photo_banner || "/default-banner.jpg",
-    bio: profile?.bio || "",
-    genero: profile?.genero || "",
-    fecha_nacimiento: profile?.fecha_nacimiento || null,
-    pais: profile?.pais || "",
-    ciudad: profile?.ciudad || "",
-    rol: profile?.rol || "usuario",
-    fecha_creacion: profile?.fecha_creacion || "",
-    fecha_actualizacion: profile?.fecha_actualizacion || "",
-    followers: followStats.followersCount,
-    following: followStats.followingCount,
-    collections: 0,
-  };
-
-  const collectionMap = {
-    //array de objetos para asociar los estados de las colecciones
-    vinilos: vinilos,
-    libros: libros,
-    mangas: mangas,
-    cartas: cartas,
-    otros: otros,
-  };
-
-  const itemsCount = () => {
-    let count = 0;
-    count += vinilos.length;
-    count += libros.length;
-    count += mangas.length;
-    count += cartas.length;
-    count += otros.length;
-    return count;
-  };
-
-  const collectionsCount = () => {
-    let count = 0;
-    if (vinilos.length > 0) count++;
-    if (libros.length > 0) count++;
-    if (mangas.length > 0) count++;
-    if (cartas.length > 0) count++;
-    if (otros.length > 0) count++;
-    return count;
-  };
+  const { collectionsCount, 
+    itemsCount, 
+    collectionMap, 
+    loading, 
+    error } = useFetchUserCollections(profile?.id || null);
 
   const formatPriceInCop = (price: number) => {
     if (typeof price !== "number") return "Free";

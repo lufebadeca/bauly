@@ -107,13 +107,13 @@ const useFetchItems = (searchTerm: string, filters: any) => {
               if (filters.tipo !== "otros") {
                 otrosQuery = otrosQuery.eq("id", "no-results");
               }
-              if (filters.tipo !== "vinyls") {
+              if (filters.tipo !== "vinilos") {
                 vinylsQuery = vinylsQuery.eq("id", "no-results");
               }
-              if (filters.tipo !== "cards") {
+              if (filters.tipo !== "cartas") {
                 cardsQuery = cardsQuery.eq("id", "no-results");
               }
-              if (filters.tipo !== "books") {
+              if (filters.tipo !== "libros") {
                 booksQuery = booksQuery.eq("id", "no-results");
               }
               if (filters.tipo !== "mangas") {

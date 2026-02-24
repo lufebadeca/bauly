@@ -32,7 +32,7 @@ export default function ElementoPage() {
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [forms, setForms] = useState<any[]>([]);
-  const [geminiModel, setGeminiModel] = useState<string>("gemini-2.0-flash");
+  const [geminiModel, setGeminiModel] = useState<string>("gemini-2.5-flash");
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const [previews, setPreviews] = useState<string[]>([]);

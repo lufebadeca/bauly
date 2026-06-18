@@ -50,9 +50,8 @@ export default function Dashboard() {
   };
 
   return (
-    <div>
-      <h1>Dashboard</h1>
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-h1">Dashboard</h1>
     </div>
-
   );
 }

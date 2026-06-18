@@ -297,7 +297,7 @@ export default function StoreProfile({ storeData }: StoreProfileProps) {
     if (navigator.share) {
       navigator.share({
         title: `${storeData.nombre} ${storeData.apellido || ''}`,
-        text: `Mira el perfil de ${storeData.nombre} en Bauly`,
+        text: `Mira el perfil de ${storeData.nombre} en bauly`,
         url: window.location.href,
       }).catch(console.error);
     } else {

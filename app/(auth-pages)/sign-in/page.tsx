@@ -30,8 +30,8 @@ export default function Login({
 
   return (
     <form className="flex-1 flex flex-col min-w-64">
-      <h1 className="text-2xl font-medium">{t.signInTitle}</h1>
-      <p className="text-sm text-foreground">
+      <h1 className="text-h2 mb-2">{t.signInTitle}</h1>
+      <p className="text-sm text-muted-foreground">
         {t.signInDescription}
         <Link className="text-foreground font-medium underline" href="/sign-up">
           {t.signInSignUpLink}
@@ -59,6 +59,7 @@ export default function Login({
         <SubmitButton
           pendingText="Signing In..."
           formAction={signInAction}
+          variant="gradient"
           className="mt-6"
         >
           {t.signIn}

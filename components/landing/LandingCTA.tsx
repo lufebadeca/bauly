@@ -16,41 +16,42 @@ export const LandingCTA: React.FC = () => {
           alt="Colección de objetos de colección"
           className="w-full h-full object-cover"
         />
+        <div className="absolute inset-0 bg-bauly-vinyl/50" />
       </div>
-      {/* Partículas/destellos decorativos */}
+      {/* Partículas/destellos decorativos — paleta de marca */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute top-10 left-1/4 w-32 h-32 bg-[#ED1C24]/30 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-1/3 w-40 h-40 bg-yellow-300/20 rounded-full blur-2xl animate-pulse" />
-        <div className="absolute top-1/2 right-10 w-24 h-24 bg-purple-600/30 rounded-full blur-2xl animate-pulse" />
+        <div className="absolute top-10 left-1/4 w-32 h-32 bg-bauly-red/30 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-0 right-1/3 w-40 h-40 bg-bauly-amber/30 rounded-full blur-2xl animate-pulse" />
+        <div className="absolute top-1/2 right-10 w-24 h-24 bg-bauly-orange/30 rounded-full blur-2xl animate-pulse" />
       </div>
       <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-4xl px-4">
-        <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-4 leading-tight">
+        <h2 className="font-display font-bold text-center mb-4 leading-tight">
           <div className="space-y-2 md:space-y-4">
-            <div className="text-4xl md:text-6xl font-black">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-[#ffb3b3] to-[#ff4d4d] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+            <div className="text-4xl md:text-6xl">
+              <span className="text-gradient-bauly drop-shadow-[0_2px_2px_rgba(0,0,0,0.6)]">
                 {t["cta.title"]}
               </span>
             </div>
-            <div className="text-3xl md:text-5xl font-black">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-[#ffb3b3] to-[#ff4d4d] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+            <div className="text-3xl md:text-5xl">
+              <span className="text-gradient-bauly drop-shadow-[0_2px_2px_rgba(0,0,0,0.6)]">
                 {t["cta.community"]}
               </span>
             </div>
-            <div className="text-2xl md:text-4xl font-black">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-[#ffb3b3] to-[#ff4d4d] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+            <div className="text-2xl md:text-4xl">
+              <span className="text-gradient-bauly drop-shadow-[0_2px_2px_rgba(0,0,0,0.6)]">
                 {t["cta.region"]}
               </span>
             </div>
           </div>
         </h2>
         <div className="relative mb-8 max-w-2xl mx-auto group">
-          <div className="absolute -inset-1 bg-gradient-to-r from-[#ED1C24] to-pink-600 rounded-lg blur opacity-30 group-hover:opacity-50 transition duration-300"></div>
-          <p className="relative text-lg md:text-2xl text-white text-center font-medium px-6 py-4 bg-black/60 backdrop-blur-sm rounded-lg">
+          <div className="absolute -inset-1 bg-gradient-bauly rounded-lg blur opacity-30 group-hover:opacity-50 transition duration-300" />
+          <p className="relative text-lg md:text-2xl text-white text-center font-medium px-6 py-4 bg-bauly-vinyl/70 backdrop-blur-sm rounded-lg">
             {t["cta.description"] ||
               "Conecta, aprende y comparte con miles de coleccionistas."}
-            <span className="block text-white font-bold mt-2">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#ED1C24] to-[#ff8a8a]">
-                {t["cta.highlight"] || "¡Haz historia con Bauly!"}
+            <span className="block font-bold mt-2">
+              <span className="text-gradient-bauly">
+                {t["cta.highlight"] || "¡Haz historia con bauly!"}
               </span>
             </span>
           </p>
@@ -58,9 +59,8 @@ export const LandingCTA: React.FC = () => {
         <div className="mt-6">
           <a
             href="#join"
-            className="relative inline-block px-10 py-4 rounded-full font-extrabold text-lg md:text-2xl shadow-lg bg-gradient-to-r from-[#ED1C24] to-pink-600 text-white hover:shadow-xl hover:scale-105 transition-all duration-200 group"
+            className="relative inline-block px-10 py-4 rounded-full font-extrabold text-lg md:text-2xl bg-gradient-bauly text-white shadow-halo hover:shadow-halo-lg hover:scale-105 transition-all duration-200"
           >
-            <span className="absolute -inset-1 rounded-full bg-[#ED1C24]/30 blur-md group-hover:opacity-60 transition" />
             <span className="relative z-10 flex items-center gap-2">
               <svg
                 width="28"

@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import DynamicForm from "@/components/dynamicForm";
 import Link from "next/link";
 import { useLanguage } from "@/context/languageContext";
@@ -9,20 +9,10 @@ import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { useParams } from "next/navigation";
 
-import {
-  GoogleGenAI,
-  createUserContent,
-  createPartFromUri,
-} from "@google/genai";
-import { ImageUploader } from "@/components/ui/imageUploader";
+import { ImageUploader, ImageUploaderRef } from "@/components/ui/imageUploader";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { categories } from "@/utils/categories/categories";
 import { Category } from "@/types/types";
-import { generatePrompt, buildResponseSchema } from "@/utils/prompt-generator";
-
-const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
-
-const ai = new GoogleGenAI({ apiKey });
 
 export default function ElementoPage() {
   const params = useParams();
@@ -32,10 +22,11 @@ export default function ElementoPage() {
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [forms, setForms] = useState<any[]>([]);
-  const [geminiModel, setGeminiModel] = useState<string>("gemini-2.5-flash");
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const [previews, setPreviews] = useState<string[]>([]);
+
+  const uploaderRef = useRef<ImageUploaderRef>(null);
 
   const { language } = useLanguage();
   const t = translations[language];
@@ -73,110 +64,72 @@ export default function ElementoPage() {
       );
     }
     //toast.success(t.itemDeleted);
-    setForms((prev) => prev.filter((form) => form.__id !== id));
-    if (forms.length === 0) {
+    const remainingForms = forms.filter((form) => form.__id !== id);
+    setForms(remainingForms);
+    if (remainingForms.length === 0) {
       setSelectedFiles([]);
       setPreviews([]);
+      uploaderRef.current?.clearImage();
     }
   }
 
   async function scanUpload(files: File[], opcion: Category) {
     setIsLoading(true);
 
-    const uploadedImages = await Promise.all(
-      files.map((file) => ai.files.upload({ file }))
-    );
+    try {
+      // Ask the server to run Gemini analysis (keeps the API key off the client)
+      const formData = new FormData();
+      files.forEach((file) => formData.append("files", file));
+      formData.append("categoryName", opcion.name);
+      formData.append("language", language);
 
-    const contents = uploadedImages.map((image) =>
-      createPartFromUri(image.uri ?? "", image.mimeType ?? "")
-    );
-
-    console.log("opcion denro de main es", opcion);
-
-    const geminiPrompt = generatePrompt(opcion, language);
-    console.log(geminiPrompt);
-
-    //const generatedResponseSchema = buildResponseSchema(opcion, language);
-    //console.log(generatedResponseSchema);
-
-    const response = await ai.models.generateContent({
-      model: geminiModel,
-      contents: [createUserContent([geminiPrompt, ...contents])],
-      config: {
-        systemInstruction: `
-          ROL: Eres un autómata de extracción de datos para un catálogo.
-          FUNCIÓN: Tu única salida debe ser un objeto JSON válido y completo.
-          REGLAS ESTRICTAS:
-          1. Los valores de los campos no deben superar 150 caracteres como máximo.
-          2. NO generes NADA de texto, explicaciones, markdown (como \`\`\`json), o comentarios.
-          3. Los valores de los campos deben ser extremadamente concisos y directos, extraídos de la imagen.
-          4. NUNCA uses saltos de línea (\n) dentro de los valores string.
-        `,
-        temperature: 0.3,
-      },
-    });
-
-    console.log(response.text);
-    const cleanedText = response.text?.replace(/^```json\s*|\s*```$/g, "");
-    // const cleanedText = response.text?.replace(/^json\s*|\s*$/g, '');
-    // const cleanedText2 = cleanedText?.replace('```', '');
-    const jsonResp = JSON.parse(cleanedText ?? "");
-    console.log(jsonResp, "!!!");
-
-    // Reorder fields to match the original category fields order
-    const fieldsOrder = language === "en" ? opcion.campos.en : opcion.campos.es;
-    const reorderObject = (obj: any) => {
-      const ordered: Record<string, any> = {};
-      // Insert known fields first, in the defined order
-      fieldsOrder.forEach((f: string) => {
-        ordered[f] = obj?.[f] ?? null;
+      const res = await fetch("/api/gemini/scan", {
+        method: "POST",
+        body: formData,
       });
-      // Append any extra fields returned by the model, preserving their order
-      Object.keys(obj || {}).forEach((k) => {
-        if (!(k in ordered)) {
-          ordered[k] = obj[k];
-        }
-      });
-      return ordered;
-    };
 
-    const orderedJsonResp = Array.isArray(jsonResp)
-      ? jsonResp.map(reorderObject)
-      : reorderObject(jsonResp);
+      if (!res.ok) {
+        throw new Error(`Scan API error ${res.status}`);
+      }
 
-    const supabase = createClient();
-    const extension = files[0].name.split(".").pop();
-    const filePath = `${opcion.clase.en}/${Date.now()}_${Math.random().toString(36).substring(2, 8)}_${opcion.clase.en}.${extension}`;
-    console.log("filePath: " + filePath);
+      const { data: orderedJsonResp } = (await res.json()) as { data: any };
 
-    const { error: uploadError } = await supabase.storage
-      .from("collection-pics")
-      .upload(filePath, files[0], { upsert: true });
+      // Upload the original image to Supabase storage. This stays on the client
+      // because it relies on the user's authenticated Supabase session.
+      const supabase = createClient();
+      const extension = files[0].name.split(".").pop();
+      const filePath = `${opcion.clase.en}/${Date.now()}_${Math.random().toString(36).substring(2, 8)}_${opcion.clase.en}.${extension}`;
 
-    if (uploadError) {
-      console.error(uploadError);
+      const { error: uploadError } = await supabase.storage
+        .from("collection-pics")
+        .upload(filePath, files[0], { upsert: true });
+
+      if (uploadError) {
+        console.error(uploadError);
+        toast.error(t.error || "Error uploading image");
+        setIsLoading(false);
+        return false;
+      }
+
+      setForms((prevForms) => [
+        ...prevForms,
+        ...(Array.isArray(orderedJsonResp)
+          ? orderedJsonResp
+          : [orderedJsonResp]
+        ).map((form: any, index: number) => ({
+          ...form,
+          imagen_url: filePath,
+          __id: crypto.randomUUID(),
+          __fileIndex: selectedFiles.length - files.length + index,
+        })),
+      ]);
+      toast.success(t.itemProcessed);
+    } catch (error) {
+      console.error("Error en scanUpload:", error);
+      toast.error(t.error || "Error processing image");
+    } finally {
       setIsLoading(false);
-      return false;
     }
-    console.log("File uploaded successfully");
-
-    setForms((prevForms) => [
-      ...prevForms,
-      ...(Array.isArray(orderedJsonResp)
-        ? orderedJsonResp
-        : [orderedJsonResp]
-      ).map((form, index) => ({
-        //pasa uno o lista jsonResp
-        ...form,
-        imagen_url: filePath,
-        __id: crypto.randomUUID(),
-        __fileIndex: selectedFiles.length - files.length + index,
-        // Store the index of the file that generated this form
-      })),
-    ]);
-    console.log(forms);
-    setIsLoading(false);
-    toast.success(t.itemProcessed);
   }
 
   // const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -245,6 +198,7 @@ export default function ElementoPage() {
           </div>
 
           <ImageUploader
+            ref={uploaderRef}
             onImageSelected={(file: File) => {
               setSelectedFiles((prev) => [...prev, file]);
               const previewUrl = URL.createObjectURL(file);

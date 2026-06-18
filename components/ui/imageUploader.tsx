@@ -25,6 +25,7 @@ const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(({
   clearSelectedFiles = () => { } 
 }, ref) => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
 
@@ -63,10 +64,17 @@ const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(({
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
   };
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
+    setIsDragging(false);
     const file = e.dataTransfer.files?.[0];
     if (!file) return;
     handleFileSelect(file);
@@ -104,13 +112,22 @@ const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(({
 
       {!previewUrl ? (
         <Card
-          className="border-dashed border-2 hover:border-primary/50 transition-colors w-[350px]"
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={`border-dashed border-2 transition-colors w-[350px] ${
+            isDragging
+              ? "border-primary bg-primary/5 shadow-halo"
+              : "hover:border-primary/50"
+          }`}
         >
           <CardContent className="flex flex-col items-center justify-center p-10 text-center">
-            <Upload className="w-12 h-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">{t.uploadOnePicture} {category}</h3>
+            <Upload className={`w-12 h-12 mb-4 transition-colors ${isDragging ? "text-primary" : "text-muted-foreground"}`} />
+            <h3 className="font-display text-lg font-semibold mb-2">{t.uploadOnePicture} {category}</h3>
             <p className="text-sm text-muted-foreground mb-6">
-              {t.useOneofOptions}
+              {isDragging
+                ? (language === "es" ? "Suéltala aquí" : "Drop it here")
+                : t.useOneofOptions}
             </p>
             <div className="flex gap-4">
               <Button

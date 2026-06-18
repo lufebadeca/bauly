@@ -1,11 +1,13 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import { useLanguage } from "@/context/languageContext";
 import { translations } from "@/lib/translations";
 import { toast } from "sonner"; // para notificaciones
 import FeedbackModal from "./FeedbackModal";
 import { categories } from "@/utils/categories/categories";
+import { Button } from "@/components/ui/button";
 
 interface DynamicFormProps {
   data: Record<string, any>; // o el tipo que estés usando para los datos
@@ -45,6 +47,11 @@ export default function DynamicForm({
   const [lastSavedItemId, setLastSavedItemId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  const router = useRouter();
+  // Ref (not state) to avoid stale-closure: it's set in onClick and read
+  // inside handleSubmit which runs in the same event tick.
+  const pendingRedirectRef = useRef(false);
 
   useEffect(() => {
     console.log(entries);
@@ -180,6 +187,13 @@ export default function DynamicForm({
         if (response.error) throw response.error;
 
         toast.success(t.itemUpdated || "Item actualizado correctamente");
+
+        if (pendingRedirectRef.current) {
+          pendingRedirectRef.current = false;
+          router.push(`/profile/${user.id}`);
+          return;
+        }
+
         if (onSuccess) onSuccess();
       } else {
         // Insertar nuevo ítem
@@ -203,6 +217,12 @@ export default function DynamicForm({
 
         setLastSavedItemId(response.data?.id);
         toast.success(t.success || "Item creado correctamente");
+
+        if (pendingRedirectRef.current) {
+          pendingRedirectRef.current = false;
+          router.push(`/profile/${user.id}`);
+          return;
+        }
 
         // Cerrar el formulario después de guardar exitosamente
         if (onDelete) {
@@ -364,23 +384,41 @@ export default function DynamicForm({
           );
         })}
 
-        <button
-          type="submit"
-          className="bg-blue-500 hover:bg-blue-600 text-card px-3 py-1.5 rounded text-sm"
-        >
-          {t.save}
-        </button>
+        <div className="flex flex-wrap gap-2 pt-2">
+          <Button
+            type="submit"
+            variant="default"
+            size="sm"
+            disabled={isSubmitting}
+          >
+            {t.save}
+          </Button>
 
-        <button
-          type="button"
-          className="bg-primary hover:bg-primary/70 text-card px-3 py-1.5 rounded text-sm ml-2"
-          onClick={() => {
-            onDelete?.(formIndex);
-            toast.success(t.itemDeleted);
-          }}
-        >
-          {t.discard}
-        </button>
+          <Button
+            type="submit"
+            variant="gradient"
+            size="sm"
+            disabled={isSubmitting}
+            onClick={() => {
+              pendingRedirectRef.current = true;
+            }}
+          >
+            {t.saveAndGoToProfile}
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isSubmitting}
+            onClick={() => {
+              onDelete?.(formIndex);
+              toast.success(t.itemDeleted);
+            }}
+          >
+            {t.discard}
+          </Button>
+        </div>
       </form>
       {/* Solo renderizar el modal si showFeedbackModal es true */}
       {showFeedbackModal && (

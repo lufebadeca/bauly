@@ -12,7 +12,7 @@ export const translationsLanding = {
             title2: "largest community of collectors",
             title3: "in Latin America",
             description: "Connect, learn and share with thousands of collectors.",
-            highlight: "Make history with Bauly!"
+            highlight: "Make history with bauly!"
         },
         discover: "Discover and Share Your",
         uniqueCollections: "Unique Collections",
@@ -65,13 +65,13 @@ export const translationsLanding = {
         comicCollector: "Comic Collector",
         tradingCardCollector: "Trading Card Collector",
         vintageTechCollector: "Vintage Tech Collector",
-        vynilTestimonials: 'Bauly revolutionized how I manage my vinyl collection. The AI recognition saves me hours of manual data entry, and I love being able to showcase my rarest finds.',
-        comicTestimonials: 'As a comic book enthusiast, I\'ve tried dozens of apps to catalog my collection. Nothing comes close to Bauly\'s ease of use and accuracy in identifying even obscure editions.',
+        vynilTestimonials: 'bauly revolutionized how I manage my vinyl collection. The AI recognition saves me hours of manual data entry, and I love being able to showcase my rarest finds.',
+        comicTestimonials: 'As a comic book enthusiast, I\'ve tried dozens of apps to catalog my collection. Nothing comes close to bauly\'s ease of use and accuracy in identifying even obscure editions.',
         tradingCardTestimonials: 'The community features are outstanding. I\'ve connected with fellow collectors and even found rare trading cards I\'ve been hunting for years through the forums.',
-        vintageTechTestimonials: 'From vintage cameras to retro gaming, Bauly handles my diverse collection perfectly. The custom fields let me track exactly what matters for each category.',
+        vintageTechTestimonials: 'From vintage cameras to retro gaming, bauly handles my diverse collection perfectly. The custom fields let me track exactly what matters for each category.',
 
         ready: "Ready to Transform Your Collection?",
-        joinBauly: "Join Bauly today and discover a new way to catalog, organize, and showcase your treasured collectibles.",
+        joinBauly: "Join bauly today and discover a new way to catalog, organize, and showcase your treasured collectibles.",
         getStartedFree: "Get Started now",
         // noCreditCard: "No credit card required. Free plan available.",
 
@@ -98,7 +98,7 @@ export const translationsLanding = {
         privacyPolicy: "Privacy Policy",
         termsOfService: "Terms of Service",
 
-        allRightsReserved: "Bauly. Todos los derechos reservados.",
+        allRightsReserved: "bauly. All rights reserved.",
     },
 
     es: {
@@ -114,7 +114,7 @@ export const translationsLanding = {
             title2: "más grande de coleccionistas",
             title3: "de Latam",
             description: "Conecta, aprende y comparte con miles de coleccionistas.",
-            highlight: "¡Haz historia con Bauly!"
+            highlight: "¡Haz historia con bauly!"
         },
         discover: "Descubre y comparte tus",
         uniqueCollections: "Colecciones únicas",
@@ -167,13 +167,13 @@ export const translationsLanding = {
         comicCollector: "Coleccionista de comics",
         tradingCardCollector: "Coleccionista de tarjetas colecionables",
         vintageTechCollector: "Coleccionista de tecnología vintage",
-        vynilTestimonials: 'Bauly revolucionó cómo gestiono mi colección de vinilos. La reconocimiento por IA me ahorró horas de entrada manual de datos, y me encanta poder exhibir mis hallazgos más raros.',
-        comicTestimonials: 'Como entusiasta de cómics, he probado decenas de aplicaciones para catalogar mi colección. Nada se acerca a la facilidad de Bauly y la precisión de la identificación incluso de ediciones raras.',
+        vynilTestimonials: 'bauly revolucionó cómo gestiono mi colección de vinilos. El reconocimiento por IA me ahorró horas de entrada manual de datos, y me encanta poder exhibir mis hallazgos más raros.',
+        comicTestimonials: 'Como entusiasta de cómics, he probado decenas de aplicaciones para catalogar mi colección. Nada se acerca a la facilidad de bauly y la precisión de la identificación incluso de ediciones raras.',
         tradingCardTestimonials: 'Las características de la comunidad son excelentes. He conectado con coleccionistas y incluso encontré tarjetas raras que había estado buscando durante años a través de los foros.',
-        vintageTechTestimonials: 'Desde cámaras vintage hasta juegos retro, Bauly maneja mi colección diversa perfectamente. Los campos personalizados me permiten rastrear exactamente lo que importa para cada categoría.',
+        vintageTechTestimonials: 'Desde cámaras vintage hasta juegos retro, bauly maneja mi colección diversa perfectamente. Los campos personalizados me permiten rastrear exactamente lo que importa para cada categoría.',
 
         ready: "¿Listo para transformar tu colección?",
-        joinBauly: "Únete a Bauly hoy y descubre una nueva forma de catalogar, organizar y exhibir tus tesoros valiosos.",
+        joinBauly: "Únete a bauly hoy y descubre una nueva forma de catalogar, organizar y exhibir tus tesoros.",
         getStartedFree: "Comienza ahora",
         // noCreditCard: "No se requiere tarjeta de crédito. Plan gratuito disponible.",
 
@@ -200,6 +200,6 @@ export const translationsLanding = {
         privacyPolicy: "Política de privacidad",
         termsOfService: "Términos de servicio",
 
-        allRightsReserved: "Bauly. Todos los derechos reservados.",
+        allRightsReserved: "bauly. Todos los derechos reservados.",
     }
 }

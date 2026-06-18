@@ -76,7 +76,7 @@ export function ItemFilters({ filters, onFilterChange }: ItemFiltersProps) {
           </label>
           <select
             id="type-filter"
-            className="w-full p-2 border rounded-md"
+            className="w-full h-10 px-3 py-2 text-sm border border-input bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
             value={filters.type}
             onChange={(e) => handleInputChange('type', e.target.value as FilterItemType)}
           >
@@ -96,7 +96,7 @@ export function ItemFilters({ filters, onFilterChange }: ItemFiltersProps) {
           </label>
           <select
             id="price-range"
-            className="w-full p-2 border rounded-md"
+            className="w-full h-10 px-3 py-2 text-sm border border-input bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
             value={filters.priceRange}
             onChange={(e) => handleInputChange('priceRange', e.target.value as PriceRange)}
           >

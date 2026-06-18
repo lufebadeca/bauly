@@ -52,14 +52,12 @@ export const StoresCards: React.FC = () => {
   const t = translationsLandingNew[language];
   return (
     <section className="w-full py-12 bg-card flex flex-col items-center border-t border-border">
-      <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10">
-        {t["stores.title"]}
-      </h2>
+      <h2 className="text-h2 text-foreground mb-10">{t["stores.title"]}</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 w-full max-w-7xl px-4">
         {stores.map((store, idx) => (
           <div
             key={idx}
-            className="flex flex-col bg-card border-2 border-border rounded-2xl shadow-lg hover:scale-[1.03] hover:shadow-2xl hover:border-[#ED1C24] transition-all overflow-hidden group min-h-[400px] hover:bg-red-50/50"
+            className="flex flex-col bg-card border-2 border-border rounded-2xl shadow-lg hover:scale-[1.03] hover:shadow-halo hover:border-primary transition-all overflow-hidden group min-h-[400px]"
           >
             <div className="h-40 w-full overflow-hidden">
               <img
@@ -70,14 +68,14 @@ export const StoresCards: React.FC = () => {
               />
             </div>
             <div className="flex-1 flex flex-col px-5 py-4">
-              <span className="text-xl font-bold text-foreground mb-1">
+              <span className="font-display text-xl font-semibold text-foreground mb-1">
                 {store.name}
               </span>
               <span className="text-sm text-muted-foreground mb-2">
                 {store.description}
               </span>
               <div className="flex flex-row items-center gap-2 mt-auto mb-2">
-                <span className="px-2 py-1 rounded bg-[#ED1C24] text-xs text-card font-semibold group-hover:bg-[#c5161b] transition-colors">
+                <span className="px-2 py-1 rounded bg-primary text-xs text-primary-foreground font-semibold group-hover:bg-primary/90 transition-colors">
                   {store.category}
                 </span>
                 <span className="text-xs text-muted-foreground">
@@ -85,7 +83,7 @@ export const StoresCards: React.FC = () => {
                 </span>
               </div>
               <button
-                className="mt-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#ED1C24] to-[#d4181e] text-card font-bold shadow-md hover:shadow-xl hover:shadow-red-200 hover:-translate-y-0.5 transition-all duration-300"
+                className="mt-2 px-4 py-2 rounded-full bg-gradient-bauly text-white font-bold shadow-md hover:shadow-halo hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                 disabled
               >
                 {t["stores.soon"]}

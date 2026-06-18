@@ -9,17 +9,19 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/60",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
-          "rounded-md bg-destructive text-destructive-foreground hover:bg-destructive/70",
+          "rounded-md bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "rounded-md border border-input bg-background hover:bg-primary/60 hover:text-primary-foreground",
+          "rounded-md border border-input bg-background hover:bg-primary/90 hover:text-primary-foreground",
         circle:
-          "rounded-full text-primary border border-input hover:bg-primary/60 hover:text-primary-foreground",
+          "rounded-full text-primary border border-input hover:bg-primary/90 hover:text-primary-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/90",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        gradient:
+          "bg-gradient-bauly text-white shadow-halo hover:shadow-halo-lg hover:brightness-105",
       },
       size: {
         default: "h-10 px-4 py-2",

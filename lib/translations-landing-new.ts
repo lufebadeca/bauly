@@ -4,14 +4,14 @@ export const translationsLandingNew = {
     "hero.subtitle": "en Coleccionismo",
     "hero.desc":
       "Descubre el valor de tus colecciones de cultura pop, vinilos, cómics, figuras y más con la ayuda de nuestra IA especializada.",
-    "hero.welcome": "¡Hola! Soy Bauly AI. ¿En qué puedo ayudarte hoy?",
+    "hero.welcome": "¡Hola! Soy bauly AI. ¿En qué puedo ayudarte hoy?",
     "hero.ai_response":
       "¡Gracias por tu pregunta! Pronto te daré una respuesta especializada.",
     "hero.input_placeholder":
       "Pregúntame sobre tu colección... ¿Qué quieres saber?",
     "hero.send": "Enviar",
     "hero.error_message":
-      "Lo siento, parece que hubo un error al procesar tu solicitud. Por favor, intenta de nuevo más tarde.",
+      "Ups, algo salió mal. Inténtalo de nuevo en un momento.",
     "categories.title": "Categorías populares",
     "categories.vinyls": "Vinilos",
     "categories.books": "Libros",
@@ -28,7 +28,7 @@ export const translationsLandingNew = {
     "cta.region": "de Latam",
     "cta.description":
       "Conecta, aprende y comparte con miles de coleccionistas.",
-    "cta.highlight": "¡Haz historia con Bauly!",
+    "cta.highlight": "¡Haz historia con bauly!",
     "cta.button": "Unirme ahora",
   },
   en: {
@@ -36,14 +36,14 @@ export const translationsLandingNew = {
     "hero.subtitle": "in Collectibles",
     "hero.desc":
       "Discover the value of your pop culture collections, vinyls, comics, figures and more with our specialized AI.",
-    "hero.welcome": "Hi! I'm Bauly AI. How can I help you today?",
+    "hero.welcome": "Hi! I'm bauly AI. How can I help you today?",
     "hero.ai_response":
       "Thanks for your question! I'll get back to you with a specialized answer soon.",
     "hero.input_placeholder":
       "Ask me about your collection... What do you want to know?",
     "hero.send": "Send",
     "hero.error_message":
-      "Lo siento, parece que hubo un error al procesar tu solicitud. Por favor, intenta de nuevo más tarde.",
+      "Oops, something went wrong. Try again in a moment.",
     "categories.title": "Popular categories",
     "categories.vinyls": "Vinyls",
     "categories.books": "Books",
@@ -59,7 +59,7 @@ export const translationsLandingNew = {
     "cta.community": "largest community of collectors",
     "cta.region": "in Latin America",
     "cta.description": "Connect, learn and share with thousands of collectors.",
-    "cta.highlight": "Make history with Bauly!",
+    "cta.highlight": "Make history with bauly!",
     "cta.button": "Join now",
   },
 };

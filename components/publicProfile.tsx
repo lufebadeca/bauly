@@ -392,7 +392,7 @@ export default function Profile({ userId }: { userId: string }) {
     <>
       <div className="min-h-screen bg-card">
         {/* Banner de perfil */}
-        <div className="relative h-48 bg-gradient-to-r from-blue-500 to-purple-600 w-full overflow-hidden">
+        <div className="relative h-48 bg-gradient-bauly w-full overflow-hidden">
           {profile?.photo_banner ? (
             <img
               src={
@@ -435,7 +435,7 @@ export default function Profile({ userId }: { userId: string }) {
                   alt="Profile"
                   width={160}
                   height={160}
-                  className="shadow-lg object-cover w-40 h-40 border-4 border-primary/90 rounded-full"
+                  className="shadow-halo object-cover w-40 h-40 border-4 border-primary rounded-full"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.src = "/default-avatar.png";
@@ -452,7 +452,7 @@ export default function Profile({ userId }: { userId: string }) {
               <div className="flex-1 text-center md:text-left">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <h1 className="text-3xl font-bold mb-2">
+                    <h1 className="font-display text-3xl font-bold mb-2">
                       {userProfile.nombre} {userProfile.apellido}
                     </h1>
                     <div className="flex items-center gap-2">
@@ -498,7 +498,7 @@ export default function Profile({ userId }: { userId: string }) {
                 <div className="flex flex-col md:flex-row justify-center md:justify-start gap-6 mb-6">
                   <article className="flex gap-6 justify-center">
                     <div className="text-center">
-                      <div className="font-semibold text-lg">
+                      <div className="font-display font-bold text-2xl">
                         {collectionsCount()}
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -507,7 +507,7 @@ export default function Profile({ userId }: { userId: string }) {
                     </div>
 
                     <div className="text-center">
-                      <div className="font-semibold text-lg">
+                      <div className="font-display font-bold text-2xl">
                         {itemsCount()}
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -535,17 +535,13 @@ export default function Profile({ userId }: { userId: string }) {
                   <div className="flex gap-1 md:gap-4 justify-center md:justify-start">
                     {authUser?.id === userId && (
                       <Link href="/protected/loadPicture/4">
-                        <Button className="bg-blue-500 hover:bg-blue-600 text-white">
-                          {t.scan}
-                        </Button>
+                        <Button variant="gradient">{t.scan}</Button>
                       </Link>
                     )}
 
                     {profile?.rol === "admin" && (
                       <Link href="/protected/reporte">
-                        <Button className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white">
-                          Reporte
-                        </Button>
+                        <Button variant="secondary">Reporte</Button>
                       </Link>
                     )}
                     {authUser?.id !== userId && (
@@ -611,7 +607,7 @@ export default function Profile({ userId }: { userId: string }) {
 
                     return (
                       <Card
-                        className="hover:shadow-lg transition-shadow group flex flex-col h-full justify-between"
+                        className="hover:shadow-halo hover:border-primary transition-all group flex flex-col h-full justify-between"
                         key={category.name}
                       >
                         <Link
@@ -686,7 +682,7 @@ export default function Profile({ userId }: { userId: string }) {
         </div>
       </div>
       {!profile && (
-        <Button asChild size="sm" variant="default" className="w-[200px]">
+        <Button asChild size="sm" variant="gradient" className="w-[200px]">
           <Link href="/sign-up">{t.signUpDescription}</Link>
         </Button>
       )}

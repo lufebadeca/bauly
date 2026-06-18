@@ -1,4 +1,4 @@
-import { Geist } from "next/font/google";
+import { Fredoka, Nunito } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { createClient } from "@/utils/supabase/server";
@@ -21,44 +21,32 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Bauly IA",
+  title: "bauly",
   description: "Descubre, guarda y comparte tu colección personalizada con IA.",
   icons: {
     icon: [
-      { url: "/icons/favicon.ico" },
-      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon_io/favicon.ico", sizes: "any" },
+      { url: "/favicon_io/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon_io/favicon-32x32.png", sizes: "32x32", type: "image/png" },
     ],
     apple: [
-      { url: "/icons/apple-icon-57x57.png", sizes: "57x57" },
-      { url: "/icons/apple-icon-60x60.png", sizes: "60x60" },
-      { url: "/icons/apple-icon-72x72.png", sizes: "72x72" },
-      { url: "/icons/apple-icon-76x76.png", sizes: "76x76" },
-      { url: "/icons/apple-icon-114x114.png", sizes: "114x114" },
-      { url: "/icons/apple-icon-120x120.png", sizes: "120x120" },
-      { url: "/icons/apple-icon-144x144.png", sizes: "144x144" },
-      { url: "/icons/apple-icon-152x152.png", sizes: "152x152" },
-      { url: "/icons/apple-icon-180x180.png", sizes: "180x180" },
+      { url: "/favicon_io/apple-touch-icon.png", sizes: "180x180" },
     ],
-    shortcut: [{ url: "/icons/favicon.ico" }],
+    shortcut: [{ url: "/favicon_io/favicon.ico" }],
   },
-  manifest: "/icons/manifest.json",
-  other: {
-    "msapplication-config": "/icons/browserconfig.xml",
-  },
+  manifest: "/favicon_io/site.webmanifest",
   openGraph: {
-    title: "Bauly IA",
+    title: "bauly",
     description:
       "Explora y colecciona con inteligencia artificial. Comparte tus hallazgos fácilmente.",
     url: defaultUrl,
-    siteName: "Bauly IA",
+    siteName: "bauly",
     images: [
       {
         url: `https://bauly.co/opengraph-image.png`,
         width: 1200,
         height: 630,
-        alt: "Vista previa de Bauly IA",
+        alt: "Vista previa de bauly",
       },
     ],
     locale: "es_ES",
@@ -66,16 +54,25 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bauly IA",
+    title: "bauly",
     description:
       "Explora y colecciona con inteligencia artificial. Comparte tus hallazgos fácilmente.",
     images: [`https://bauly.co/twitter-image.jpg`],
   },
 };
 
-const geistSans = Geist({
+const fredoka = Fredoka({
   display: "swap",
   subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
+});
+
+const nunito = Nunito({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["400", "600", "700", "800"],
 });
 
 export default async function RootLayout({
@@ -89,8 +86,8 @@ export default async function RootLayout({
   } = await supabase.auth.getUser();
 
   return (
-    <html lang="en" className={geistSans.className} suppressHydrationWarning>
-      <body className="bg-background text-foreground">
+    <html lang="en" className={`${fredoka.variable} ${nunito.variable}`} suppressHydrationWarning>
+      <body className="bg-background text-foreground font-sans">
         <LanguageProvider>
           <ThemeProvider
             attribute="class"

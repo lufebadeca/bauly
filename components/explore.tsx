@@ -203,7 +203,7 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
   if (error) {
     return (
       <div className="col-span-full text-center py-12">
-            <h3 className="text-lg font-medium">Error al cargar los ítems</h3>
+            <h3 className="font-display text-lg font-semibold">Error al cargar los ítems</h3>
             <p className="text-muted-foreground mt-2">
               Hubo un error. Intenta de nuevo.
             </p>
@@ -238,7 +238,7 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">{t.exploreTreasures}</h1>
+      <h1 className="text-h1 mb-8">{t.exploreTreasures}</h1>
 
       {/* Filtros */}
       <div className="mb-8 space-y-4">
@@ -269,7 +269,7 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
           {/* Filtro de tipo */}
           <div className="relative">
             <select
-              className="border rounded-md px-3 py-2 text-sm"
+              className="w-full h-10 px-3 py-2 text-sm border border-input bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
               value={filters.tipo}
               onChange={(e) => setFilters({ ...filters, tipo: e.target.value })}
             >
@@ -300,7 +300,7 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
               onChange={(e) =>
                 setFilters({ ...filters, precioRango: e.target.value })
               }
-              className="w-full p-2 border rounded-md"
+              className="w-full h-10 px-3 py-2 text-sm border border-input bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
             >
               {rangosPrecio.map((rango) => (
                 <option key={rango.valor} value={rango.valor}>
@@ -339,7 +339,7 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
         {items.map((item) => (
           <Card
             key={`${item.tipo}-${item.id}`}
-            className="overflow-hidden hover:shadow-lg transition-shadow flex flex-col h-full"
+            className="overflow-hidden hover:shadow-halo hover:border-primary transition-all flex flex-col h-full"
           >
             <div
               className={`${["vinyls", "cards"].includes(item.tipo) ? "aspect-square" : "aspect-[2/3]"} bg-muted relative`}
@@ -363,7 +363,7 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
                       //   });
                       if (parent) {
                         parent.innerHTML = `
-                        <div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
+                        <div class="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
                           <span>Imagen no disponible</span>
                         </div>
                       `;
@@ -372,11 +372,11 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
                   />
                 </div>
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
+                <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
                   <span>Sin imagen</span>
                 </div>
               )}
-              <div className="absolute top-2 right-2 bg-background/80 px-2 py-1 rounded-md text-xs font-medium">
+              <div className="absolute top-2 right-2 bg-background/90 backdrop-blur-sm px-2 py-1 rounded-md text-label">
                 {item.tipo === "vinyls"
                   ? "Vinilo"
                   : item.tipo === "cards"
@@ -488,7 +488,7 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
                 </>
               )}
               {item.precio_estimado && (
-                <p className="text-lg font-semibold mt-2">
+                <p className="font-display text-lg font-semibold mt-2">
                   ${item.precio_estimado.toLocaleString()}
                 </p>
               )}
@@ -513,7 +513,7 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
         ))}
         {items.length === 0 && (
           <div className="col-span-full text-center py-12">
-            <h3 className="text-lg font-medium">No se encontraron ítems</h3>
+            <h3 className="font-display text-lg font-semibold">No se encontraron ítems</h3>
             <p className="text-muted-foreground mt-2">
               Intenta ajustar tus criterios de búsqueda o filtros.
             </p>

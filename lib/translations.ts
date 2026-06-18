@@ -63,6 +63,7 @@ export const translations = {
     itemProcessed: "Item processed successfully.",
     cancel: "Cancel",
     save: "Save",
+    saveAndGoToProfile: "Save & go to profile",
     discard: "Discard",
     itemDeleted: "Item deleted successfully.",
     delete: "Delete",
@@ -102,9 +103,9 @@ export const translations = {
     startConversation: "Start conversation",
     startingChat: "Starting conversation...",
 
-    footer1: "Bauly",
+    footer1: "bauly",
     footer2:
-      "Bauly helps you track, value, and expand your personal collection using AI. What began as a hackathon idea is now evolving into a full platform to connect collectors around the world.",
+      "bauly helps you track, value, and expand your personal collection using AI. What began as a hackathon idea is now evolving into a full platform to connect collectors around the world.",
     footer3: "Built with 💡 during Barranqui-IA Hackathon",
     searchItems: "Search items...",
     searchPlaceholder: "Search items...",
@@ -208,6 +209,7 @@ export const translations = {
     itemProcessed: "Artículo procesado correctamente.",
     cancel: "Cancelar",
     save: "Guardar",
+    saveAndGoToProfile: "Guardar e ir al perfil",
     discard: "Descartar",
     itemDeleted: "Artículo eliminado correctamente.",
     delete: "Eliminar",
@@ -247,9 +249,9 @@ export const translations = {
     startConversation: "Iniciar conversación",
     startingChat: "Iniciando conversación...",
 
-    footer1: "Bauly — gestión de colecciones impulsada por IA",
+    footer1: "bauly — gestión de colecciones impulsada por IA",
     footer2:
-      "Bauly te ayuda a rastrear, valorar y expandir tu colección personal usando IA. Lo que comenzó como una idea de hackathon está evolucionando en una plataforma completa para conectar coleccionistas alrededor del mundo.",
+      "bauly te ayuda a rastrear, valorar y expandir tu colección personal usando IA. Lo que comenzó como una idea de hackathon está evolucionando en una plataforma completa para conectar coleccionistas alrededor del mundo.",
     footer3: "Hecho con 💡 durante el Hackathon Barranqui-IA",
     searchItems: "Buscar artículos...",
     searchPlaceholder: "Buscar por título o artista...",

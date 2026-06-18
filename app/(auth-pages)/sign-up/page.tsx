@@ -42,8 +42,8 @@ export default function SignUp() {
 
   return (
     <form className="flex-1 flex flex-col min-w-64">
-      <h1 className="text-2xl font-medium">{t.signUpTitle}</h1>
-      <p className="text-sm text-foreground">
+      <h1 className="text-h2 mb-2">{t.signUpTitle}</h1>
+      <p className="text-sm text-muted-foreground">
         {t.signUpDescription}
         <Link href="/sign-in" className="text-foreground font-medium underline">
           {t.signUpSignInLink}
@@ -54,7 +54,7 @@ export default function SignUp() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
             <Label htmlFor="name">
-              {t.nombre} <span className="text-[#FF3D00]">*</span>
+              {t.nombre} <span className="text-primary">*</span>
             </Label>
             <Input
               id="name"
@@ -67,7 +67,7 @@ export default function SignUp() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="lastName">
-              {t.apellido} <span className="text-[#FF3D00]">*</span>
+              {t.apellido} <span className="text-primary">*</span>
             </Label>
             <Input
               id="lastName"
@@ -82,7 +82,7 @@ export default function SignUp() {
 
         <div className="space-y-2 mt-4">
           <Label htmlFor="email">
-            {t.email} <span className="text-[#FF3D00]">*</span>
+            {t.email} <span className="text-primary">*</span>
           </Label>
           <Input
             id="email"
@@ -99,7 +99,7 @@ export default function SignUp() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
           <div className="space-y-2">
             <Label htmlFor="password">
-              {t.password} <span className="text-[#FF3D00]">*</span>
+              {t.password} <span className="text-primary">*</span>
             </Label>
             <Input
               id="password"
@@ -115,7 +115,7 @@ export default function SignUp() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="confirmPassword">
-              {t.confirmPassword} <span className="text-[#FF3D00]">*</span>
+              {t.confirmPassword} <span className="text-primary">*</span>
             </Label>
             <Input
               id="confirmPassword"
@@ -132,10 +132,10 @@ export default function SignUp() {
         </div>
 
         {error && (
-          <div className="rounded-lg bg-red-500/10 p-4 backdrop-blur-sm border border-red-500/20 mt-4">
+          <div className="rounded-lg bg-destructive/10 p-4 backdrop-blur-sm border border-destructive/20 mt-4">
             <div className="flex items-center space-x-2">
               <svg
-                className="w-5 h-5 text-red-400"
+                className="w-5 h-5 text-destructive"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -147,7 +147,7 @@ export default function SignUp() {
                   d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
               </svg>
-              <h3 className="text-sm font-medium text-red-400">{error}</h3>
+              <h3 className="text-sm font-medium text-destructive">{error}</h3>
             </div>
           </div>
         )}
@@ -156,6 +156,7 @@ export default function SignUp() {
           formAction={handleSubmit}
           pendingText={t.creatingAccount}
           disabled={loading}
+          variant="gradient"
           className="mt-6"
         >
           {t.createAccount}

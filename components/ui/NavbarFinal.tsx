@@ -249,7 +249,7 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/sign-in">{t.signIn}</Link>
       </Button>
 
-      <Button asChild size="sm" variant="default">
+      <Button asChild size="sm" variant="gradient">
         <Link href="/sign-up">{t.signUp}</Link>
       </Button>
     </div>
@@ -403,7 +403,7 @@ export default function NavbarFinal({ user }: { user: any }) {
           <Button
             asChild
             size="sm"
-            variant="default"
+            variant="gradient"
             className="w-full"
             onClick={() => setIsOpen(false)}
           >
@@ -436,7 +436,7 @@ export default function NavbarFinal({ user }: { user: any }) {
           {!hasEnvVars ? (
             <div className="flex gap-4 items-center">
               <Badge
-                variant="default"
+                variant="outline"
                 className="font-normal pointer-events-none"
               >
                 Please update .env.local file with anon key and url
@@ -478,12 +478,12 @@ export default function NavbarFinal({ user }: { user: any }) {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[60%] sm:w-[385px]">
-              <SheetTitle className="text-left">Menu</SheetTitle>
+              <SheetTitle className="font-display text-left">Menu</SheetTitle>
               <nav className="flex flex-col gap-4 mt-4">
                 {!hasEnvVars ? (
                   <div className="flex flex-col gap-4">
                     <Badge
-                      variant="default"
+                      variant="outline"
                       className="font-normal pointer-events-none"
                     >
                       Please update .env.local file with anon key and url

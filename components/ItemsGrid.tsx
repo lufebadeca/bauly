@@ -48,7 +48,7 @@ export function ItemsGrid({ items, userId }: ItemsGridProps) {
   if (filteredItems.length === 0) {
     return (
       <div className="text-center py-12">
-        <h3 className="text-lg font-medium">No se encontraron productos</h3>
+        <h3 className="font-display text-lg font-semibold">No se encontraron productos</h3>
         <p className="text-muted-foreground mt-2">
           Intenta con otros términos de búsqueda o ajusta los filtros.
         </p>
@@ -61,7 +61,7 @@ export function ItemsGrid({ items, userId }: ItemsGridProps) {
     
     {filteredItems.length === 0 ? (
       <div className="text-center py-12">
-        <h3 className="text-lg font-medium">No se encontraron productos</h3>
+        <h3 className="font-display text-lg font-semibold">No se encontraron productos</h3>
         <p className="text-muted-foreground mt-2">
           Intenta con otros términos de búsqueda o ajusta los filtros.
         </p>
@@ -71,7 +71,7 @@ export function ItemsGrid({ items, userId }: ItemsGridProps) {
         {filteredItems.map((item) => (
           <div
             key={`${item.tipo}-${item.id}`}
-            className="border rounded-lg overflow-hidden hover:shadow-lg transition-shadow flex flex-col h-full"
+            className="border bg-card rounded-lg overflow-hidden hover:shadow-halo hover:border-primary transition-all flex flex-col h-full"
           >
             <div className={`${["vinyl", "card"].includes(item.tipo) ? "aspect-square" : "aspect-[2/3]"} bg-muted relative`}>
               {item.imagen_url && (
@@ -85,7 +85,7 @@ export function ItemsGrid({ items, userId }: ItemsGridProps) {
                     const parent = target.parentElement;
                     if (parent) {
                       parent.innerHTML = `
-                        <div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
+                        <div class="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
                           <span>Imagen no disponible</span>
                         </div>
                       `;
@@ -95,12 +95,12 @@ export function ItemsGrid({ items, userId }: ItemsGridProps) {
               )}
             </div>
             <div className="p-4 flex flex-col flex-grow">
-              <h3 className="font-medium line-clamp-1">{item.titulo}</h3>
+              <h3 className="font-display font-semibold line-clamp-1">{item.titulo}</h3>
               <p className="text-muted-foreground text-sm line-clamp-2">
                 {getItemSubtitle(item)}
               </p>
               {item.precio_estimado && (
-                <p className="mt-2 font-semibold">
+                <p className="mt-2 font-display font-semibold">
                   ${item.precio_estimado.toLocaleString()}
                 </p>
               )}

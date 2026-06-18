@@ -21,7 +21,7 @@ type FaqItem = {
 const faqData: FaqItem[] = [
   {
     id: "0",
-    question: "¿Cómo puedo crear una cuenta en TBauly?",
+    question: "¿Cómo puedo crear una cuenta en bauly?",
     answer: "Para crear una cuenta, haz clic en 'Registrarse' en la esquina superior derecha de la página de inicio. Deberás ingresar tu correo electrónico, una contraseña y aceptar los términos y condiciones.",
     category: "my account and profile",
   },

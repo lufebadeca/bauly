@@ -329,7 +329,7 @@ export default function PublicCollection({
           />
         )}
         <div>
-          <h2 className="text-2xl font-bold">
+          <h2 className="text-h2">
             {language === "es"
               ? `Colección de ${category?.title[language]}`
               : `${category?.title[language]}'s collection`}
@@ -392,7 +392,7 @@ export default function PublicCollection({
                     .map((item, index) => (
                       <Card
                         key={index}
-                        className="hover:shadow-lg transition-shadow group"
+                        className="hover:shadow-halo hover:border-primary transition-all group"
                       >
                         <Link
                           href={`/collection/${userId}/${categoryName}/${item.id}`}
@@ -618,14 +618,14 @@ export default function PublicCollection({
           ) : (
             <>
               <TabsContent value="cards">
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   {language === "es"
                     ? `${profile.nombre} no tiene ${category?.clase[language]} aún`
                     : `${profile.nombre} doesn't have any ${category?.clase[language]} yet`}
                 </p>
               </TabsContent>
               <TabsContent value="table">
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   {language === "es"
                     ? `${profile.nombre} no tiene ${category?.clase[language]} aún`
                     : `${profile.nombre} doesn't have any ${category?.clase[language]} yet`}
@@ -660,7 +660,7 @@ export default function PublicCollection({
         </div>
       </div>
       {/* Navegación entre categorías */}
-      <div className="fixed bottom-4 left-4 flex gap-2 bg-primary/50 backdrop-blur-sm p-2 rounded-lg border-2 border-primary shadow-lg">
+      <div className="fixed bottom-4 left-4 flex gap-2 bg-bauly-vinyl/80 backdrop-blur-md p-2 rounded-lg border border-primary/40 shadow-halo z-50">
         <Button asChild variant="outline" size="icon">
           <Link href={`/collection/${userId}/${prevCategory}`}>
             <ChevronLeft className="h-4 w-4" />

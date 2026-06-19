@@ -204,31 +204,6 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
     );
   }
 
-  // Obtener opciones únicas para los filtros
-  const generos = Array.from(
-    new Set(
-      items
-        .filter((item): item is Vinyl => item.tipo === "vinyls")
-        .map((v) => v.genero)
-    )
-  );
-
-  const franquicias = Array.from(
-    new Set(
-      items
-        .filter((item): item is CardItem => item.tipo === "cards")
-        .map((c) => c.franquicia)
-    )
-  );
-
-  const rarezas = Array.from(
-    new Set(
-      items
-        .filter((item): item is CardItem => item.tipo === "cards")
-        .map((c) => c.rareza)
-    )
-  );
-
   // Helpers de presentación (locales al componente)
   const categoryLabels: Record<string, string> = {
     vinyls: t.vinyls,

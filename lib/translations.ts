@@ -1,6 +1,7 @@
 export const translations = {
   en: {
     explore: "Explore",
+    auctions: "Auctions",
     exploreTreasures: "Explore treasures",
     cardView: "Cards view",
     favorites: "Favorites",
@@ -144,6 +145,7 @@ export const translations = {
   },
   es: {
     explore: "Explorar",
+    auctions: "Subastas",
     exploreTreasures: "Explorar tesoros",
     cardView: "Vista de collage",
     favorites: "Favoritos",

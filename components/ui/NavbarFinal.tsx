@@ -155,6 +155,10 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/explore">{t.explore}</Link>
       </Button>
 
+      <Button asChild size="sm" variant="outline">
+        <Link href="/auctions">{t.auctions}</Link>
+      </Button>
+
       {/* <Button asChild size="sm" variant="outline">
         <Link href="/marketplace" onClick={handleMarketplaceClick}>
           Marketplace
@@ -239,6 +243,10 @@ export default function NavbarFinal({ user }: { user: any }) {
         <Link href="/explore">{t.explore}</Link>
       </Button>
 
+      <Button asChild size="sm" variant="outline">
+        <Link href="/auctions">{t.auctions}</Link>
+      </Button>
+
       {/* <Button asChild size="sm" variant="outline">
         <Link href="/marketplace" onClick={handleMarketplaceClick}>
           Marketplace
@@ -270,6 +278,16 @@ export default function NavbarFinal({ user }: { user: any }) {
         onClick={() => setIsOpen(false)}
       >
         <Link href="/explore">{t.explore}</Link>
+      </Button>
+
+      <Button
+        asChild
+        size="sm"
+        variant="outline"
+        className="w-full justify-start"
+        onClick={() => setIsOpen(false)}
+      >
+        <Link href="/auctions">{t.auctions}</Link>
       </Button>
 
       {/* <Button
@@ -374,6 +392,16 @@ export default function NavbarFinal({ user }: { user: any }) {
         onClick={() => setIsOpen(false)}
       >
         <Link href="/explore">{t.explore}</Link>
+      </Button>
+
+      <Button
+        asChild
+        size="sm"
+        variant="outline"
+        className="w-full justify-start"
+        onClick={() => setIsOpen(false)}
+      >
+        <Link href="/auctions">{t.auctions}</Link>
       </Button>
 
       {/* <Button

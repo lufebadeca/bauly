@@ -2,20 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ItemType, Vinyl, CardItem, Book, Manga, Other, Cassette, VHS, DVD, ScaleModel, VideoGame, Toy, ActionFigure } from "@/types/types";
+import { ItemType } from "@/types/types";
+import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/languageContext";
 import { translations } from "@/lib/translations";
 import useFetchItems from "@/hooks/useFetchItems";
@@ -236,290 +229,243 @@ export default function ExplorePage({ categoryFilter }: { categoryFilter: string
     )
   );
 
+  // Helpers de presentación (locales al componente)
+  const categoryLabels: Record<string, string> = {
+    vinyls: t.vinyls,
+    cards: t.cards,
+    books: t.books,
+    mangas: t.mangas,
+    comics: t.comics,
+    toys: t.toys,
+    video_games: t.video_games,
+    action_figures: t.action_figures,
+    scale_models: t.scale_models,
+    vhs: t.vhs,
+    cassettes: t.cassettes,
+    dvd: t.dvd,
+    otros: t.others,
+  };
+
+  const collectionFolder: Record<string, string> = {
+    vinyls: "vinilos",
+    cards: "cartas",
+    books: "libros",
+    mangas: "mangas",
+    comics: "comics",
+    toys: "toys",
+    video_games: "video_games",
+    action_figures: "action_figures",
+    scale_models: "scale_models",
+    vhs: "vhs",
+    cassettes: "cassettes",
+    dvd: "dvd",
+    otros: "otros",
+  };
+
+  const filterPills = [
+    { value: "todos", label: t.allItems },
+    { value: "vinilos", label: t.vinyls },
+    { value: "cartas", label: t.cards },
+    { value: "libros", label: t.books },
+    { value: "mangas", label: t.mangas },
+    { value: "comics", label: t.comics },
+    { value: "toys", label: t.toys },
+    { value: "video_games", label: t.video_games },
+    { value: "action_figures", label: t.action_figures },
+    { value: "scale_models", label: t.scale_models },
+    { value: "vhs", label: t.vhs },
+    { value: "cassettes", label: t.cassettes },
+    { value: "dvd", label: t.dvd },
+    { value: "otros", label: t.others },
+  ];
+
+  const getEyebrow = (item: any): string | null => {
+    const value =
+      item.autor ?? item.franquicia ?? item.marca ?? item.editorial;
+    return value ? String(value).toUpperCase() : null;
+  };
+
+  const getSpecialBadge = (item: any): "RARE" | "FEATURED" | null => {
+    if (item.tipo === "cards" && item.rareza) {
+      const r = String(item.rareza).toLowerCase();
+      if (/raro|rare|épico|epic|legend/.test(r)) return "RARE";
+    }
+    if (item.precio_estimado && Number(item.precio_estimado) > 500_000) {
+      return "FEATURED";
+    }
+    return null;
+  };
+
+  const clearAll = () => {
+    setTempSearchTerm("");
+    setSearchTerm("");
+    setFilters({
+      tipo: "todos",
+      precioRango: "todos",
+      genero: "",
+      franquicia: "",
+      editorial: "",
+      formato: "",
+      marca: "",
+      material: "",
+    });
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-h1 mb-8">{t.exploreTreasures}</h1>
+      <header className="mb-8">
+        <h1 className="text-h1">{t.exploreTreasures}</h1>
+        <p className="text-muted-foreground mt-2 max-w-2xl">
+          {language === "es"
+            ? "Descubre objetos únicos curados por la comunidad de bauly."
+            : "Discover unique items curated by the bauly community."}
+        </p>
+      </header>
 
-      {/* Filtros */}
-      <div className="mb-8 space-y-4">
-        <div className="flex gap-2">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder={t.searchPlaceholder}
-              className="pl-10"
-              value={tempSearchTerm}
-              onChange={(e) => setTempSearchTerm(e.target.value)}
-              onKeyPress={handleKeyPress}
-            />
-          </div>
-          <Button
-            variant="default"
-            size="default"
-            onClick={handleSearch}
-            className="h-10"
-          >
-            <Search className="h-4 w-4 mr-2" />
-            {t.searchButton}
-          </Button>
+      {/* Search */}
+      <div className="flex gap-2 mb-6">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            type="search"
+            placeholder={t.searchPlaceholder}
+            className="pl-10"
+            value={tempSearchTerm}
+            onChange={(e) => setTempSearchTerm(e.target.value)}
+            onKeyPress={handleKeyPress}
+          />
+        </div>
+        <Button variant="default" onClick={handleSearch}>
+          <Search className="h-4 w-4 mr-2" />
+          {t.searchButton}
+        </Button>
+      </div>
+
+      {/* Filtros: pills + dropdowns */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8">
+        {/* Pills horizontales con scroll en mobile */}
+        <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-wrap lg:overflow-visible">
+          {filterPills.map((p) => {
+            const active = filters.tipo === p.value;
+            return (
+              <button
+                key={p.value}
+                onClick={() => setFilters({ ...filters, tipo: p.value })}
+                className={cn(
+                  "shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap",
+                  active
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:bg-muted/70",
+                )}
+              >
+                {p.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Filtro de tipo */}
-          <div className="relative">
-            <select
-              className="w-full h-10 px-3 py-2 text-sm border border-input bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
-              value={filters.tipo}
-              onChange={(e) => setFilters({ ...filters, tipo: e.target.value })}
-            >
-              <option value="todos">{t.allItems}</option>
-              <option value="vinilos">{t.vinyls}</option>
-              <option value="cartas">{t.cards}</option>
-              <option value="libros">{t.books}</option>
-              <option value="mangas">{t.mangas}</option>
-              <option value="otros">{t.others}</option>
-              <option value="vhs">{t.vhs}</option>
-              <option value="cassettes">{t.cassettes}</option>
-              <option value="dvd">{t.dvd}</option>
-              <option value="comics">{t.comics}</option>
-              <option value="toys">{t.toys}</option>
-              <option value="video_games">{t.video_games}</option>
-              <option value="action_figures">{t.action_figures}</option>
-              <option value="scale_models">{t.scale_models}</option>
-            </select>
-          </div>
-
-          {/* Filtro de rango de precios */}
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t.priceRange}
-            </label>
-            <select
-              value={filters.precioRango}
-              onChange={(e) =>
-                setFilters({ ...filters, precioRango: e.target.value })
-              }
-              className="w-full h-10 px-3 py-2 text-sm border border-input bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
-            >
-              {rangosPrecio.map((rango) => (
-                <option key={rango.valor} value={rango.valor}>
-                  {rango.etiqueta}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Otros filtros existentes... */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setTempSearchTerm("");
-              setSearchTerm("");
-              setFilters({
-                tipo: "todos",
-                precioRango: "todos",
-                genero: "",
-                franquicia: "",
-                editorial: "",
-                formato: "",
-                marca: "",
-                material: "",
-              });
-            }}
+        {/* Dropdowns + clear a la derecha */}
+        <div className="flex gap-2 items-center">
+          <select
+            value={filters.precioRango}
+            onChange={(e) =>
+              setFilters({ ...filters, precioRango: e.target.value })
+            }
+            className="h-10 px-3 text-sm border border-input bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
           >
+            {rangosPrecio.map((rango) => (
+              <option key={rango.valor} value={rango.valor}>
+                {rango.etiqueta}
+              </option>
+            ))}
+          </select>
+          <Button variant="outline" size="sm" onClick={clearAll}>
             {t.clearFilters}
           </Button>
         </div>
       </div>
 
       {/* Resultados */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {items.map((item) => (
-          <Card
-            key={`${item.tipo}-${item.id}`}
-            className="overflow-hidden hover:shadow-halo hover:border-primary transition-all flex flex-col h-full"
-          >
-            <div
-              className={`${["vinyls", "cards"].includes(item.tipo) ? "aspect-square" : "aspect-[2/3]"} bg-muted relative`}
-            >
-              {item.imagen_url ? (
-                <div className="w-full h-full relative">
-                  <Image
-                    src={
-                      getImageUrl(item.imagen_url, item.tipo) || ""
-                    }
-                    alt={item.titulo}
-                    fill
-                    className="object-cover"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      const parent = target.parentElement;
-                      // console.log('Image error:', {
-                      //     src: target.src,
-                      //     parent: !!parent,
-                      //     error: e
-                      //   });
-                      if (parent) {
-                        parent.innerHTML = `
-                        <div class="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
-                          <span>Imagen no disponible</span>
-                        </div>
-                      `;
-                      }
-                    }}
-                  />
-                </div>
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
-                  <span>Sin imagen</span>
-                </div>
-              )}
-              <div className="absolute top-2 right-2 bg-background/90 backdrop-blur-sm px-2 py-1 rounded-md text-label">
-                {item.tipo === "vinyls"
-                  ? "Vinilo"
-                  : item.tipo === "cards"
-                    ? "Carta"
-                    : item.tipo === "books"
-                      ? "Libro"
-                      : item.tipo === "mangas"
-                        ? "Manga"
-                        : "Otros"}
-              </div>
-            </div>
-            <CardHeader>
-              <CardTitle className="text-lg line-clamp-1">
-                {item.titulo}
-              </CardTitle>
-              <CardDescription className="line-clamp-1">
-                {"autor" in item && item.autor
-                  ? item.autor
-                  : "marca" in item && item.marca
-                    ? item.marca
-                    : "No disponible"}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-1 text-sm flex-grow">
-              {item.tipo === "vinyls" && (
-                <>
-                  <p>
-                    <span className="font-medium">Año:</span>{" "}
-                    {(item as Vinyl).año_de_lanzamiento}
-                  </p>
-                  <p>
-                    <span className="font-medium">Género:</span>{" "}
-                    {(item as Vinyl).genero}
-                  </p>
-                  <p>
-                    <span className="font-medium">Estado:</span>{" "}
-                    {(item as Vinyl).estado_del_disco}
-                  </p>
-                </>
-              )}
-              {item.tipo === "cards" && (
-                <>
-                  <p>
-                    <span className="font-medium">Rareza:</span>{" "}
-                    {(item as CardItem).rareza}
-                  </p>
-                  <p>
-                    <span className="font-medium">Tipo:</span>{" "}
-                    {(item as CardItem).subtipo}
-                  </p>
-                </>
-              )}
-              {item.tipo === "books" && (
-                <>
-                  <p>
-                    <span className="font-medium">Editorial:</span>{" "}
-                    {(item as Book).editorial}
-                  </p>
-                  <p>
-                    <span className="font-medium">Género:</span>{" "}
-                    {(item as Book).genero}
-                  </p>
-                  <p>
-                    <span className="font-medium">Estado:</span>{" "}
-                    {(item as Book).estado}
-                  </p>
-                </>
-              )}
-              {item.tipo === "mangas" && (
-                <>
-                  <p>
-                    <span className="font-medium">Editorial:</span>{" "}
-                    {(item as Manga).editorial}
-                  </p>
-                  <p>
-                    <span className="font-medium">Género:</span>{" "}
-                    {(item as Manga).genero}
-                  </p>
-                  <p>
-                    <span className="font-medium">Estado:</span>{" "}
-                    {(item as Manga).estado}
-                  </p>
-                  {(item as Manga).franquicia && (
-                    <p>
-                      <span className="font-medium">Franquicia:</span>{" "}
-                      {(item as Manga).franquicia}
-                    </p>
+      {items.length === 0 ? (
+        <div className="text-center py-16">
+          <h3 className="font-display text-xl font-semibold">
+            {t.itemsNotFound || "No se encontraron ítems"}
+          </h3>
+          <p className="text-muted-foreground mt-2">
+            Intenta ajustar tus criterios de búsqueda o filtros.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {items.map((item: any) => {
+            const special = getSpecialBadge(item);
+            const eyebrow = getEyebrow(item);
+            const folder = collectionFolder[item.tipo] ?? "otros";
+            const href = `/collection/${item.user_id}/${folder}/${item.id}`;
+
+            return (
+              <Link
+                key={`${item.tipo}-${item.id}`}
+                href={href}
+                className="group block"
+              >
+                {/* Imagen + badges */}
+                <div
+                  className={cn(
+                    "relative aspect-square rounded-lg overflow-hidden bg-muted border transition-all",
+                    special
+                      ? "border-primary shadow-halo"
+                      : "border-border group-hover:border-primary group-hover:shadow-halo",
                   )}
-                </>
-              )}
-              {item.tipo === "otros" && (
-                <>
-                  <p>
-                    <span className="font-medium">Tipo:</span>{" "}
-                    {(item as Other).tipo_de_articulo}
-                  </p>
-                  <p>
-                    <span className="font-medium">Franquicia:</span>{" "}
-                    {(item as Other).franquicia}
-                  </p>
-                  <p>
-                    <span className="font-medium">Modelo:</span>{" "}
-                    {(item as Other).modelo}
-                  </p>
-                  <p>
-                    <span className="font-medium">Estado:</span>{" "}
-                    {(item as Other).estado}
-                  </p>
-                </>
-              )}
-              {item.precio_estimado && (
-                <p className="font-display text-lg font-semibold mt-2">
-                  ${item.precio_estimado.toLocaleString()}
-                </p>
-              )}
-            </CardContent>
-            <CardFooter className="flex flex-col gap-2 w-full">
-              <Link
-                href={`/collection/${item.user_id}/${item.tipo === "vinyls" ? "vinilos" : item.tipo === "cards" ? "cartas" : item.tipo === "books" ? "libros" : item.tipo === "mangas" ? "mangas" : "otros"}/${item.id}`}
-              >
-                <Button className="w-full" variant="outline">
-                  {t.viewDetails}
-                </Button>
+                >
+                  {item.imagen_url ? (
+                    <Image
+                      src={getImageUrl(item.imagen_url, item.tipo) || ""}
+                      alt={item.titulo}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm">
+                      Sin imagen
+                    </div>
+                  )}
+
+                  {/* Badge categoría */}
+                  <div className="absolute top-3 right-3 bg-background/95 backdrop-blur-sm px-2 py-1 rounded-md text-label">
+                    {categoryLabels[item.tipo] ?? item.tipo}
+                  </div>
+
+                  {/* Badge especial */}
+                  {special && (
+                    <div className="absolute top-3 left-3 bg-gradient-bauly text-white text-label px-2 py-1 rounded-md shadow-halo">
+                      {special}
+                    </div>
+                  )}
+                </div>
+
+                {/* Info */}
+                <div className="mt-3 px-1">
+                  {eyebrow && (
+                    <div className="text-label text-muted-foreground line-clamp-1">
+                      {eyebrow}
+                    </div>
+                  )}
+                  <h3 className="font-display font-bold text-foreground line-clamp-1 mt-1">
+                    {item.titulo}
+                  </h3>
+                  {item.precio_estimado && (
+                    <div className="font-display text-lg font-bold text-primary mt-1">
+                      ${Number(item.precio_estimado).toLocaleString()}
+                    </div>
+                  )}
+                </div>
               </Link>
-              <Link
-                href={`/profile/${item.user_id}`}
-                className="text-xs text-muted-foreground w-full text-center"
-              >
-                Posted by: {(item as any).usuarios?.nombre}{" "}
-                {(item as any).usuarios?.apellido}
-              </Link>
-            </CardFooter>
-          </Card>
-        ))}
-        {items.length === 0 && (
-          <div className="col-span-full text-center py-12">
-            <h3 className="font-display text-lg font-semibold">No se encontraron ítems</h3>
-            <p className="text-muted-foreground mt-2">
-              Intenta ajustar tus criterios de búsqueda o filtros.
-            </p>
-          </div>
-        )}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

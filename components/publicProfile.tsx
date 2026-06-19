@@ -8,8 +8,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
-  CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Share2, Grid, BookMarked } from "lucide-react";
@@ -392,7 +390,7 @@ export default function Profile({ userId }: { userId: string }) {
     <>
       <div className="min-h-screen bg-card">
         {/* Banner de perfil */}
-        <div className="relative h-48 bg-gradient-bauly w-full overflow-hidden">
+        <div className="relative h-56 md:h-72 bg-gradient-bauly w-full overflow-hidden">
           {profile?.photo_banner ? (
             <img
               src={
@@ -414,20 +412,20 @@ export default function Profile({ userId }: { userId: string }) {
               className="w-full h-full object-cover"
             />
           )}
+          {/* Overlay para darle peso al avatar/info que cuelgan abajo */}
+          <div className="absolute inset-0 bg-gradient-to-t from-bauly-vinyl/40 via-transparent to-transparent pointer-events-none" />
         </div>
 
         {/* Profile Header */}
-        <div className="bg-card border-b relative">
-          <div className="container mx-auto px-4 py-4 -mt-16 ">
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-              {/* Avatar */}
-              <div className="relative rounded-full bg-card z-10">
+        <div className="bg-card border-b">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-col lg:flex-row gap-6 -mt-16 md:-mt-20 pb-6">
+              {/* Avatar — colgando sobre el banner */}
+              <div className="relative z-10 shrink-0 self-center lg:self-start">
                 <img
                   src={
                     userProfile
-                      ? userProfile?.photo_profile?.includes(
-                          "googleusercontent"
-                        )
+                      ? userProfile?.photo_profile?.includes("googleusercontent")
                         ? userProfile?.photo_profile
                         : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${userProfile?.photo_profile}`
                       : "/default-avatar.png"
@@ -435,32 +433,25 @@ export default function Profile({ userId }: { userId: string }) {
                   alt="Profile"
                   width={160}
                   height={160}
-                  className="shadow-halo object-cover w-40 h-40 border-4 border-primary rounded-full"
+                  className="shadow-halo object-cover w-32 h-32 md:w-40 md:h-40 border-4 border-primary rounded-full bg-card"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.src = "/default-avatar.png";
                     target.onerror = null;
-                    console.error(
-                      "Error al cargar la imagen de perfil:",
-                      userProfile?.photo_profile
-                    );
                   }}
                 />
               </div>
 
-              {/* Profile Info */}
-              <div className="flex-1 text-center md:text-left">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <h1 className="font-display text-3xl font-bold mb-2">
-                      {userProfile.nombre} {userProfile.apellido}
-                    </h1>
-                    <div className="flex items-center gap-2">
+              {/* Info: nombre + bio + actions */}
+              <div className="flex-1 min-w-0 lg:pt-20 text-center lg:text-left">
+                <div className="flex items-start justify-between gap-4 flex-wrap">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap justify-center lg:justify-start">
+                      <h1 className="font-display text-3xl md:text-4xl font-bold">
+                        {userProfile.nombre} {userProfile.apellido}
+                      </h1>
                       {authUser?.id === userId && (
-                        <EditProfileDataModal
-                          profile={userProfile}
-                          type="icon"
-                        />
+                        <EditProfileDataModal profile={userProfile} type="icon" />
                       )}
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -480,86 +471,79 @@ export default function Profile({ userId }: { userId: string }) {
                         <EditProfilePicModal profile={userProfile} />
                       )}
                     </div>
+                    {userProfile.bio && (
+                      <p className="text-muted-foreground mt-2 max-w-2xl">
+                        {userProfile.bio}
+                      </p>
+                    )}
                   </div>
+
                   {authUser?.id && authUser.id !== userId && (
                     <FollowButton
                       targetUserId={userId}
                       initialIsFollowing={isFollowing}
-                      className="ml-4"
                     />
                   )}
                 </div>
 
-                <p className="text-muted-foreground mb-4 max-w-2xl">
-                  {userProfile.bio}
-                </p>
+                {/* Action buttons */}
+                <div className="flex flex-wrap gap-2 mt-4 justify-center lg:justify-start">
+                  {authUser?.id === userId && (
+                    <Link href="/protected/loadPicture/4">
+                      <Button variant="gradient">{t.scan}</Button>
+                    </Link>
+                  )}
+                  {profile?.rol === "admin" && (
+                    <Link href="/protected/reporte">
+                      <Button variant="secondary">Reporte</Button>
+                    </Link>
+                  )}
+                  {authUser?.id && authUser.id !== userId && (
+                    <Button
+                      onClick={handleStartConversation}
+                      disabled={isStartingChat}
+                    >
+                      {isStartingChat ? t.startingChat : t.startConversation}
+                    </Button>
+                  )}
+                </div>
+              </div>
 
-                {/* Stats */}
-                <div className="flex flex-col md:flex-row justify-center md:justify-start gap-6 mb-6">
-                  <article className="flex gap-6 justify-center">
-                    <div className="text-center">
-                      <div className="font-display font-bold text-2xl">
-                        {collectionsCount()}
-                      </div>
-                      <div className="text-muted-foreground text-sm">
-                        {t.collections}
-                      </div>
+              {/* Stats Card — flotante a la derecha en desktop */}
+              <Card className="shrink-0 self-center lg:self-start lg:mt-20">
+                <CardContent className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 p-5">
+                  <div className="text-center">
+                    <div className="font-display font-bold text-2xl text-foreground">
+                      {collectionsCount()}
                     </div>
-
-                    <div className="text-center">
-                      <div className="font-display font-bold text-2xl">
-                        {itemsCount()}
-                      </div>
-                      <div className="text-muted-foreground text-sm">
-                        {t.items}
-                      </div>
+                    <div className="text-label text-muted-foreground mt-1">
+                      {t.collections}
                     </div>
-                  </article>
-
-                  <article className="flex gap-6 justify-center">
+                  </div>
+                  <div className="text-center">
+                    <div className="font-display font-bold text-2xl text-foreground">
+                      {itemsCount()}
+                    </div>
+                    <div className="text-label text-muted-foreground mt-1">
+                      {t.items}
+                    </div>
+                  </div>
+                  <div className="text-center">
                     <FollowersModal
                       userId={userId}
                       type="followers"
                       count={followStats.followersCount}
                     />
+                  </div>
+                  <div className="text-center">
                     <FollowersModal
                       userId={userId}
                       type="following"
                       count={followStats.followingCount}
                     />
-                  </article>
-                </div>
-
-                {/* Action Buttons */}
-                <article className="flex flex-col md:flex-row justify-center md:justify-start gap-6 mb-6">
-                  <div className="flex gap-1 md:gap-4 justify-center md:justify-start">
-                    {authUser?.id === userId && (
-                      <Link href="/protected/loadPicture/4">
-                        <Button variant="gradient">{t.scan}</Button>
-                      </Link>
-                    )}
-
-                    {profile?.rol === "admin" && (
-                      <Link href="/protected/reporte">
-                        <Button variant="secondary">Reporte</Button>
-                      </Link>
-                    )}
-                    {authUser?.id !== userId && (
-                      <div className="mt-4 md:mt-0">
-                        <Button
-                          onClick={handleStartConversation}
-                          disabled={isStartingChat}
-                          className="w-full"
-                        >
-                          {isStartingChat
-                            ? t.startingChat
-                            : t.startConversation}
-                        </Button>
-                      </div>
-                    )}
                   </div>
-                </article>
-              </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
@@ -590,7 +574,7 @@ export default function Profile({ userId }: { userId: string }) {
 
             {/* Collections Tab */}
             <TabsContent value="collections">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {categories
                   .filter((category) => {
                     const items =
@@ -605,61 +589,71 @@ export default function Profile({ userId }: { userId: string }) {
                         category.name as keyof typeof collectionMap
                       ];
 
+                    // Badge "NUEVO" si hay items agregados en últimos 14 días
+                    const fourteenDaysAgo =
+                      Date.now() - 14 * 24 * 60 * 60 * 1000;
+                    const hasRecent = categoryItems?.some((item: any) => {
+                      if (!item?.fecha_agregacion) return false;
+                      return (
+                        new Date(item.fecha_agregacion).getTime() >
+                        fourteenDaysAgo
+                      );
+                    });
+
+                    const totalValue = categoryItems.reduce(
+                      (sum: number, item: any) =>
+                        sum + (Number(item?.precio_estimado) || 0),
+                      0
+                    );
+
                     return (
-                      <Card
-                        className="hover:shadow-halo hover:border-primary transition-all group flex flex-col h-full justify-between"
+                      <Link
                         key={category.name}
+                        href={`/collection/${profile?.id}/${category?.name}`}
+                        className="group relative aspect-[4/5] rounded-lg overflow-hidden border border-border transition-all hover:shadow-halo hover:border-primary block"
                       >
-                        <Link
-                          href={`/collection/${profile?.id}/${category?.name}`}
-                        >
-                          <CardHeader className="overflow-hidden">
-                            <Image
-                              src={category.image}
-                              alt={category.name}
-                              width={400}
-                              height={300}
-                              className="rounded-lg object-cover w-full h-48 transform transition-transform duration-300 group-hover:scale-105"
-                            />
-                          </CardHeader>
+                        <Image
+                          src={category.image}
+                          alt={category.title[language]}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
 
-                          <CardContent className="flex-grow">
-                            <CardTitle className="mb-2">
-                              {category.title[language]}
-                            </CardTitle>
-                            <CardDescription>
-                              {category.description}
-                            </CardDescription>
+                        {/* Gradient overlay para legibilidad del texto */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-bauly-vinyl via-bauly-vinyl/40 to-transparent" />
 
-                            <div className="flex justify-between w-full my-4">
-                              <span className="text-sm text-muted-foreground">
-                                {categoryItems?.length > 0
-                                  ? formatPriceInCop(
-                                      categoryItems.reduce(
-                                        (sum, item) =>
-                                          sum +
-                                          (Number(item?.precio_estimado) || 0),
-                                        0
-                                      )
-                                    )
-                                  : "No price"}
+                        {/* Badge "NUEVO" si hay actividad reciente */}
+                        {hasRecent && (
+                          <div className="absolute top-3 right-3 bg-gradient-bauly text-white text-label px-2 py-1 rounded shadow-halo">
+                            NUEVO
+                          </div>
+                        )}
+
+                        {/* Info sobre el gradient */}
+                        <div className="absolute inset-x-0 bottom-0 p-4">
+                          <h3 className="font-display font-bold text-xl text-white drop-shadow">
+                            {category.title[language]}
+                          </h3>
+                          <div className="flex items-baseline justify-between gap-2 mt-1">
+                            <span className="text-sm text-white/90">
+                              {categoryItems.length}{" "}
+                              {categoryItems.length === 1
+                                ? language === "es"
+                                  ? "ítem"
+                                  : "item"
+                                : language === "es"
+                                  ? "ítems"
+                                  : "items"}
+                            </span>
+                            {totalValue > 0 && (
+                              <span className="text-xs text-white/70 truncate">
+                                {formatPriceInCop(totalValue)}
                               </span>
-                            </div>
-                          </CardContent>
-                        </Link>
-
-                        <CardFooter className="flex justify-between flex-col">
-                          <Link
-                            href={`/protected/loadPicture/${category.name}`}
-                          >
-                            <Button className="mt-2 w-full">
-                              {language === "es"
-                                ? "Cargar " + category.clase.es
-                                : "Upload " + category.clase.en}
-                            </Button>
-                          </Link>
-                        </CardFooter>
-                      </Card>
+                            )}
+                          </div>
+                        </div>
+                      </Link>
                     );
                   })}
               </div>
